@@ -1,0 +1,14 @@
+name: list
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Recompute every hash and the root of the open list
+        run: node catalog/tools/list.mjs verify
