@@ -1,0 +1,56 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+import EurekaLib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-1218`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/1218.lean` at 5f895c05f41b, theorem `erdos_1218`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
+`EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
+803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
+
+/-!
+# Erdős Problem 1218
+
+*References:*
+- [erdosproblems.com/1218](https://www.erdosproblems.com/1218)
+- [EHR65] Erdős, P., Hajnal, A. and Rado, R., *Partition relations for cardinal numbers*.
+  Acta Math. Acad. Sci. Hungar. (1965), 93-196.
+- [ErHa71] Erdős, P. and Hajnal, A., *Unsolved problems in set theory*. Axiomatic Set Theory,
+  Proc. Sympos. Pure Math. XIII Part I (1971), 17-48.
+- [Ko25b] Komjáth, Péter, *The Erdős–Hajnal problem list*. Bull. Symb. Log. (2025), 418-461.
+-/
+
+section
+
+open Cardinal Ordinal Combinatorics
+
+namespace Erdos1218
+
+/-- Targets for a partition relation with $\aleph_0$ colours: colour $0$ has target $\kappa_0$,
+and every other colour has target $\kappa$. This is the notation $(\kappa_0,\kappa,\kappa,\ldots)$
+with countably many copies of $\kappa$. -/
+noncomputable def targets (κ₀ κ : Cardinal.{0}) : (ω : Ordinal.{0}).ToType → Cardinal.{0} :=
+  fun i ↦ if typein (α := (ω : Ordinal.{0}).ToType) (· < ·) i = 0 then κ₀ else κ
+
+/-- The negation of `eureka_erdos_1218`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_1218_false :
+    ¬ (GCH → ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4)) := by
+  sorry

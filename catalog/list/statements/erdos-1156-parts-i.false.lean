@@ -1,0 +1,87 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-1156-parts-i`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/1156.lean` at 5f895c05f41b, theorem `erdos_1156.parts.i`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Erdős Problem 1156
+
+*Reference:* [erdosproblems.com/1156](https://www.erdosproblems.com/1156)
+
+Let $G$ be a random graph on $n$ vertices, in which every edge is included
+independently with probability $1/2$ (the Erdős–Rényi model $G(n, 1/2)$).
+
+Bollobás [Bo88] proved that $\chi(G) \sim n / (2 \log_2 n)$ with high probability.
+Shamir and Spencer [ShSp87] proved concentration bounds. Scott [Sc17] gives a proof of
+Alon’s sharper result: concentration in windows of width $\omega(n)$ whenever
+$\omega(n)\log n/\sqrt{n}\to\infty$.
+Heckel and Riordan [HeRi23] proved non-concentration in intervals of width $n^c$,
+for $c<1/2$, along infinitely many values of $n$.
+
+[AlSp92] Alon, N. and Spencer, J., _The Probabilistic Method_, Wiley, 1992.
+
+[AlSp16] Alon, N. and Spencer, J. H., _The Probabilistic Method_, 4th ed., Wiley, 2016.
+
+[Bo88] Bollobás, B., _The chromatic number of random graphs_. Combinatorica (1988), 49–55.
+
+[He21] Heckel, A., _Non-concentration of the chromatic number of a random graph_.
+J. Amer. Math. Soc. (2021), 245–260.
+
+[HeRi23] Heckel, A. and Riordan, O., _How does the chromatic number of a random graph vary?_
+J. Lond. Math. Soc. (2) (2023), 1769–1815.
+
+[Sc17] Scott, A., _On the concentration of the chromatic number of random graphs_.
+arXiv:0806.0178 (2017).
+
+[ShSp87] Shamir, E. and Spencer, J., _Sharp concentration of the chromatic number on random
+graphs $G_{n,p}$_. Combinatorica (1987), 121–129.
+
+[Va99] Various, *Some of Paul’s favorite problems*. Conference booklet (1999), Problem 3.64.
+-/
+
+section
+
+open Filter
+
+open scoped Topology
+
+namespace Erdos1156
+
+/-- The probability that the chromatic number of a uniformly random graph
+$G(n, 1/2)$ on $n$ vertices satisfies predicate $P$. Here $G(n, 1/2)$ is the
+Erdős–Rényi model where each edge is included independently with
+probability $1/2$, equivalently the uniform distribution over all simple
+graphs on $n$ labelled vertices. -/
+noncomputable def chromaticNumberProb (n : ℕ) (P : ℕ → Prop) : ℝ :=
+  open scoped Classical in
+  ((Finset.univ.filter fun G : SimpleGraph (Fin n) ↦ P G.chromaticNumber.toNat).card : ℝ) /
+    Fintype.card (SimpleGraph (Fin n))
+
+/-- The negation of `eureka_erdos_1156_parts_i`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_1156_parts_i_false :
+    ¬ (∃ C : ℕ, ∀ ε : ℝ, 0 < ε →
+      ∀ᶠ n in atTop,
+        ∃ S : Finset ℕ, S.card ≤ C ∧
+          chromaticNumberProb n (· ∈ S) ≥ 1 - ε) := by
+  sorry

@@ -1,0 +1,77 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `arxiv-2606-11069-ruzsanumbers-extremalsets-largestgap-small`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Arxiv/2606.11069/RuzsaNumbers.lean` at 5f895c05f41b, theorem `extremalSets_largestGap_small`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Ruzsa numbers and the structure of extremal bases
+
+For $A \subseteq \mathbb{Z}/m\mathbb{Z}$ and $n \in \mathbb{Z}/m\mathbb{Z}$, let $\sigma_A(n)$ be
+the number of ordered pairs $(a, a')$ in $A^2$ with $a + a' \equiv n \pmod{m}$. The Ruzsa number
+$R_m$ is the least $r$ such that some $A$ has $1 \le \sigma_A(n) \le r$ for all $n$. Ruzsa proved
+that $R_m$ is bounded by an absolute constant. Let $\mathcal{A}_m$ be the set of
+$A \subseteq [0, m - 1]$ with $1 \le \sigma_A(n) \le R_m$ for all $n$.
+
+The paper disproves the conjecture of Ding and Zhao that $|R_{m+1} - R_m| \le 1$, and poses several
+problems on the structure of the sets in $\mathcal{A}_m$. The three problems formalized here ask
+whether $\mathcal{A}_m$ contains sets of different sizes, whether the largest cyclic gap of a set in
+$\mathcal{A}_m$ is $o(m)$, and whether the proportion of even elements tends to $1 / 2$ for even
+$m$.
+
+*Reference:* [arxiv/2606.11069](https://arxiv.org/abs/2606.11069)
+**Adjacent comparison bounds and extremal sets for Ruzsa numbers**
+-/
+
+section
+
+namespace Arxiv.«2606.11069»
+
+/-- The number of ordered pairs $(a, a')$ in $A^2$ with $a + a' \equiv n \pmod{m}$. -/
+def sigma (m : ℕ) (A : Finset ℕ) (n : ℕ) : ℕ :=
+  ((A ×ˢ A).filter fun p => (p.1 + p.2) % m = n).card
+
+/-- $A \subseteq [0, m - 1]$ represents every residue modulo `m` between $1$ and `r` times. -/
+def IsBounded (m r : ℕ) (A : Finset ℕ) : Prop :=
+  A ⊆ Finset.range m ∧ ∀ n < m, 1 ≤ sigma m A n ∧ sigma m A n ≤ r
+
+/-- The Ruzsa number $R_m$: the least `r` for which some set `A` is `r`-bounded. -/
+noncomputable def ruzsaNumber (m : ℕ) : ℕ := sInf {r | ∃ A, IsBounded m r A}
+
+/-- The family $\mathcal{A}_m$ of sets that attain the Ruzsa number $R_m$. -/
+def extremalSets (m : ℕ) : Set (Finset ℕ) := {A | IsBounded m (ruzsaNumber m) A}
+
+/-- The distance from $a \in A$ to the next element of `A`, going around modulo `m`. -/
+noncomputable def gap (m : ℕ) (A : Finset ℕ) (a : ℕ) : ℕ :=
+  sInf {d | 0 < d ∧ (a + d) % m ∈ A}
+
+/-- The largest cyclic gap $G(A)$ of $A \subseteq [0, m - 1]$. -/
+noncomputable def largestGap (m : ℕ) (A : Finset ℕ) : ℕ := A.sup (gap m A)
+
+/-- The proportion $p_m(A)$ of even elements in `A`. -/
+noncomputable def evenProportion (A : Finset ℕ) : ℝ := ((A.filter Even).card : ℝ) / A.card
+
+/-- The negation of `eureka_arxiv_2606_11069_ruzsanumbers_extremalsets_largestgap_small`: settling the problem the other way. -/
+theorem _root_.eureka_arxiv_2606_11069_ruzsanumbers_extremalsets_largestgap_small_false :
+    ¬ (∀ ε > 0, ∃ M, ∀ m ≥ M, ∀ A ∈ extremalSets m, (largestGap m A : ℝ) / m ≤ ε) := by
+  sorry

@@ -1,0 +1,22 @@
+# The site: static files. Fonts come from Google Fonts; everything else is this site or the launchpad API.
+{$SITE_DOMAIN} {
+	root * /srv/site
+	file_server
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://{$API_DOMAIN}; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+	}
+}
+
+# The launchpad API (and the coin pictures and metadata it hosts).
+{$API_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 1.2MB
+	}
+	reverse_proxy api:8787
+}

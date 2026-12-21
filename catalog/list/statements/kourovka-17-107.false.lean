@@ -1,0 +1,47 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `kourovka-17-107`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Kourovka/17_107.lean` at 5f895c05f41b, theorem `kourovka_17_107`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Conjecture 17.107
+
+by M. Sapir
+
+*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v52), Problem 17.107.
+
+- [CD06] D. Calegari and N. M. Dunfield, *An ascending HNN extension of a free group inside
+  $\mathrm{SL}(2,\mathbb{C})$*, Proc. Amer. Math. Soc., 134, no. 11 (2006), 3131–3136,
+  [arXiv:math/0412136](https://arxiv.org/abs/math/0412136).
+-/
+
+section
+
+namespace Kourovka.«17.107»
+
+/-- The negation of `eureka_kourovka_17_107`: settling the problem the other way. -/
+theorem _root_.eureka_kourovka_17_107_false :
+    ¬ (∃ (F : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℂ))
+      (g : Matrix.SpecialLinearGroup (Fin 2) ℂ),
+      Nonempty (F ≃* FreeGroup (Fin 2)) ∧ F.map (MulAut.conj g).toMonoidHom < F) := by
+  sorry

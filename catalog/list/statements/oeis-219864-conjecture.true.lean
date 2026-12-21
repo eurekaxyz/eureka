@@ -1,0 +1,57 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `oeis-219864-conjecture`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/OEIS/219864.lean` at 5f895c05f41b, theorem `conjecture`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Writing $n = p + q$ with $p$ and $2pq + 1$ prime
+
+$a(n)$ is the number of ways to write $n = p + q$ with $p$ and $2pq + 1$ both prime.
+Here $q$ need not be prime.
+
+*References:*
+- [A219864](https://oeis.org/A219864)
+- Zhi-Wei Sun, *Conjectures involving primes and quadratic forms*,
+  [arXiv:1211.1588](https://arxiv.org/abs/1211.1588)
+-/
+
+section
+
+namespace OeisA219864
+
+open Filter
+
+/-- The number of ways to write $n = p + q$ with $p$ and $2pq + 1$ both prime.
+Here $p$ ranges over the primes $p \le n$, and $q = n - p$. -/
+def a (n : ℕ) : ℕ :=
+  ((Finset.range (n + 1)).filter fun p => p.Prime ∧ (2 * p * (n - p) + 1).Prime).card
+
+/--
+$a(n) > 0$ for all $n > 7$, i.e. every integer $n > 7$ can be written as $p + q$ with
+$p$ and $2pq + 1$ both prime.
+This has been verified for $n$ up to $3 \cdot 10^8$.
+- Zhi-Wei Sun, Nov 30 2012
+-/
+theorem _root_.eureka_oeis_219864_conjecture (n : ℕ) (hn : 7 < n) :
+    0 < a n := by
+  sorry

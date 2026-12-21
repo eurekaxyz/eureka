@@ -1,0 +1,52 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `kourovka-20-37`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Kourovka/20_37.lean` at 5f895c05f41b, theorem `kourovka_20_37`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Conjecture 20.37
+
+by M. H. Hooshmand
+
+*Reference:* [The Kourovka Notebook](https://arxiv.org/abs/1401.0300v50), Problem 20.37.
+See also Problem 19.35 in the Archive of solved problems of the notebook.
+
+The notebook records that any minimal counterexample must be a simple group without prime-index
+subgroups [BGV20], [Ho21].
+
+- [BGV20] R. R. Bildanov, V. A. Goryachenko and A. V. Vasil'ev, Siberian Electron. Math. Rep.,
+  17 (2020), 683–689.
+- [Ho21] M. H. Hooshmand, Commun. Algebra, 49, no. 7 (2021), 2927–2933.
+-/
+
+section
+
+open scoped Pointwise
+
+namespace Kourovka.«20.37»
+
+/-- The negation of `eureka_kourovka_20_37`: settling the problem the other way. -/
+theorem _root_.eureka_kourovka_20_37_false :
+    ¬ (∀ (G : Type) (_ : Group G), Finite G → ∀ a b : ℕ, Nat.card G = a * b →
+      ∃ A B : Set G, A.ncard = a ∧ B.ncard = b ∧ A * B = Set.univ) := by
+  sorry

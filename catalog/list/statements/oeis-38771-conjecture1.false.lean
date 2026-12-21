@@ -1,0 +1,52 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `oeis-38771-conjecture1`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/OEIS/38771.lean` at 5f895c05f41b, theorem `conjecture1`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Smallest composite $c$ such that $\textrm{primorial}(n) + c$ is prime
+
+*References:*
+- [A038771](https://oeis.org/A038771)
+-/
+
+section
+
+open Filter Topology Real
+
+
+
+namespace OeisA38771
+
+/-- $a(n)$ is the smallest composite number $c$ such that $\textrm{primorial}(n) + c$ is prime. -/
+noncomputable def a (n : ℕ) : ℕ :=
+  let Qn : ℕ := ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i
+  let is_composite (c : ℕ) : Prop := c > 1 ∧ ¬ c.Prime
+  sInf { c : ℕ | is_composite c ∧ (Qn + c).Prime }
+
+/-- The negation of `eureka_oeis_38771_conjecture1`: settling the problem the other way. -/
+theorem _root_.eureka_oeis_38771_conjecture1_false :
+    ¬ (let p_next_sq (n : ℕ) : ℝ := ((Nat.nth Nat.Prime n : ℝ)) ^ 2
+    let seq (n : ℕ) : ℝ := (a n : ℝ) / p_next_sq n
+    (liminf seq atTop = 1) ∧ (limsup seq atTop = 2)) := by
+  sorry

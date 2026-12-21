@@ -1,0 +1,58 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `green-29`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/GreensOpenProblems/29.lean` at 5f895c05f41b, theorem `green_29`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Ben Green's Open Problem 29
+
+*References:*
+- [Ben Green's Open Problem 29](https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.29)
+- [Gr12] Green, Ben. "What is... an approximate group." Notices Amer. Math. Soc 59.5 (2012): 655-656.
+- [Br13] Breuillard, Emmanuel, Ben Green, and Terence Tao. "Small doubling in groups."
+  Erdős Centennial. Berlin, Heidelberg: Springer Berlin Heidelberg, 2013. 129-151.
+  [arXiv:1301.7718](https://arxiv.org/abs/1301.7718)
+- [Sa10] Sanders, Tom. "On a nonabelian Balog–Szemerédi-type lemma." Journal of the Australian
+  Mathematical Society 89.1 (2010): 127-132.
+- [CrSi10] Croot, Ernie, and Olof Sisask. "A probabilistic technique for finding almost-periods of
+  convolutions." Geometric and functional analysis 20.6 (2010): 1367-1396.
+
+The printed Problem 29 includes the stronger hypothesis `S ⊆ A`; that strengthened variant is
+false (see `green_29.subset_counterexample`). The open problem is the version without `S ⊆ A`,
+following [Br13, Theorem 6.5 and Problem 6.6].
+-/
+
+section
+
+open scoped Pointwise
+
+namespace Green29
+
+/-- The negation of `eureka_green_29`: settling the problem the other way. -/
+theorem _root_.eureka_green_29_false :
+    ¬ (∃ C c : ℝ, 0 < C ∧ 0 < c ∧
+      ∀ {G : Type*} [Group G] [DecidableEq G] (K : ℝ) (A : Finset G),
+        1 ≤ K → IsApproximateSubgroup K (A : Set G) →
+          ∃ S : Finset G, C * K ^ (-c) * (A.card : ℝ) ≤ (S.card : ℝ) ∧
+            S ^ 8 ⊆ A ^ 4) := by
+  sorry

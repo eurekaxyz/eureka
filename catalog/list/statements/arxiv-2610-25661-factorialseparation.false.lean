@@ -1,0 +1,47 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `arxiv-2610-25661-factorialseparation`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Arxiv/2610.25661/FactorialSeparation.lean` at 5f895c05f41b, theorem `factorial_separation`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# The factorial separation conjecture
+
+The paper proves the conjecture in several cases: when the exponent $k$ is divisible by $3$ (it
+then holds for $n \ge 6$), for even $k \ge 4$, when every prime factor of $m$ is at most $n + 2$,
+and for exponents divisible by $5$ in the range $8 \le n \le 1100$ and for all sufficiently
+large $n$.
+
+*Reference:* [arxiv/2610.25661](https://arxiv.org/abs/2610.25661)
+**The factorial separation conjecture**
+by *Valmir Krasniqi*
+-/
+
+section
+
+namespace Arxiv.«2610.25661»
+
+/-- The negation of `eureka_arxiv_2610_25661_factorialseparation`: settling the problem the other way. -/
+theorem _root_.eureka_arxiv_2610_25661_factorialseparation_false :
+    ¬ (∀ (n m k : ℕ) (hn : 8 ≤ n) (hm : 2 ≤ m) (hk : 2 ≤ k), (n : ℤ) < |(n.factorial : ℤ) - (m : ℤ) ^ k|) := by
+  sorry

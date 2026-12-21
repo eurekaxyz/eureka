@@ -1,0 +1,22 @@
+name: A problem is already solved
+description: There is a proof or a disproof of a problem on the list.
+title: "Already solved: "
+labels: ["already solved"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem id
+      placeholder: erdos-242
+    validations: { required: true }
+  - type: input
+    id: link
+    attributes:
+      label: Link to the solution
+      description: A paper, a preprint or a Lean file.
+    validations: { required: true }
+  - type: textarea
+    id: note
+    attributes:
+      label: Anything else
+      description: Its date, and whether it settles exactly this statement.

@@ -1,0 +1,11 @@
+node_modules/
+target/
+program/build/
+__pycache__/
+*.pyc
+.lake/
+.env
+data/
+*.seen.json
+*-keypair.json
+.DS_Store

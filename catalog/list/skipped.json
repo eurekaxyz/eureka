@@ -1,0 +1,2257 @@
+[
+ {
+  "file": "FormalConjectures/Arxiv/0805.3777/TensorRank.lean",
+  "theorem": "isMaxRank_cube",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/1003.1454/BaseSequences.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/1701.04475/CrossingPartitionRank.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/1803.05205/NonrationalFourPolytopes.lean",
+  "theorem": "firsching_four",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/1903.07334/CirculantButson.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2210.16661/PeriodicCostas.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2211.15847/PeriodicTilingConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2303.02349/PerfectPermutationCodes.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2306.13319/KochenSpeckerMinimum.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2403.17783/QuasiprimitiveIntersecting.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean",
+  "theorem": "conjecture_1_1",
+  "why": "left out: S(k) > 0: settled asymptotically by Renneson (2026); left out to be safe"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2511.02892/HomogeneousColouring.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2511.02892/NonNestedMatching.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2603.04909/ProperHatGuessing.lean",
+  "theorem": "properHatGuessingNumber_completeGraphMinusEdge",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2603.05100/MinimallyToughChordal.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2603.13178/LocallyIrregularTotal.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2606.06831/DiamondEdgeColoring.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2607.06396/AlonTarsi.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2607.08366/MinModulus.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2610.32192/HexagonalIdentifyingCodes.lean",
+  "theorem": "hex_grid_identifying_code_density",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2612.03291/RecamanAtHighAltitude.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2612.08871/MaximumDiversity.lean",
+  "theorem": "diversity_le_choose",
+  "why": "left out: Frankl–Wang diversity: proved for n ≥ 6000 (found in the December 2026 screening); left out to be safe"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2612.11566/LineAllEvenSets.lean",
+  "theorem": "smallest_non_planar_line_all_even",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/math.0301027/FiniteGenerationOfCohomology.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/math.0608009/DixmierConjecture.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/math.0608009/PoissonConjecture.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Books/AnalysisOfBooleanFunctions/Degree1Weight.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter13.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter19.lean",
+  "theorem": "problem_406",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean",
+  "theorem": "isAccumulationPoint_three_halves_pow",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1011.lean",
+  "theorem": "erdos_1011",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1013.lean",
+  "theorem": "erdos_1013.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1017.lean",
+  "theorem": "erdos_1017.lower_bound",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1017.lean",
+  "theorem": "erdos_1017.upper_bound",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1038.lean",
+  "theorem": "erdos_1038.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1042.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1044.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1045.lean",
+  "theorem": "erdos_1045",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1066.lean",
+  "theorem": "erdos_1066",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1070.lean",
+  "theorem": "erdos_1070.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1074.lean",
+  "theorem": "erdos_1074.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1074.lean",
+  "theorem": "erdos_1074.parts.iv",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1074.lean",
+  "theorem": "erdos_1074.variants.EHSNumbers_one",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1085.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1086.lean",
+  "theorem": "erdos_1086",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1088.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1095.lean",
+  "theorem": "erdos_1095",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1100.lean",
+  "theorem": "erdos_1100.parts.iii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/112.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1120.lean",
+  "theorem": "erdos_1120",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1135.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1145.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1157.lean",
+  "theorem": "erdos_1157",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1162.lean",
+  "theorem": "erdos_1162",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1181.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1183.lean",
+  "theorem": "erdos_1183.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1183.lean",
+  "theorem": "erdos_1183.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1186.lean",
+  "theorem": "erdos_1186",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1189.lean",
+  "theorem": "erdos_1189.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1189.lean",
+  "theorem": "erdos_1189.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1194.lean",
+  "theorem": "erdos_1194",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1204.lean",
+  "theorem": "erdos_1204.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1208.lean",
+  "theorem": "erdos_1208",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/128.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/142.lean",
+  "theorem": "erdos_142",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/142.lean",
+  "theorem": "erdos_142.variants.isTheta",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/142.lean",
+  "theorem": "erdos_142.variants.three",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/148.lean",
+  "theorem": "erdos_148",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/160.lean",
+  "theorem": "erdos_160.better_upper",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/160.lean",
+  "theorem": "erdos_160.better_lower",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/161.lean",
+  "theorem": "erdos_161.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/165.lean",
+  "theorem": "erdos_165",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/167.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/168.lean",
+  "theorem": "erdos_168.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/169.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/170.lean",
+  "theorem": "erdos170",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/174.lean",
+  "theorem": "erdos_174",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/187.lean",
+  "theorem": "erdos_187",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/188.lean",
+  "theorem": "erdos_188",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/19.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/195.lean",
+  "theorem": "erdos_195",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/201.lean",
+  "theorem": "erdos_201.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/217.lean",
+  "theorem": "erdos_217",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/265.lean",
+  "theorem": "erdos_265",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/272.lean",
+  "theorem": "erdos_272",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/282.lean",
+  "theorem": "erdos_282.variants.general",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/301.lean",
+  "theorem": "erdos_301.parts.i.liminf",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/301.lean",
+  "theorem": "erdos_301.parts.i.limsup",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/301.lean",
+  "theorem": "erdos_301.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/302.lean",
+  "theorem": "erdos_302.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/319.lean",
+  "theorem": "erdos_319",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/321.lean",
+  "theorem": "erdos_321",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/321.lean",
+  "theorem": "erdos_321.variants.isTheta",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/321.lean",
+  "theorem": "erdos_321.variants.isBigO",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/321.lean",
+  "theorem": "erdos_321.variants.isLittleO",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/329.lean",
+  "theorem": "erdos_329",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/33.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/332.lean",
+  "theorem": "erdos_332",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/335.lean",
+  "theorem": "erdos_335",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/336.lean",
+  "theorem": "erdos_336",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/338.lean",
+  "theorem": "erdos_338",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/338.lean",
+  "theorem": "erdos_338.variants.eq_order",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/338.lean",
+  "theorem": "erdos_338.variants.basis_after_finite_removal",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/338.lean",
+  "theorem": "erdos_338.variants.same_order_after_finite_removal",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/340.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/349.lean",
+  "theorem": "erdos_349",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.parts.ii.bigO_version",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.parts.ii.bigO_version_symm",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.parts.ii.bigTheta_version",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.parts.ii.littleO_version",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.parts.ii.littleO_version_symm",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.infinite_set_density",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.infinite_set_sum",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.monotone.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.monotone.parts.ii.bigO_version",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.monotone.parts.ii.bigO_version_symm",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.monotone.parts.ii.bigTheta_version",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.monotone.parts.ii.littleO_version",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/357.lean",
+  "theorem": "erdos_357.variants.monotone.parts.ii.littleO_version_symm",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/36.lean",
+  "theorem": "erdos_36.variants.lower",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/36.lean",
+  "theorem": "erdos_36.variants.upper",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/36.lean",
+  "theorem": "erdos_36",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/361.lean",
+  "theorem": "erdos_361",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/367.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/373.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/374.lean",
+  "theorem": "erdos_374.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/375.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/388.lean",
+  "theorem": "erdos_388.variants.classification",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/393.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/40.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/404.lean",
+  "theorem": "erdos_404.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/404.lean",
+  "theorem": "erdos_404.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/404.lean",
+  "theorem": "erdos_404.parts.iii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.parts.i.isTheta",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.parts.i.isBigO",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.parts.i.isLittleO",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.parts.iii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.variants.sigma",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.variants.sigma_termination",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.variants.sigma_isTheta",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.variants.sigma_isBigO",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.variants.sigma_isLittleO",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/409.lean",
+  "theorem": "erdos_409.variants.sigma_prime_termination",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/41.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/411.lean",
+  "theorem": "erdos_411",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/422.lean",
+  "theorem": "erdos_422.variants.growth_rate",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/432.lean",
+  "theorem": "erdos_432",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/436.lean",
+  "theorem": "erdos_436.parts.iii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/450.lean",
+  "theorem": "erdos_450",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/452.lean",
+  "theorem": "erdos_452",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/468.lean",
+  "theorem": "erdos_468.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/475.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/500.lean",
+  "theorem": "erdos_500",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/500.lean",
+  "theorem": "erdos_500.variants.asymptotic",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/503.lean",
+  "theorem": "erdos_503",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/506.lean",
+  "theorem": "erdos_506",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/506.lean",
+  "theorem": "erdos_506.variants.small_n",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/507.lean",
+  "theorem": "erdos_507.equivalent",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/507.lean",
+  "theorem": "erdos_507.lower",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/507.lean",
+  "theorem": "erdos_507.upper",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/507.lean",
+  "theorem": "erdos_507.variants.lower_power",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/508.lean",
+  "theorem": "HadwigerNelsonProblem",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/509.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/513.lean",
+  "theorem": "erdos_513",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/538.lean",
+  "theorem": "erdos_538",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/539.lean",
+  "theorem": "erdos_539",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/552.lean",
+  "theorem": "erdos_552.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/554.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/555.lean",
+  "theorem": "erdos_555",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/558.lean",
+  "theorem": "erdos_558",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/560.lean",
+  "theorem": "erdos_560",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/576.lean",
+  "theorem": "erdos_576",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/585.lean",
+  "theorem": "erdos_585",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/585.lean",
+  "theorem": "erdos_585.variants.isTheta",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/589.lean",
+  "theorem": "erdos_589.lower_bound",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/589.lean",
+  "theorem": "erdos_589.upper_bound",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/59.lean",
+  "theorem": "erdos_59.variants.c4",
+  "why": "left out: an affirmative answer is reported in a preprint (Yang 2026), says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/592.lean",
+  "theorem": "erdos_592",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/593.lean",
+  "theorem": "erdos_593",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/596.lean",
+  "theorem": "erdos_596",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/601.lean",
+  "theorem": "erdos_601",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/609.lean",
+  "theorem": "erdos_609",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/611.lean",
+  "theorem": "erdos_611.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/614.lean",
+  "theorem": "erdos_614",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/616.lean",
+  "theorem": "erdos_616",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/629.lean",
+  "theorem": "erdos_629",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/634.lean",
+  "theorem": "erdos_634",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/635.lean",
+  "theorem": "erdos_635.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/661.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/668.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/669.lean",
+  "theorem": "erdos_669.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/669.lean",
+  "theorem": "erdos_669.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/683.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/687.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/688.lean",
+  "theorem": "erdos_688.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/691.lean",
+  "theorem": "erdos_691",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/692.lean",
+  "theorem": "erdos_692.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/700.lean",
+  "theorem": "erdos_700.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/700.lean",
+  "theorem": "erdos_700.variants.prime_power_divisor",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/700.lean",
+  "theorem": "erdos_700.parts.iii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/709.lean",
+  "theorem": "erdos_709",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/710.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/712.lean",
+  "theorem": "erdos_712",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/731.lean",
+  "theorem": "erdos_731",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/732.lean",
+  "theorem": "erdos_732.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/757.lean",
+  "theorem": "erdos_757",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/766.lean",
+  "theorem": "erdos_766.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/766.lean",
+  "theorem": "erdos_766.variants.minExtremalNumber_estimate",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/766.lean",
+  "theorem": "erdos_766.variants.minExtremalNumber_strictMonoOn",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/77.lean",
+  "theorem": "erdos_77",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/778.lean",
+  "theorem": "erdos_778.parts.iii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/787.lean",
+  "theorem": "erdos_787",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/789.lean",
+  "theorem": "erdos_789",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/790.lean",
+  "theorem": "erdos_790.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/792.lean",
+  "theorem": "erdos_792",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/80.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/805.lean",
+  "theorem": "erdos_805.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/811.lean",
+  "theorem": "erdos_811",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/819.lean",
+  "theorem": "erdos_819",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/82.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/827.lean",
+  "theorem": "erdos_827",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/831.lean",
+  "theorem": "erdos_831",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/835.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/837.lean",
+  "theorem": "erdos_837",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/838.lean",
+  "theorem": "erdos_838.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/840.lean",
+  "theorem": "erdos_840",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/854.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/855.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/856.lean",
+  "theorem": "erdos_856",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/857.lean",
+  "theorem": "erdos_857.variants.asymptotic",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/860.lean",
+  "theorem": "erdos_860",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/875.lean",
+  "theorem": "erdos_875",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/876.lean",
+  "theorem": "erdos_876.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/887.lean",
+  "theorem": "erdos_887.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/891.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/901.lean",
+  "theorem": "erdos_901",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/902.lean",
+  "theorem": "erdos_902",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/929.lean",
+  "theorem": "erdos_929.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/934.lean",
+  "theorem": "erdos_934",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/935.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/959.lean",
+  "theorem": "erdos_959",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/963.lean",
+  "theorem": "erdos_963.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/969.lean",
+  "theorem": "erdos_969",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/976.lean",
+  "theorem": "erdos_976",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/977.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/983.lean",
+  "theorem": "erdos_983.parts.ii",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/13.lean",
+  "theorem": "green_13",
+  "why": "left out: a negative answer for every fixed exponent is reported in [Da26], not independently reviewed, says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/14.lean",
+  "theorem": "green_14_variant_2r2",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/16.lean",
+  "theorem": "green_16",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/17.lean",
+  "theorem": "green_17.parts.i",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/21.lean",
+  "theorem": "green_21.variants.fox_kleitman_sharp",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/22.lean",
+  "theorem": "green_22",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/24.lean",
+  "theorem": "green_24",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/25.lean",
+  "theorem": "green_25",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/25.lean",
+  "theorem": "green_25.lower",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/27.lean",
+  "theorem": "green_27.equivalent",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/27.lean",
+  "theorem": "green_27.upper",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/31.lean",
+  "theorem": "green_31.lower",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/31.lean",
+  "theorem": "green_31.variants.lower_eventually",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/31.lean",
+  "theorem": "green_31.variants.zmod_p",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/31.lean",
+  "theorem": "green_31.variants.abelian",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/31.lean",
+  "theorem": "green_31.variants.sidon_01n",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/37.lean",
+  "theorem": "green_37",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/37.lean",
+  "theorem": "green_37_asymptotic",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/37.lean",
+  "theorem": "green_37_theta",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/37.lean",
+  "theorem": "green_37_lower_bound",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/38.lean",
+  "theorem": "green_38.upper",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/39.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/4.lean",
+  "theorem": "green_4",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/41.lean",
+  "theorem": "green_41",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/45.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/46.lean",
+  "theorem": "green_46.improve_lower",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/46.lean",
+  "theorem": "green_46.improve_upper_conjectured",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/5.lean",
+  "theorem": "green_5",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/5.lean",
+  "theorem": "green_5.variants.sl_two",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/51.lean",
+  "theorem": "green_51",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/67.lean",
+  "theorem": "green_67",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/69.lean",
+  "theorem": "green_69",
+  "why": "left out: an affirmative answer is reported in a preprint ([Sa26, Corollary 1.2]), says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/7.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/70.lean",
+  "theorem": "green_70",
+  "why": "left out: an affirmative answer is reported in a preprint ([Sa26, Corollary 1.2]), says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/72.lean",
+  "theorem": "NoKInLine",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/74.lean",
+  "theorem": "green_74",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/74.lean",
+  "theorem": "green_74.variants.order",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/74.lean",
+  "theorem": "green_74.variants.large",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/82.lean",
+  "theorem": "green_82",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/84.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/88.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/92.lean",
+  "theorem": "green_92",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/97.lean",
+  "theorem": "green_97",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/97.lean",
+  "theorem": "green_97.variants.alpha",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/97.lean",
+  "theorem": "green_97.variants.toroidal",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/98.lean",
+  "theorem": "green_98.variants.order",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/HilbertProblems/5.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Kourovka/11_8b.lean",
+  "theorem": "kourovka_11_8b'",
+  "why": "duplicate id"
+ },
+ {
+  "file": "FormalConjectures/Kourovka/1_20.lean",
+  "theorem": "kourovka_1_20",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Kourovka/1_20.lean",
+  "theorem": "kourovka_1_20.variants.classes",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Kourovka/1_40.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Kourovka/1_74.lean",
+  "theorem": "kourovka_1_74",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Mathoverflow/210811.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Mathoverflow/235893.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Mathoverflow/339137.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Millennium/BSD.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Millennium/NavierStokes.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/OEIS/102847.lean",
+  "theorem": "conjecture",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/107247.lean",
+  "theorem": "conjecture",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/108129.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/OEIS/109909.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/111291.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/113257.lean",
+  "theorem": "conjecture1",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/113257.lean",
+  "theorem": "conjecture2",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/113271.lean",
+  "theorem": "conjecture1",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/116150.lean",
+  "theorem": "conjecture",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/117027.lean",
+  "theorem": "theorem conjecture :",
+  "why": "statement not in the form `theorem name … : P := by sorry`"
+ },
+ {
+  "file": "FormalConjectures/OEIS/174221.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/17666.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/228552.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/2385.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/3022.lean",
+  "theorem": "a_29",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/34694.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/41.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/53067.lean",
+  "theorem": "conjecture",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/70518.lean",
+  "theorem": "conjecture",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/71532.lean",
+  "theorem": "conjecture3_value",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/7406.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/79727.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/86766.lean",
+  "theorem": "conjecture1",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/86766.lean",
+  "theorem": "conjecture3",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+  "theorem": "mutuallyUnbiasedBases_dim6",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+  "theorem": "mutuallyUnbiasedBases_dim10",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+  "theorem": "mutuallyUnbiasedBases_dim12",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+  "theorem": "mutuallyUnbiasedBases_dim14",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+  "theorem": "mutuallyUnbiasedBases_dim15",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/13.lean",
+  "theorem": "mutuallyUnbiasedBases",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/14.lean",
+  "theorem": "tough_error_models",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/15.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/35.lean",
+  "theorem": "oqp_35",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/38.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/40.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/OptimizationConstants/10b.lean",
+  "theorem": "c10b_eq",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OptimizationConstants/14.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/OptimizationConstants/1a.lean",
+  "theorem": "mem_Ioc_c1a",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OptimizationConstants/1a.lean",
+  "theorem": "c1a_eq",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OptimizationConstants/7b.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Other/ChudnovskySeymourSullivan.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Other/EvenOddLatinSquares.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Other/SandsSauerWoodrow.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
+  "theorem": "symbol_length_problem",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Other/WoodallConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/AuslanderReiten.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/BollobasEldridgeCatlinConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/BurningNumberConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/CasasAlvero.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/ConjugacyClassSizes.lean",
+  "theorem": "conjClassSizes_iff_sym_three",
+  "why": "left out: a preprint (Damele) claims the general case, says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/Paper/DeGiorgi.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/EisenbudGreenHarris.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/FiniteLocallyFreeGroupSchemeExponent.lean",
+  "theorem": "optimal_exponent",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Paper/HartshorneConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/HotSpots.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+  "theorem": "u_invariant_values",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Paper/LatinSquare.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Paper/LatinTableau.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/PfisterPythagorasNumber.lean",
+  "theorem": "pfister_problem",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Paper/RiemannZetaZeros.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Paper/UnitaryOrbitAmplification.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/AlspachConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/AmicableNumbers.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/BergeFulkersonConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/BochnerRieszConjecture.lean",
+  "theorem": "bochner_riesz_conjecture₃",
+  "why": "left out: claimed solved in a September 2026 preprint (OpenAI), says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/BorsukConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
+  "theorem": "BB_6",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Conway99Graph.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/DedekindNumber.lean",
+  "theorem": "M_eq",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/DedekindNumber.lean",
+  "theorem": "Dedekind_10",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/EternalDomination.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+  "theorem": "theorem n_dim_euler_brick_existence :",
+  "why": "statement not in the form `theorem name … : P := by sorry`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+  "theorem": "cuboidTwo",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/EulerBrick.lean",
+  "theorem": "cuboidThree",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/GrunbaumNashWilliamsConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/HajosConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/HasseWeil.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/JacobianConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Kaplansky.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/LinearArboricityConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/LovaszConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/LovaszPlummerConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/MeynielConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/MoserWorm.lean",
+  "theorem": "mosers_worm_problem",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/MoserWorm.lean",
+  "theorem": "convex_mosers_worm_problem",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/OverfullConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/PebblingNumberConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/PrimorialPrime.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+  "theorem": "ramsey_number_five_five",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
+  "theorem": "ramsey_number_six_six",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/ReconstructionConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RegularPrimes.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
+  "theorem": "self_avoiding_walk_closed_form",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
+  "theorem": "connectiveConstant_integerLattice",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
+  "theorem": "saw_critical_exponent",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
+  "theorem": "saw_critical_exponent_dim_four",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
+  "theorem": "saw_universality",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
+  "theorem": "cN_two_eighty",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SerreMultiplicityConjectures.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SeymourSecondNeighborhoodConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SidorenkoConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SkewesNumber.lean",
+  "theorem": "skewes_number",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SmallCohenMacaulayModules.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SnakeInTheBox.lean",
+  "theorem": "snake_dim_nine",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SparseRuler.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+  "theorem": "least_eleven_square_packing_in_square",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+  "theorem": "least_seventeen_square_packing_in_square",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+  "theorem": "least_twenty_one_circle_packing_in_square",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SquarePacking.lean",
+  "theorem": "least_fifteen_circle_packing_in_circle",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SumOfThreeCubes.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Toronto.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/TuzaConjecture.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/UnionClosed.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/WallSunSun.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/WordRepresentableGraph.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/ZarembaConjecture.lean",
+  "theorem": "zaremba_conjecture",
+  "why": "left out: a proof is claimed (Zhang, arXiv 2605.02518) and still disputed, says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture111.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture133.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture137.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture169.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture177.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture180.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture183.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture189.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture199.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture298.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture384b.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture389a.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture392e.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture392f.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture395a.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture399c.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture40.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture402.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture434d.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture434e.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture84.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ }
+]

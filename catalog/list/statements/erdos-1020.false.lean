@@ -1,0 +1,71 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+import EurekaLib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-1020`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/1020.lean` at 5f895c05f41b, theorem `erdos_1020`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
+`EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
+803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
+
+/-!
+# Erdős Problem 1020
+
+*References:*
+- [erdosproblems.com/1020](https://www.erdosproblems.com/1020)
+- [BDE76] Bollobás, B. and Daykin, D. E. and Erdős, P., *Sets of independent edges of a hypergraph*.
+  Quart. J. Math. Oxford Ser. (2) (1976), 25--32.
+- [Er65d] Erdős, P., *A problem on independent {$r$}-tuples*. Ann. Univ. Sci. Budapest. Eötvös Sect.
+  Math. (1965), 93--95.
+- [ErGa59] Erdős, P. and Gallai, T., *On maximal paths and circuits of graphs*. Acta Math. Acad.
+  Sci. Hungar. (1959), 337-356 (unbound insert).
+- [FLM12] Frankl, Peter and Łuczak, Tomasz and Mieczkowska, Katarzyna, *On matchings in
+  hypergraphs*. Electron. J. Combin. (2012), Paper 42, 5.
+- [FRR12] Frankl, Peter and Rödl, Vojtech and Ruciński, Andrzej, *On the maximum number of edges in
+  a triple system not containing a disjoint family of a given size*. Combin. Probab. Comput. (2012),
+  141--148.
+- [Fr17] Frankl, Peter, *Proof of the {E}rdős matching conjecture in a new range*. Israel J. Math.
+  (2017), 421--430.
+- [Fr87] Frankl, Peter, *The shifting technique in extremal set theory*. (1987), 81--110.
+- [HLS12] Huang, Hao and Loh, Po-Shen and Sudakov, Benny, *The size of a hypergraph and its matching
+  number*. Combin. Probab. Comput. (2012), 442--450.
+- [Kl68] Kleitman, Daniel J., *Maximal number of subsets of a finite set no {$k$} of which are
+  pairwise disjoint*. J. Combinatorial Theory (1968), 157--163.
+- [KoKu23] Kolupaev, Dmitriy and Kupavskii, Andrey, *Erdős matching conjecture for almost perfect
+  matchings*. Discrete Math. (2023), Paper No. 113304, 9.
+- [LuMi14] Łuczak, Tomasz and Mieczkowska, Katarzyna, *On {E}rdős' extremal problem on matchings in
+  hypergraphs*. J. Combin. Theory Ser. A (2014), 178--194.
+-/
+
+section
+
+namespace Erdos1020
+
+/-- The maximum number of edges in an `r`-uniform hypergraph on `n` vertices containing no
+matching of size `k` (i.e. no `k` pairwise vertex-disjoint edges). -/
+noncomputable def f (n r k : ℕ) : ℕ :=
+  Hypergraph.extremalNumber n r fun H ↦ ¬ H.HasHypergraphMatching k
+
+/-- The negation of `eureka_erdos_1020`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_1020_false :
+    ¬ (∀ (r : ℕ) (hr : 3 ≤ r) (n k : ℕ) (hk : 0 < k) (hrk : r * k - 1 ≤ n), f n r k = max ((r * k - 1).choose r)
+      (n.choose r - (n - k + 1).choose r)) := by
+  sorry

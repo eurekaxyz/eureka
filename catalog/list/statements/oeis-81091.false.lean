@@ -1,0 +1,52 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `oeis-81091`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/OEIS/81091.lean` at 5f895c05f41b, theorem `conjectureA81091`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Primes of the form 2^n + 2^i + 1
+
+There are infinite primes of the form $2^n + 2^i + 1$, with $0 < i < n$.
+See Wagstaff (2001) where this conjecture is posed.
+
+*References:*
+- [A81091](https://oeis.org/A81091)
+- Samuel S. Wagstaff, Jr., [Prime Numbers with a fixed number of one bits or zero bits in their binary representation](http://projecteuclid.org/euclid.em/999188636), Exp. Math. vol. 10, issue 2 (2001) 267.
+-/
+
+section
+
+namespace OeisA81091
+
+/-- Primes with $m$ one bits in their binary representation. -/
+def isPrimeBitsSet (m p : ℕ) : Prop :=
+  p.Prime ∧ p.bits.count true = m
+
+/-- Primes in A81091 have exactly $3$ set bits in binary representation ($2^n + 2^i + 1$). -/
+def A (p : ℕ) : Prop :=
+  isPrimeBitsSet 3 p
+
+/-- The negation of `eureka_oeis_81091`: settling the problem the other way. -/
+theorem _root_.eureka_oeis_81091_false :
+    ¬ (Set.Infinite {p : ℕ | A p}) := by
+  sorry

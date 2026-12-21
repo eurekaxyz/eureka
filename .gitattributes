@@ -1,0 +1,7 @@
+# Hashes are taken over exact bytes, so line endings must never change on checkout.
+* text=auto eol=lf
+*.png binary
+*.so  binary
+catalog/lib/** linguist-vendored
+catalog/list/*.json linguist-generated
+site/vendor/** linguist-vendored

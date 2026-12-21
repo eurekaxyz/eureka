@@ -1,0 +1,56 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `wiki-agrawal-conjecture`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Wikipedia/Agrawal.lean` at 5f895c05f41b, theorem `agrawal_conjecture`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Agrawal's conjecture
+
+Agrawal's conjecture is a stronger version of the theorem that forms the basis
+of the AKS primality test. If true, it would significantly improve the
+efficiency of primality testing.
+
+The conjecture states that for coprime $n$ and $r$, if the polynomial congruence
+$(X-1)^n \equiv X^n-1 \pmod{n, X^r-1}$ holds, then $n$ is either prime or $n^2 \equiv 1 \pmod{r}$.
+
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Agrawal%27s_conjecture)
+- [AIM Math](https://aimath.org/WWN/primesinp/articles/html/50a/)
+- [Paper](https://eprint.iacr.org/2009/008.pdf)
+-/
+
+section
+
+open Polynomial
+
+namespace AgrawalConjecture
+
+/-- The negation of `eureka_wiki_agrawal_conjecture`: settling the problem the other way. -/
+theorem _root_.eureka_wiki_agrawal_conjecture_false :
+    ¬ (∀ (n r : ℕ), n > 1 → r > 0 → n.gcd r = 1 →
+      let R := Polynomial (ZMod n)
+      let X : R := Polynomial.X
+      let I : Ideal R := Ideal.span ({X^r - 1} : Set R)
+      Ideal.Quotient.mk I ((X - 1)^n) = Ideal.Quotient.mk I (X^n - 1) →
+      (n.Prime ∨ (n^2 : ZMod r) = 1)) := by
+  sorry

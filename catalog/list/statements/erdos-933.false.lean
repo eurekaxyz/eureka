@@ -1,0 +1,52 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-933`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/933.lean` at 5f895c05f41b, theorem `erdos_933`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Erdős Problem 933
+
+*References:*
+- [erdosproblems.com/933](https://www.erdosproblems.com/933)
+- [Er76d] Erdős, P, Problems and results on number theoretic properties of consecutive integers and
+  related questions. Proceedings of the Fifth Manitoba Conference on Numerical Mathematics (Univ.
+  Manitoba, Winnipeg, Man., 1975) (1976), 25-44.
+-/
+
+section
+
+open Filter
+
+namespace Erdos933
+
+/-- The 2-adic valuation of $n(n+1)$. -/
+def k (n : ℕ) : ℕ := padicValNat 2 (n * (n + 1))
+
+/-- The 3-adic valuation of $n(n+1)$. -/
+def l (n : ℕ) : ℕ := padicValNat 3 (n * (n + 1))
+
+/-- The negation of `eureka_erdos_933`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_933_false :
+    ¬ (atTop.limsup (fun n : ℕ ↦
+      ((((2 ^ k n * 3 ^ l n : ℕ) : ℝ) / ((n : ℝ) * Real.log (n : ℝ))) : EReal)) = ⊤) := by
+  sorry

@@ -1,0 +1,49 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-428`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/428.lean` at 5f895c05f41b, theorem `erdos_428`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Erdős Problem 428
+
+*Reference:* [erdosproblems.com/428](https://www.erdosproblems.com/428)
+-/
+
+section
+
+open Nat Filter Set
+
+namespace Erdos428
+
+/--
+The density ratio of set $A$ up to $n$ relative to the prime counting function $\pi(n)$.
+-/
+noncomputable def primeDensityRatio (A : Set ℕ) (n : ℕ) : ℝ :=
+  (A ∩ Icc 1 n).ncard / (primeCounting n)
+
+/-- The negation of `eureka_erdos_428`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_428_false :
+    ¬ (∃ A : Set ℕ,
+      (∃ᶠ n in atTop, ∀ a ∈ A, 0 < a → a < n → (n - a).Prime) ∧
+      liminf (fun n ↦ primeDensityRatio A n) atTop > 0) := by
+  sorry

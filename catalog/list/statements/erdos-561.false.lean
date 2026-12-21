@@ -1,0 +1,66 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+import EurekaLib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-561`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/561.lean` at 5f895c05f41b, theorem `erdos_561`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
+`EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
+803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
+
+/-!
+# Erdős Problem 561
+
+*References:*
+- [erdosproblems.com/561](https://www.erdosproblems.com/561)
+- [BEFRS78] Burr, S. A. and Erdős, P. and Faudree, R. J. and Rousseau, C. C. and Schelp, R. H.,
+  Ramsey-minimal graphs for multiple copies. Nederl. Akad. Wetensch. Indag. Math. (1978), 187-195.
+- [Ch26] Y. Chen, *Formalized Results on Written on the Wall II, Erdős Problems 561 and 719,
+  Tree Hitting-Time Asymmetry, and OEIS A217785 in Lean 4*,
+  [yingchen066/lhd-extremal-graphs-lean](https://github.com/yingchen066/lhd-extremal-graphs-lean)
+  (2026), registered as
+  [PALOMAR-2026-12-04-000016](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000016).
+-/
+
+section
+
+namespace Erdos561
+
+open SimpleGraph
+
+/-- `F(s,n)` is the disjoint union of the stars $K_{1,n_i}$. The vertex $(i,0)$ is the center
+of component $i$; its other $n_i$ vertices are leaves. -/
+local notation "F(" s ", " n ")" =>
+  fromRel (fun (u v : Σ i : Fin s, Fin (n i + 1)) ↦
+    Sigma.fst u = Sigma.fst v ∧
+      (Fin.val (Sigma.snd u) = 0 ∨ Fin.val (Sigma.snd v) = 0))
+
+/-- The negation of `eureka_erdos_561`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_561_false :
+    ¬ (∀ (s t : ℕ), 1 ≤ s → 1 ≤ t →
+    ∀ (n : Fin s → ℕ) (m : Fin t → ℕ),
+      Antitone n → Antitone m → (∀ i, 1 ≤ n i) → (∀ j, 1 ≤ m j) →
+      sizeRamsey F(s, n) F(t, m) =
+        ∑ k ∈ Finset.Icc 2 (s + t),
+          ((Finset.univ : Finset (Fin s × Fin t)).filter
+            (fun p ↦ (p.1.val + 1) + (p.2.val + 1) = k)).sup
+              (fun p ↦ n p.1 + m p.2 - 1)) := by
+  sorry

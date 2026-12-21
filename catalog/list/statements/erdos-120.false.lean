@@ -1,0 +1,51 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-120`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/120.lean` at 5f895c05f41b, theorem `erdos_120`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Erdős Problem 120
+
+*Reference:*
+- [erdosproblems.com/120](https://www.erdosproblems.com/120)
+- [St20](http://matwbn.icm.edu.pl/ksiazki/fm/fm1/fm1111.pdf) Steinhaus, Hugo, Sur les distances des points dans les ensembles de measure positive. Fund. Math. (1920), 93-104.
+-/
+
+section
+
+open Set MeasureTheory
+
+namespace Erdos120
+
+/--
+There exists a set $E \subseteq \mathbb{R}$, dependent on set $A \subseteq \mathbb{R}$,
+of positive measure which does not contain any set of the shape $a * A + b$
+for some $a,b \in \mathbb{R}$ and $a \neq 0$?
+-/
+def Erdos120For (A : Set ℝ) : Prop := ∃ E : Set ℝ,
+  MeasurableSet E ∧ 0 < volume E ∧ ∀ a b : ℝ, a ≠ 0 → ¬ .image (fun x => a * x + b) A ⊆ E
+
+/-- The negation of `eureka_erdos_120`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_120_false :
+    ¬ (∀ A : Set ℝ, A.Infinite → Erdos120For A) := by
+  sorry

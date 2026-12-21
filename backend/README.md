@@ -1,0 +1,41 @@
+# Backend
+
+The chain is the source of truth. The server holds no keys: it takes reveals, checks them against the on-chain commit and the 2-hour rule, publishes them, queues them for the checkers and collects objections.
+
+| File | What |
+|---|---|
+| `server.mjs` | the HTTP API |
+| `chain.mjs` | addresses, instructions and account layouts, the same as in `program/src/lib.rs` |
+| `checker-agent.mjs` | runs on a checker's own machine: takes the queue, checks the hash and the proof, signs the vote with that checker's key |
+| `ops.mjs` | the mathematicians' tool: see objections, pause, rule |
+| `admin.mjs` | set up the program and put a new list root on chain |
+| `checker/check-lean.py` | the proof check itself |
+| `checker/selftest/` | proofs the checker must accept and proofs it must refuse, including one that attacks the machine |
+| `test/e2e.mjs` | the program, the API and two checker agents on a local validator |
+
+## API
+
+| | |
+|---|---|
+| `GET /api/health` | program address, list size and root |
+| `GET /api/list` | the open list |
+| `GET /api/state` | settings, registered problems, timers and launched coins |
+| `GET /api/problems/:id` | one problem: statements, commits, votes, rulings, objections |
+| `POST /api/reveal` | a proof and its salt for a commit already on chain |
+| `GET /api/reveals/:commit` | the revealed proof and the checkers' signed reports |
+| `GET /api/queue` | what waits for a check |
+
+## The checker
+
+A proof is a program: Lean runs whatever code it holds. So the check runs in a `bubblewrap` sandbox with no network, an empty environment and nothing of the machine in sight except Lean, the packages and the library, all read-only. The Lake cache is deleted before every check, so one proof cannot leave anything for the next. If the sandbox cannot start, the check fails.
+
+Inside it, `lake comparator` (Lean 4.35 or newer) builds and exports the proof, compares the theorem and the definitions it uses with the listed statement, allows only `propext`, `Quot.sound` and `Classical.choice`, and replays everything in the kernel.
+
+## Run it
+
+```bash
+npm ci
+npm test        # needs solana-test-validator in PATH and ../program/build/eureka_launch.so
+```
+
+`deploy/` has a Dockerfile, a compose file and example settings. Real keys never belong in this folder.

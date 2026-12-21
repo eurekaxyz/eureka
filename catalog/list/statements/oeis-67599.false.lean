@@ -1,0 +1,55 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `oeis-67599`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/OEIS/67599.lean` at 5f895c05f41b, theorem `conjecture`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Decimal encoding of the prime factorization of $n$
+
+If $n$ has prime factorization $p_1^{e_1} \dots p_r^{e_r}$ with $p_1 < \dots < p_r$,
+then its decimal encoding is $p_1 e_1 \dots p_r e_r$.
+
+*References:*
+- [A067599](https://oeis.org/A067599)
+-/
+
+section
+
+namespace OeisA67599
+
+/-- Concatenates two natural numbers $a$ and $b$ base 10. -/
+def concatenateNats (a b : ℕ) : ℕ :=
+  a * (10 ^ (Nat.digits 10 b).length) + b
+
+/-- Decimal encoding of the prime factorization of $n$. -/
+def a (n : ℕ) : ℕ :=
+  if n < 2 then 0
+  else
+    let factors : List ℕ := n.primeFactorsList.dedup
+    let flat_list : List ℕ := factors.flatMap fun p ↦ [p, n.primeFactorsList.count p]
+    flat_list.foldl concatenateNats 0
+
+/-- The negation of `eureka_oeis_67599`: settling the problem the other way. -/
+theorem _root_.eureka_oeis_67599_false :
+    ¬ (∃ n : ℕ, 2 ≤ n ∧ a n = n) := by
+  sorry

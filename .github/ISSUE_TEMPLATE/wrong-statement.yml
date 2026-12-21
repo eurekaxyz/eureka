@@ -1,0 +1,17 @@
+name: A statement is wrong
+description: The Lean statement does not say what the problem says.
+title: "Wrong statement: "
+labels: ["wrong statement"]
+body:
+  - type: input
+    id: problem
+    attributes:
+      label: Problem id
+      placeholder: erdos-242
+    validations: { required: true }
+  - type: textarea
+    id: difference
+    attributes:
+      label: Where they differ
+      description: Quote the line and say what it should be.
+    validations: { required: true }

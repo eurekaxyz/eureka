@@ -1,0 +1,14 @@
+{
+ "about": "Problems Formal Conjectures still marks open that Eureka leaves out of its list, with the reason. tools/import-fc.py reads this file.",
+ "problems": {
+  "arxiv-2612-08871-maximumdiversity": "Frankl–Wang diversity: proved for n ≥ 6000 (found in the December 2026 screening); left out to be safe",
+  "arxiv-2501-03234-arithmeticsums-conjecture-1-1": "S(k) > 0: settled asymptotically by Renneson (2026); left out to be safe",
+  "erdos-59-c4": "an affirmative answer is reported in a preprint (Yang 2026), says Formal Conjectures",
+  "green-69": "an affirmative answer is reported in a preprint ([Sa26, Corollary 1.2]), says Formal Conjectures",
+  "green-70": "an affirmative answer is reported in a preprint ([Sa26, Corollary 1.2]), says Formal Conjectures",
+  "green-13": "a negative answer for every fixed exponent is reported in [Da26], not independently reviewed, says Formal Conjectures",
+  "paper-conjugacyclasssizes": "a preprint (Damele) claims the general case, says Formal Conjectures",
+  "wiki-bochnerrieszconjecture-bochner-riesz-conjecture3": "claimed solved in a September 2026 preprint (OpenAI), says Formal Conjectures",
+  "wiki-zarembaconjecture-zaremba-conjecture": "a proof is claimed (Zhang, arXiv 2605.02518) and still disputed, says Formal Conjectures"
+ }
+}

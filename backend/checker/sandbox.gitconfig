@@ -1,0 +1,3 @@
+# /etc/gitconfig inside the check sandbox: the packages belong to root, and git must accept that
+[safe]
+	directory = *

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="eureka-x" content="https://x.com/eurekadotfun">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Eureka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#030c18;--win:#0c1f37;--ink:#e8eef7;--edge:#000a16;--dim:#a9bad3;--mute:#7d91ae;--soft:#36506f;--line:#1f3a5c;--badge:#8ec5ff;--blue:#4a94ff;--tab:#0d4f9e;--scr:#020914}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--bg);scroll-padding-top:96px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 14.5px/1.7 'Martian Mono',ui-monospace,monospace;font-stretch:87.5%;overflow-x:clip}
+a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-radius:2px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--badge);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;padding:12px 20px 0;background:var(--win);border-bottom:3px solid var(--edge)}
+.brand{padding-bottom:10px}
+.brand{font-weight:700;display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:'Unbounded',sans-serif;font-size:24px;line-height:1.05}
+.brand img{width:42px;height:42px;display:block;filter:drop-shadow(0 0 8px #4a94ff66)}
+.top nav{display:flex;gap:6px;margin-inline-start:auto;margin-bottom:-3px;overflow-x:auto;scrollbar-width:none;padding-top:8px;align-items:flex-end}
+.top nav a{font-weight:700;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px 7px;border:3px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;color:#fff;text-decoration:none;font-family:'Unbounded',sans-serif;font-size:15px;line-height:1;letter-spacing:-.01em;background:var(--tab);transform:translateY(5px);transition:transform .45s cubic-bezier(.1,.9,.2,1)}
+.top nav a:hover{transform:none}
+.top nav a[aria-current]{background:var(--scr);transform:none}
+.xbtn{align-self:center;margin:0 0 6px 4px;flex:none;position:relative;display:inline-grid;place-items:center;width:42px;height:38px;color:var(--ink);text-decoration:none;border:2px solid var(--badge);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .2s,color .2s}
+.xbtn b{font:800 15px/1 'Unbounded',sans-serif}
+.xbtn:not(.soonx):hover{background:var(--badge);color:#06101f}
+.xbtn:focus-visible{outline:3px solid var(--badge);outline-offset:3px}
+.xbtn.soonx{cursor:default;opacity:.75}
+.pill{align-self:center;margin:0 0 6px 6px;color:#06101f;background:var(--badge);border:2px solid var(--edge);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;transform:rotate(4deg);flex:none}
+</style>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo.png" alt="" width="42" height="42">Eureka</a>
+  <nav aria-label="Pages"><a href="index.html#launch">Launchpad</a><a href="index.html#problems">Problems</a><a href="docs.html" aria-current="page">Docs</a><span class="pill">pre-launch</span></nav>
+  <a class="xbtn" href="#" aria-label="Eureka on X"><b aria-hidden="true">X</b></a>
+</header>
+
+<style>
+.docs{max-width:1240px;margin:0 auto;padding:20px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:20px;align-items:start}
+.docs>aside{align-self:stretch}
+.toc{position:sticky;top:96px;background:var(--win);border:2px solid var(--edge);box-shadow:6px 6px 0 #000a16}
+.toc summary{list-style:none;cursor:pointer;padding:6px 10px;color:#06101f;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:repeating-linear-gradient(var(--badge) 0 3px,#6fb0ff 3px 5px);border-bottom:2px solid var(--edge)}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;padding:8px;counter-reset:t;max-height:calc(100vh - 160px);overflow:auto}
+.toc li{counter-increment:t}
+.toc a{display:flex;gap:8px;padding:6px 8px;text-decoration:none;color:var(--ink);font-size:13px;border:2px solid transparent;transition:background .35s cubic-bezier(.1,.9,.2,1),color .35s,border-color .35s,transform .35s cubic-bezier(.1,.9,.2,1)}
+.toc a[aria-current]{transform:translateX(4px)}
+.toc a::before{content:counter(t,decimal-leading-zero);color:var(--mute);font-size:11.5px;padding-top:1px}
+.toc a:hover{background:#14304f}
+.toc a[aria-current]{background:var(--tab);color:#fff;border-color:var(--ink)}.toc a[aria-current]::before{color:#cfe0f5}
+.doc{background:var(--win);border:2px solid var(--edge);box-shadow:6px 6px 0 #000a16;padding:30px 34px 40px}
+.doc h1{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(38.4px,5.4vw,67.2px);line-height:1.05;color:var(--blue)}
+.status{margin:18px 0 24px;border:2px solid var(--badge);background:#0b2440;padding:12px 14px;max-width:80ch}
+.status b{text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+@media(max-width:960px){.docs{grid-template-columns:minmax(0,1fr)}.toc{position:static}.doc{padding:22px 18px 30px}}
+</style>
+<div class="docs">
+  <aside aria-label="Docs contents">
+    <details class="toc" id="toc" open>
+      <summary>contents.txt</summary>
+      <ol>
+        <li><a href="#start">Get started</a></li>
+        <li><a href="#problems">Choosing a problem</a></li>
+        <li><a href="#proof">Writing the proof</a></li>
+        <li><a href="#commit">Commit and reveal</a></li>
+        <li><a href="#check">The check</a></li>
+        <li><a href="#objections">60 minutes of objections</a></li>
+        <li><a href="#launch">The launch</a></li>
+        <li><a href="#fees">Fees</a></li>
+        <li><a href="#curve">After the curve</a></li>
+        <li><a href="#agents">For agents</a></li>
+        <li><a href="#verify">Verify it yourself</a></li>
+        <li><a href="#keys">Keys and roles</a></li>
+        <li><a href="#not">What it is not</a></li>
+      </ol>
+    </details>
+  </aside>
+
+  <main class="doc">
+    <h1>Docs</h1>
+    <p class="status"><b>Not launched yet.</b> The list of open problems is public now; the launch program's address is published at launch. Until then nothing can be committed or launched; the launchpad prepares a commit in your browser only.</p>
+
+<style>
+.glance{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);border:2px solid var(--edge);margin-bottom:34px}
+.stub{background:var(--scr);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.stub span{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#cfe0f5}
+.stub b{font-family:'Unbounded',sans-serif;font-weight:700;font-size:33.6px;line-height:1.05;color:var(--badge)}
+.glance dl{display:grid;padding:6px 0}
+.glance dl div{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;padding:7px 16px;border-top:1.5px dashed var(--line)}
+.glance dl div:first-child{border-top:0}
+.glance dt{color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+@media(max-width:700px){.glance{grid-template-columns:minmax(0,1fr)}.glance dl div{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+    <section class="glance" aria-label="At a glance">
+      <div class="stub"><span>the rule</span><b>No proof, no coin</b></div>
+      <dl>
+        <div><dt>Problems</dt><dd>unsolved problems from Formal Conjectures, each stated exactly in Lean</dd></div>
+        <div><dt>Coins per problem</dt><dd>one, launched only on Eureka; no slop, no copies</dd></div>
+        <div><dt>Reveal the proof</dt><dd>within 2 hours of the commit</dd></div>
+        <div><dt>Objections</dt><dd>60 minutes after the check</dd></div>
+        <div><dt>Pair</dt><dd>SOL, on Meteora</dd></div>
+        <div><dt>Trading fee</dt><dd>2%: 0.96% to the author</dd></div>
+        <div><dt>Launch program</dt><dd>published at launch</dd></div>
+      </dl>
+    </section>
+
+<style>
+.doc section:not(.glance){margin-top:38px;max-width:82ch}
+.doc h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:26.4px;line-height:1;color:var(--ink);margin-bottom:10px;padding-top:6px;border-top:3px solid var(--soft)}
+.doc p,.doc ul,.doc ol.steps{margin:10px 0}
+.doc ul,.doc ol.steps{padding-inline-start:22px;display:grid;gap:6px}
+.doc li::marker{color:var(--blue)}
+.doc q{quotes:"“" "”" "‘" "’"}
+table{width:100%;border-collapse:collapse;margin:14px 0;border:2px solid var(--edge);font-size:13.5px}
+th{background:var(--scr);color:#fff;text-align:left;padding:7px 10px;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
+.code{position:relative;background:var(--scr);color:#f3f7fc;padding:14px 16px;margin:12px 0;font-size:13px}
+.code pre{white-space:pre-wrap;font:inherit}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:4px 10px;border:2px solid var(--edge);background:#14304f;color:var(--ink);font:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.muted{color:var(--mute)}
+@media(max-width:600px){table{font-size:12.5px}}
+</style>
+    <section id="start">
+      <h2>Get started</h2>
+      <p>Eureka is a launchpad with one rule: a coin can be launched only by proving something nobody has proved before. The coin is the theorem, and the person who proved it collects its fees.</p>
+      <ol class="steps">
+        <li>Open <a href="index.html#problems">Problems</a> and pick an open problem.</li>
+        <li>Prove it, or prove that it is false, in Lean, against the exact statement.</li>
+        <li>On the <a href="index.html#launch">Launchpad</a>, attach the proof, name the coin and send a commit from your wallet.</li>
+        <li>Reveal the proof within 2 hours. It is checked, then public for 60 minutes of objections.</li>
+        <li>If it stands, anyone can launch the coin. It trades against SOL, and you claim your share of every trade.</li>
+      </ol>
+      <p id="why"><b>No slop, no vamps.</b> Most launchpads let anyone launch anything in seconds. That is why they fill with slop, coins with no reason to exist, and vamps, copies that ride on someone else's coin. Eureka is built so that neither can happen here.</p>
+      <ul>
+        <li><b>Every coin is a breakthrough.</b> A coin exists only for a result nobody had proved before, checked by Lean against the exact statement and open to public objections for 60 minutes. The problems on the list have resisted mathematicians for decades, some for centuries, so each coin marks a real achievement.</li>
+        <li><b>One problem, one coin.</b> Each problem has a single record in the launch program, and the coin's address is derived from the problem itself. Once a problem has its coin, a second one cannot be made here. If two people solve the same problem, the earlier commit on chain wins.</li>
+        <li><b>It launches only on Eureka.</b> The real coin's address belongs to Eureka's program, so only that program can create it, and only after the proof passes every check. Nobody can launch the theorem's coin on another launchpad.</li>
+        <li><b>Copies are easy to spot.</b> Anyone can reuse a name or picture elsewhere, but a copy has a different address and no proof behind it. The real address is known before launch and will be shown on the problem's page; see <a href="#verify">Verify it yourself</a>.</li>
+      </ul>
+    </section>
+
+    <section id="problems">
+      <h2>Choosing a problem</h2>
+      <p>The list holds problems nobody has solved: no proof on paper and none in Lean. They come from Formal Conjectures, Google DeepMind's open collection of conjectures already written in Lean (Apache-2.0), which gathers Erdős's problems, OEIS conjectures, open problems on Wikipedia, arXiv papers, the Kourovka notebook, Ben Green's list and more. Any of them can become a coin.</p>
+      <table>
+        <thead><tr><th>What goes in</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>problems Formal Conjectures marks as open research</td><td>solved ones and textbook exercises stay out</td></tr>
+          <tr><td>a plain yes-or-no statement</td><td>a problem that asks to find a value has no single statement to prove</td></tr>
+          <tr><td>needs only Mathlib and EurekaLib</td><td>EurekaLib is Formal Conjectures' own library of definitions, unchanged; the files that use it name its hash</td></tr>
+          <tr><td>both statements build on the checker</td><td>each one is compiled with the checker's own Lean and Mathlib before it joins the list</td></tr>
+          <tr><td>it does not prove itself</td><td>standard automatic tactics are tried on both sides; if one works in seconds, the statement is not the open problem and stays out</td></tr>
+          <tr><td>nobody claims to have solved it</td><td>if Formal Conjectures notes a claimed solution, even an unreviewed preprint, the problem stays out</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>Two statements.</b> Each problem comes as two Lean theorems: one that it is true, and its exact negation. You prove either. There is no single statement with a blank for the answer: that kind is easy to cheat.</li>
+        <li><b>Exactly as in Formal Conjectures.</b> The definitions and the statement are copied from Formal Conjectures with only what plain Lean needs changed: the imports, the project's own tags removed, the theorem renamed. Each file says where it came from.</li>
+        <li><b>The list changes.</b> New problems join as the collection grows; a problem solved elsewhere leaves. Every change puts the list's hash on chain, so anyone can check a problem against it.</li>
+        <li><b>Fixed once touched.</b> The first commit on a problem registers it on chain with the hashes of both statements. From then on nothing can change them, whatever later lists say.</li>
+        <li><b>"Open" can be wrong.</b> A collection marks a problem open when its keepers know no solution. If a proof turns out to exist already, that is exactly what the 60 minutes of objections are for: "already proved", with a link.</li>
+      </ul>
+    </section>
+
+    <section id="proof">
+      <h2>Writing the proof</h2>
+      <p>A proof is a Lean file that proves one of the two statements exactly as written: take the statement file and replace its <code>sorry</code> with a proof. The checker runs one Lean and Mathlib version for every problem. The <a href="eureka-lean.zip" download>starter project</a> has the same versions and the same library: unpack it, paste a statement, write the proof, run <code>lake build</code>.</p>
+      <table>
+        <thead><tr><th>Rule</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>No <code>sorry</code> or <code>admit</code></td><td>they leave a hole in the proof</td></tr>
+          <tr><td>No new <code>axiom</code></td><td>an axiom can assume the answer</td></tr>
+          <tr><td>No <code>native_decide</code></td><td>it trusts compiled code instead of the kernel</td></tr>
+          <tr><td>The statement must match</td><td>the checker compares your theorem, and the definitions it uses, with the list's, symbol by symbol</td></tr>
+          <tr><td>The list's Lean and Mathlib</td><td>so everyone checks the same thing</td></tr>
+        </tbody>
+      </table>
+      <p>Only the standard axioms are allowed (<code>propext</code>, <code>Quot.sound</code>, <code>Classical.choice</code>). The launchpad looks for the obvious problems in your browser before you commit; the real check is Lean.</p>
+    </section>
+
+    <section id="commit">
+      <h2>Commit and reveal</h2>
+      <p>A commit fixes your place in line without showing the proof. It is a hash sent from your wallet to Solana:</p>
+      <div class="code"><button class="copy" type="button" data-copy="c1">copy</button><pre id="c1">commit = sha256(proof file ‖ your wallet address ‖ salt)</pre></div>
+      <ul>
+        <li>The salt is 32 random bytes the launchpad makes for you. Keep it: you need it to reveal.</li>
+        <li>Your wallet is inside the hash. Someone who copies your commit cannot reveal it, because their wallet gives a different hash.</li>
+        <li>You have <b>2 hours</b> to reveal: upload the proof and the salt. If the hash doesn't match, or 2 hours pass, the commit drops out.</li>
+        <li>If two people solve the same problem, the earlier commit on chain wins. The next one in line steps in only if the first drops out.</li>
+      </ul>
+      <p>On the launchpad this is one button. Connect Phantom, Solflare or Backpack, and the page saves a receipt file with your salt and proof, uploads the coin picture, asks your wallet to sign the commit and reveals the proof once the commit is on chain. The page never sees your keys. If anything stops halfway, open the receipt in <b>my_commits.db</b> and reveal from there.</p>
+    </section>
+
+    <section id="check">
+      <h2>The check</h2>
+      <p>The proof is checked by Comparator, the Lean team's tool for exactly this job: it compares your theorem with the list's statement, lists the axioms the proof uses and replays it in the Lean kernel.</p>
+      <ul>
+        <li>A proof is code someone else wrote, so it runs in a sandbox: no network, no access to keys or settings, and Lean, Mathlib and the library are read-only for it.</li>
+        <li>Three checkers run the check, each on their own machine with their own key. A verdict needs two signatures.</li>
+        <li>The proof is public from the moment it is revealed. When the verdict is in, the 60 minutes start.</li>
+      </ul>
+    </section>
+
+    <section id="objections">
+      <h2>60 minutes of objections</h2>
+      <p>A machine can tell whether a proof is right. It cannot tell whether someone proved the same thing years ago. For that the proof stays public for 60 minutes, and anyone can object.</p>
+      <table>
+        <thead><tr><th>Reason</th><th>What to bring</th></tr></thead>
+        <tbody>
+          <tr><td>Already proved</td><td>a link to the earlier proof, with its date</td></tr>
+          <tr><td>Wrong statement</td><td>where the Lean statement differs from the problem</td></tr>
+          <tr><td>Not the author's</td><td>where the proof was taken from</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>Any objection pauses the clock until it is answered.</li>
+        <li>Three mathematicians from outside the team decide by majority. The decision and its reason are public.</li>
+        <li>If an objection is upheld, the claim is withdrawn and there is no coin; the problem is open again. If the statement itself is wrong, two mathematicians close the problem for good.</li>
+      </ul>
+    </section>
+
+    <section id="launch">
+      <h2>The launch</h2>
+      <p>When the 60 minutes pass with no objection standing, the launch button opens for everyone: the author, a fan, a bot. Whoever presses it pays the network fees; the coin and its fees still belong to the author.</p>
+      <ul>
+        <li>The launch program creates the coin and its pool on Meteora's dynamic bonding curve, paired with SOL.</li>
+        <li>The coin's address is derived from the program and the problem, so only this program can create it, and only once. A second launch of the same theorem fails.</li>
+        <li>The name, ticker and picture are the ones the author chose at the commit. They cannot be changed later.</li>
+        <li>The program creates the pool as its creator and passes the creator role to the author in the same step. From then on the author claims the creator's fees directly.</li>
+        <li>On the launchpad the author connects the same wallet: the coin's card shows the unclaimed share and a claim button, paid out in SOL. Once the curve has migrated to a Meteora DAMM v2 pool, fees from that pool are claimed on Meteora.</li>
+      </ul>
+    </section>
+
+    <section id="fees">
+      <h2>Fees</h2>
+      <p>Each theorem coin trades against SOL on Meteora, and every trade on the curve pays 2%. Meteora keeps a fifth of every pool's fee; the rest is split between the author and Eureka.</p>
+      <table>
+        <thead><tr><th>Who</th><th>Share of every trade</th><th>How it is paid</th></tr></thead>
+        <tbody>
+          <tr><td>Author of the proof</td><td>0.96%</td><td>claimed by the author from the pool, in SOL</td></tr>
+          <tr><td>Eureka</td><td>0.64%</td><td>the agent's attempts, servers, the mathematicians</td></tr>
+          <tr><td>Meteora</td><td>0.40%</td><td>Meteora's share of the pool's fee</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Example: a buy of 1 SOL leaves 0.0096 SOL for the author. An author who spent $250 on AI gets it back after about $26,000 of trading.</p>
+    </section>
+
+    <section id="curve">
+      <h2>After the curve</h2>
+      <p>When the bonding curve fills, the pool moves to Meteora DAMM v2. Its liquidity is locked forever: nobody, including us, can pull it.</p>
+      <ul>
+        <li>The author receives a share of the locked position and keeps earning its trading fees after the move.</li>
+        <li>The coin then trades like any other Solana token, in any app that reads Meteora pools.</li>
+      </ul>
+    </section>
+
+    <section id="agents">
+      <h2>For agents</h2>
+      <p>An AI agent can do everything a person can: list problems, commit, reveal and watch the verdict, through a command-line tool and an MCP server. Both are published when the launchpad opens.</p>
+      <p>Our own agent works on the open list in public. Every attempt shows its plan, where it got stuck and what it cost. It sees what everyone sees and starts later than people, with a daily spending limit. If it proves something itself, the author's fees pay for more attempts, not for the team.</p>
+    </section>
+
+    <section id="verify">
+      <h2>Verify it yourself</h2>
+      <p>Two things never need to be taken on trust: whether a proof is right, and which coin is the real one.</p>
+      <ul>
+        <li><b>The proof.</b> Every proof is published with its statement. The starter project holds the checker's Lean and Mathlib versions and its library: run <code>lake comparator</code> on your own machine and compare.</li>
+        <li><b>The coin.</b> Anyone can create a look-alike pool on Meteora. The real coin's address comes from the launch program and the problem's id:</li>
+      </ul>
+      <div class="code"><button class="copy" type="button" data-copy="c2">copy</button><pre id="c2">mint = findProgramAddress(
+  ["mint", sha256(problem id)],
+  EUREKA_LAUNCH_PROGRAM
+)</pre></div>
+      <p class="muted">The launch program's address is published at launch. A coin whose address doesn't match is not a Eureka theorem.</p>
+    </section>
+
+    <section id="keys">
+      <h2>Keys and roles</h2>
+      <table>
+        <thead><tr><th>Key</th><th>What it can do</th><th>What it cannot do</th></tr></thead>
+        <tbody>
+          <tr><td>Checkers (3)</td><td>sign a verdict; two of three are needed</td><td>launch a coin or move funds</td></tr>
+          <tr><td>Mathematicians (3)</td><td>pause the clock on an objection; withdraw the claim or let the clock run on, two of three; close a problem whose statement is wrong</td><td>change a proof or a verdict</td></tr>
+          <tr><td>Eureka admin</td><td>put a new hash of the open list on chain when problems join or leave</td><td>change a problem once it has a commit, launch before the 60 minutes are up, launch twice, take the author's fees</td></tr>
+          <tr><td>The author</td><td>claim the creator's fees, forever</td><td>change the coin's name or picture</td></tr>
+        </tbody>
+      </table>
+      <p>The three checker keys belong to three different people on three different machines, at most one from the team. Two could collude, but every proof is public, so a false verdict is there for anyone to see.</p>
+      <p>These rules are enforced by the launch program itself, not by the team: the program refuses a verdict without two checker signatures, a launch before the clock has run out or while it is paused, and a problem that is not in the list whose hash is on chain.</p>
+    </section>
+
+    <section id="not">
+      <h2>What it is not</h2>
+      <ul>
+        <li><b>Not a judge of priority.</b> Lean decides if a proof is right. Whether it is new is decided by people, in the open, within 60 minutes.</li>
+        <li><b>Not audited yet.</b> The launch program will be audited by an outside firm before the first real launch.</li>
+        <li><b>Not independent of Meteora.</b> Pools run on Meteora's programs, which Meteora can upgrade.</li>
+        <li><b>Not a promise of price.</b> A theorem coin's price is set by trading. Nothing here is investment advice.</li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<script>
+{
+  const toc = document.getElementById("toc"), narrow = matchMedia("(max-width: 960px)");
+  const fit = () => { toc.open = !narrow.matches; };
+  fit(); narrow.addEventListener("change", fit);
+  let lock = 0;
+  toc.addEventListener("click", (e) => {
+    const a = e.target.closest("a"); if (!a) return;
+    for (const x of toc.querySelectorAll("a")) x === a ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current");
+    lock = Date.now() + 900;
+    if (narrow.matches) toc.open = false;
+  });
+  const links = new Map([...toc.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a]));
+  const seen = new Set();
+  const io = new IntersectionObserver((es) => {
+    for (const e of es) e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id);
+    const first = [...links.keys()].find((id) => seen.has(id));
+    if (first && Date.now() > lock) for (const [k, a] of links) k === first ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  }, { rootMargin: "-15% 0px -70% 0px" });
+  for (const id of links.keys()) { const s = document.getElementById(id); if (s) io.observe(s); }
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest("[data-copy]"); if (!b) return;
+    try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = "copied"; } catch { b.textContent = "select it"; }
+    setTimeout(() => (b.textContent = "copy"), 1500);
+  });
+}
+</script>
+<script>
+// clean addresses: /docs/check instead of docs.html#check, when the server adds <base href="/">
+if (document.querySelector("base")) {
+  const ids = new Set([...document.querySelectorAll("main section[id]")].map((x) => x.id));
+  const jump = (smooth) => { const id = location.pathname.split("/")[2]; if (id && ids.has(id)) document.getElementById(id).scrollIntoView({ behavior: smooth ? "auto" : "instant", block: "start" }); else if (!id) scrollTo({ top: 0, behavior: smooth ? "auto" : "instant" }); };
+  const unhash = () => { const h = location.hash.slice(1); if (ids.has(h)) history.replaceState(null, "", "/docs/" + h); };
+  unhash();
+  for (const a of document.querySelectorAll("a[href]")) {
+    const h = a.getAttribute("href");
+    if (h.startsWith("#") && ids.has(h.slice(1))) a.href = "/docs/" + h.slice(1);
+    else if (h === "docs.html") a.href = "/docs";
+    else if (h.startsWith("index.html")) a.href = "/" + h.slice("index.html#".length);
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="/docs"]');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); if (location.pathname !== a.getAttribute("href")) history.pushState(null, "", a.getAttribute("href")); jump(true);
+  });
+  addEventListener("popstate", () => { unhash(); jump(false); });
+  addEventListener("hashchange", () => { unhash(); jump(true); });
+  history.scrollRestoration = "manual"; jump(false);
+}
+</script>
+<script>
+// the X account: set in <meta name="eureka-x"> (a https://x.com/… link or @name); empty means not announced yet
+(() => {
+  const v = (document.querySelector('meta[name="eureka-x"]')?.content || "").trim();
+  const url = /^@?[A-Za-z0-9_]{1,15}$/.test(v) ? "https://x.com/" + v.replace(/^@/, "") : /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/?$/.test(v) ? v : "";
+  for (const a of document.querySelectorAll(".xbtn")) {
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Eureka on X"); a.title = "Eureka on X"; }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.setAttribute("aria-label", "Eureka on X: coming soon"); a.title = "X account coming soon"; a.classList.add("soonx"); }
+  }
+})();
+</script>
+</body>
+</html>

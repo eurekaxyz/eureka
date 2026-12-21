@@ -1,0 +1,59 @@
+/-
+Copyright 2025 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+import EurekaLib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `erdos-996`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/ErdosProblems/996.lean` at 5f895c05f41b, theorem `erdos_996`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
+`EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
+803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
+
+/-!
+# Erdős Problem 996
+
+*Reference:*
+ - [erdosproblems.com/996](https://www.erdosproblems.com/996)
+ - [Er49d] Erdös, P. "On the strong law of large numbers." Transactions of the American Mathematical
+    Society 67.1 (1949): 51-56.
+ - [Ma66] Matsuyama, Noboru. "On the strong law of large numbers." Tohoku Mathematical Journal,
+    Second Series 18.3 (1966): 259-269.
+-/
+
+section
+
+open MeasureTheory AddCircle Filter Topology Asymptotics Finset Real
+
+namespace Erdos996
+
+noncomputable def fourierPartial {T : ℝ} [hT : Fact (0 < T)] (f : Lp ℂ 2 (@haarAddCircle T hT))
+    (k : ℕ) : AddCircle T → ℂ :=
+  fun x => ∑ i ∈ Icc (-k : ℤ) k, fourierCoeff f i • fourier i x
+
+/-- The negation of `eureka_erdos_996`: settling the problem the other way. -/
+theorem _root_.eureka_erdos_996_false :
+    ¬ (∃ (C : ℝ), 0 < C ∧ ∀ (f : Lp ℂ 2 (haarAddCircle (T := 1))) (n : ℕ → ℕ),
+    IsLacunary n →
+    (fun k => (eLpNorm (⇑f - fourierPartial f k) 2 (haarAddCircle (T := 1))).toReal) =O[atTop]
+    (fun k => 1 / (log (log (log k))) ^ C)
+    →
+    ∀ᵐ x, Tendsto (fun N => (∑ k ∈ .range N, f (n k • x)) / N) atTop
+    (𝓝 (∫ t, f t ∂haarAddCircle))) := by
+  sorry

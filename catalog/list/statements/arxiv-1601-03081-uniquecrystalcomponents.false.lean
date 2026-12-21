@@ -1,0 +1,50 @@
+/-
+Copyright 2025 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `arxiv-1601-03081-uniquecrystalcomponents`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Arxiv/1601.03081/UniqueCrystalComponents.lean` at 5f895c05f41b, theorem `crystals_components_unique`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Unique Crystal Components
+
+*Reference:* [arxiv/1601.03081](https://arxiv.org/abs/1601.03081)
+**The Biharmonic mean**
+by *Marco Abrate, Stefano Barbero, Umberto Cerruti, Nadir Murru*
+-/
+
+section
+
+namespace Arxiv.«1601.03081»
+
+/--
+An odd number $n$ is called a crystal if $n = ab$, with $a, b > 1$
+and $B(a, b) ∈ ℕ$, where $B(a, b) := ((a + b)^2 + (a b + 1)^2) / (2 (a + 1) (b + 1))$.
+-/
+def IsCrystalWithComponents (n a b : ℕ) : Prop :=
+  Odd n ∧ 1 < a ∧ 1 < b ∧ n = a * b ∧ 2 * (a + 1) * (b + 1) ∣ (a + b)^2 + (a * b + 1)^2
+
+-- TODO(firsching): formalize the recurrent-sequence characterization from section 3.
+
+/-- The negation of `eureka_arxiv_1601_03081_uniquecrystalcomponents`: settling the problem the other way. -/
+theorem _root_.eureka_arxiv_1601_03081_uniquecrystalcomponents_false :
+    ¬ (∀ (n a b c d : ℕ) (hab : IsCrystalWithComponents n a b) (hcd : IsCrystalWithComponents n c d), ({a, b} : Finset ℕ) = {c, d}) := by
+  sorry

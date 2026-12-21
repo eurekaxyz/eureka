@@ -1,0 +1,52 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `wiki-almostperfectnumbers`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Wikipedia/AlmostPerfectNumbers.lean` at 5f895c05f41b, theorem `exists_almost_perfect_not_power_of_two`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Non-Power-of-2 Almost Perfect Numbers Conjecture
+
+*References:*
+- [Wikipedia](https://en.wikipedia.org/wiki/Almost_perfect_number)
+- [mathworld](https://mathworld.wolfram.com/AlmostPerfectNumber.html)
+-
+-/
+
+section
+
+namespace AlmostPerfectNumbers
+
+open Nat
+
+open scoped ArithmeticFunction.sigma
+
+/--
+A number is almost perfect if the sum of its divisors is equal to $2n - 1$.
+-/
+def AlmostPerfect (n : ℕ) : Prop :=
+  1 + σ 1 n = 2 * n
+
+/-- The negation of `eureka_wiki_almostperfectnumbers`: settling the problem the other way. -/
+theorem _root_.eureka_wiki_almostperfectnumbers_false :
+    ¬ (∃ n : ℕ, AlmostPerfect n ∧ ¬ ∃ k : ℕ, n = 2^k) := by
+  sorry

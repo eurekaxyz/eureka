@@ -1,0 +1,39 @@
+[package]
+name = "eureka-launch"
+version = "0.1.0"
+edition = "2021"
+description = "Eureka: one coin per proven theorem, launched on Meteora DBC by this program"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[features]
+default = ["custom-panic"]
+no-entrypoint = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+solana-account-info = "3"
+solana-program-error = "3"
+solana-pubkey = "3"
+solana-program-entrypoint = "3"
+solana-sysvar = "3"
+solana-clock = "3"
+solana-msg = "3"
+solana-cpi = "3"
+solana-instruction = "3"
+solana-rent = "3"
+solana-sdk-ids = "3"
+solana-sha256-hasher = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+# Build: cargo-build-sbf --tools-version v1.57 --arch v3 --sbf-out-dir build
+[profile.release]
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+opt-level = 2

@@ -1,0 +1,51 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `wiki-gracefullabeling`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Wikipedia/GracefulLabeling.lean` at 5f895c05f41b, theorem `graceful_tree_conjecture`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Graceful Tree Conjecture (Ringel–Kotzig conjecture)
+
+*Reference:* [Wikipedia/Graceful_labeling](https://en.wikipedia.org/wiki/Graceful_labeling)
+
+Conjectured by Ringel (1963) and Kotzig; formalized by Rosa (1967).
+-/
+
+section
+
+namespace GracefulLabeling
+
+open SimpleGraph
+
+/-- The negation of `eureka_wiki_gracefullabeling`: settling the problem the other way. -/
+theorem _root_.eureka_wiki_gracefullabeling_false :
+    ¬ (∀ {V : Type*} [Fintype V] [DecidableEq V] (T : SimpleGraph V) [DecidableRel T.Adj] (hT : T.IsTree), let m := T.edgeFinset.card
+    ∃ f : V → ℕ,
+      Function.Injective f ∧
+      (∀ v, f v ≤ m) ∧
+      T.edgeFinset.image (fun e =>
+        e.lift ⟨fun u v => Int.natAbs ((f u : ℤ) - (f v : ℤ)),
+                fun u v => by
+                  show ((f u : ℤ) - f v).natAbs = ((f v : ℤ) - f u).natAbs
+                  rw [← Int.natAbs_neg, neg_sub]⟩) = Finset.Icc 1 m) := by
+  sorry

@@ -1,0 +1,57 @@
+/-
+Copyright 2025 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+
+import Mathlib
+
+set_option autoImplicit false
+
+/-! Eureka open problem `paper-fusiblenumber`.
+Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
+`FormalConjectures/Paper/FusibleNumber.lean` at 5f895c05f41b, theorem `conj_7_1`: the other theorems of the file and the project's own
+attributes are removed, and `import Mathlib` replaces the project's imports. -/
+
+/-!
+# Main conjecture on fusible numbers
+
+*References:*
+- [Fusible numbers and Peano Arithmetic](https://arxiv.org/abs/2003.14342),
+  by Jeff Erickson, Gabriel Nivasch, and Junyan Xu.
+- [Fusible numbers and Peano Arithmetic](https://doi.org/10.46298/lmcs-18%283%3A6%292022),
+  Logical Methods in Computer Science, Volume 18, Issue 3 (July 28, 2022).
+-/
+
+section
+
+namespace FusibleNumber
+
+/--
+A rational number is fusible if it belongs to the smallest set containing $0$ and closed under
+the operation
+$$
+a \sim b = \frac{a + b + 1}{2}
+$$
+whenever $|a-b| < 1$.
+-/
+inductive IsFusible : ℚ → Prop
+  | zero : IsFusible 0
+  | fuse (a b : ℚ) : IsFusible a → IsFusible b → |a - b| < 1 → IsFusible ((a + b + 1) / 2)
+
+/-- The negation of `eureka_paper_fusiblenumber`: settling the problem the other way. -/
+theorem _root_.eureka_paper_fusiblenumber_false :
+    ¬ (∀ (x y q : ℚ) (n : ℕ) (fus_x : IsFusible x) (fus_y : IsFusible y) (lt : x < y) (nmem_Ioo : ∀ z, IsFusible z → z ∉ Set.Ioo x y), let m := y - x
+    let ℓ (n : ℕ) := y + 1 - m / 2 ^ n
+    IsFusible q → q ∈ Set.Ico (ℓ n) (ℓ (n + 1)) → IsFusible (2 * q - 1 - x - (2 - 1 / 2 ^ n) * m)) := by
+  sorry
