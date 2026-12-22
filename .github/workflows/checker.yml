@@ -1,0 +1,34 @@
+# Installs the checker kit on clean machines, the way a stranger would, and runs the real check with the real Mathlib.
+name: checker
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["checker/**", "backend/checker/**", "backend/checker-agent.mjs", "catalog/lib/**"]
+permissions: { contents: read }
+defaults: { run: { shell: bash } } # with pipefail
+concurrency: { group: checker, cancel-in-progress: true }
+jobs:
+  install:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, ubuntu-22.04] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: checker }
+      - name: Make room
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h / && free -g
+      - name: Install, self-test, start
+        run: sudo bash checker/install.sh --ref "$GITHUB_SHA" --force
+      - name: The check on two open problems, one of them with the library; a statement that still ends in sorry must not pass
+        run: |
+          for id in erdos-242 arxiv-2309-09788-vandamhaemersconjecture; do
+            curl -fsS "https://eurekadotfun.xyz/api/problems/$id" | python3 -c 'import json,sys; sys.stdout.write(json.load(sys.stdin)["statementTrue"])' > p.lean
+            code=0; sudo eureka-checker check p.lean $id | tee out.txt || code=$?
+            [ "$code" = 1 ] && grep -q "NOT PASSED" out.txt && grep -qi sorry out.txt
+          done
+      - name: Status, a second run, removal
+        run: |
+          sudo eureka-checker status
+          sudo bash checker/install.sh --ref "$GITHUB_SHA" --force | tail -20
+          echo remove | sudo eureka-checker remove && test ! -e /opt/eureka-checker
