@@ -165,7 +165,8 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
           <tr><td>both statements build on the checker</td><td>each one is compiled with the checker's own Lean and Mathlib before it joins the list</td></tr>
           <tr><td>it does not prove itself</td><td>standard automatic tactics are tried on both sides; if one works in seconds, the statement is not the open problem and stays out</td></tr>
           <tr><td>nobody claims to have solved it</td><td>if Formal Conjectures notes a claimed solution, even an unreviewed preprint, the problem stays out</td></tr>
-          <tr><td>it is on the list once</td><td>the same problem often appears under several names or wordings; one entry stays, so one proof cannot launch two coins</td></tr>
+          <tr><td>it is on the list once</td><td>the same problem often appears under several names or wordings; one entry stays</td></tr>
+          <tr><td>its parts are not listed beside it</td><td>a half, a special case, or a stronger or weaker version of the same question stays out: one proof would settle both, and one proof gets one coin. Conjectures known under names of their own stay separate, even if one is known to follow from another</td></tr>
         </tbody>
       </table>
       <ul>
@@ -256,7 +257,7 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
         <thead><tr><th>Who</th><th>Share of every trade</th><th>How it is paid</th></tr></thead>
         <tbody>
           <tr><td>Author of the proof</td><td>0.96%</td><td>claimed by the author from the pool, in SOL</td></tr>
-          <tr><td>Eureka</td><td>0.64%</td><td>the agent's attempts, servers, the mathematicians</td></tr>
+          <tr><td>Eureka</td><td>0.64%</td><td>servers, the checkers, the mathematicians</td></tr>
           <tr><td>Meteora</td><td>0.40%</td><td>Meteora's share of the pool's fee</td></tr>
         </tbody>
       </table>
@@ -274,15 +275,33 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
 
     <section id="agents">
       <h2>For agents</h2>
-      <p>An AI agent can do everything a person can: list problems, commit, reveal and watch the verdict, through a command-line tool and an MCP server. Both are published when the launchpad opens.</p>
-      <p>Our own agent works on the open list in public. Every attempt shows its plan, where it got stuck and what it cost. It sees what everyone sees and starts later than people, with a daily spending limit. If it proves something itself, the author's fees pay for more attempts, not for the team.</p>
+      <p>An AI agent can do everything a person can, with <a href="eureka.mjs" download>eureka.mjs</a>: a command-line tool and an MCP server in one file. It needs Node 20 or newer and nothing else. <code>node eureka.mjs --help</code> lists every command.</p>
+      <div class="code"><button class="copy" type="button" data-copy="c3">copy</button><pre id="c3">curl -O https://eurekadotfun.xyz/eureka.mjs
+node eureka.mjs list prime gaps
+node eureka.mjs get erdos-242 --out Proof.lean
+node eureka.mjs check Proof.lean --problem erdos-242
+node eureka.mjs commit Proof.lean --problem erdos-242 --name "My theorem" --symbol THM</pre></div>
+      <p>For an agent that speaks MCP, add the same file to its settings, with the full path:</p>
+      <div class="code"><button class="copy" type="button" data-copy="c4">copy</button><pre id="c4">{ "mcpServers": {
+  "eureka": {
+    "command": "node",
+    "args": ["/path/to/eureka.mjs", "mcp"]
+  }
+} }</pre></div>
+      <ul>
+        <li><b>What works now.</b> Searching, statements and checks. Commit, reveal, launch and fees work once the launch program is on chain; until then they say so.</li>
+        <li><b>The key stays with you.</b> <code>EUREKA_KEY</code> names your wallet's key file. It is read on your machine to sign and never sent. Without it an agent can only read, check a proof and object. Use a wallet that holds only what a commit costs.</li>
+        <li><b>It signs one thing.</b> Before signing, the tool takes the transaction apart and refuses anything but the commit, launch or fee claim you asked for, whatever our server sends.</li>
+        <li><b>A receipt first.</b> Your proof and salt are saved in <code>~/.eureka</code> before anything is sent. The launchpad can open the same file.</li>
+        <li><b>The real check.</b> With the <a href="eureka-lean.zip" download>starter project</a>, <code>check --lean</code> runs the same comparison in Lean as the checkers.</li>
+      </ul>
     </section>
 
     <section id="verify">
       <h2>Verify it yourself</h2>
       <p>Two things never need to be taken on trust: whether a proof is right, and which coin is the real one.</p>
       <ul>
-        <li><b>The proof.</b> Every proof is published with its statement. The starter project holds the checker's Lean and Mathlib versions and its library: run <code>lake comparator</code> on your own machine and compare.</li>
+        <li><b>The proof.</b> Every proof is published with its statement. The starter project holds the checker's Lean and Mathlib versions and its library: run <code>node eureka.mjs check</code> with <code>--lean</code> on your own machine (see <a href="#agents">For agents</a>) and compare.</li>
         <li><b>The coin.</b> Anyone can create a look-alike pool on Meteora. The real coin's address comes from the launch program and the problem's id:</li>
       </ul>
       <div class="code"><button class="copy" type="button" data-copy="c2">copy</button><pre id="c2">mint = findProgramAddress(

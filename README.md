@@ -22,20 +22,20 @@ One problem gets one coin, once. The mint address is derived from the program an
 
 ## The open list
 
-**1,748 problems** from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), Google DeepMind's collection of conjectures stated in Lean. Every statement here compiles on our checker.
+**1,498 problems** from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), Google DeepMind's collection of conjectures stated in Lean. Every statement here compiles on our checker.
 
 | Source | Problems |
 |---|---:|
-| Erdős problems | 629 |
-| OEIS conjectures | 387 |
-| Open problems on Wikipedia | 292 |
-| arXiv papers | 107 |
-| Books | 96 |
-| Ben Green's 100 open problems | 74 |
-| Kourovka notebook | 62 |
-| Other papers | 44 |
-| Open quantum problems | 21 |
-| Everything else | 36 |
+| Erdős problems | 519 |
+| OEIS conjectures | 369 |
+| Open problems on Wikipedia | 231 |
+| arXiv papers | 99 |
+| Books | 77 |
+| Ben Green's 100 open problems | 62 |
+| Kourovka notebook | 61 |
+| Other papers | 38 |
+| Open quantum problems | 10 |
+| Everything else | 32 |
 
 | A few of them | Statements |
 |---|---|
@@ -72,6 +72,13 @@ cp /path/to/statement.true.lean Proof.lean   # any file from catalog/list/statem
 lake build                                   # replace the final `sorry`, then build again
 ```
 
+Then run what the checkers run, and commit, with one file ([more](agent)):
+
+```bash
+curl -O https://eurekadotfun.xyz/eureka.mjs
+node eureka.mjs check Proof.lean --problem <id> --lean .
+```
+
 The starter project has the same Lean, Mathlib and definitions as the checkers. You may add lemmas. Not allowed: `sorry`, new axioms, `native_decide`, or any change to the statement.
 
 ## Check our work
@@ -103,6 +110,7 @@ cd ../backend && npm ci && npm test
 | [`catalog/`](catalog) | The open list, both Lean statements of every problem, and the tools that build it |
 | [`backend/checker/`](backend/checker) | The proof checker, its sandbox and its self-test |
 | [`backend/`](backend) | The API, the checker agent and the mathematicians' tool |
+| [`agent/`](agent) | A command-line tool and MCP server for AI agents and people, one file |
 | [`site/`](site) | [eurekadotfun.xyz](https://eurekadotfun.xyz), plain HTML |
 | [`tests/`](tests) | On-chain tests of the whole path, run against Meteora's own program |
 | [`docs/protocol.md`](docs/protocol.md) | Hashes, instructions, roles and what stays on trust |

@@ -21,6 +21,13 @@ rev = "{m.group(2)}"
 
 [[lean_lib]]
 name = "Proof"
+
+# for the checkers' comparison (`node eureka.mjs check Proof.lean --problem <id> --lean .`): it writes these two files
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
 '''
 readme = f'''# Eureka: write a proof
 
@@ -31,6 +38,8 @@ The same Lean ({tool.split(":")[-1]}), Mathlib ({m.group(2)}) and EurekaLib that
 3. Open a problem on Eureka, press "copy file" on the side you want to prove and paste it into `Proof.lean`.
 4. Replace the `sorry` at the end with your proof. Do not change the definitions or the theorem above it.
 5. `lake build`. No errors and no `sorry` warning: `Proof.lean` is the file to commit.
+6. Before you commit, run what the checkers run (Node 20 or newer):
+   `curl -O https://eurekadotfun.xyz/eureka.mjs && node eureka.mjs check Proof.lean --problem <id> --lean .`
 
 You may add your own lemmas above the theorem. Not allowed: `sorry`, new axioms, `native_decide`.
 

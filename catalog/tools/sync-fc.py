@@ -12,8 +12,9 @@ Authors may work on a statement for months, so a problem keeps its file, byte fo
     itself reads the same (a definition moved to their newer library), ours stays (--settle);
   - solved, removed, or a solution is now claimed there: it leaves the list, with the reason;
   - only moved or renamed there: it keeps its id and file;
-  - new there: it joins, unless its text speaks of a solution or of being another problem in other words (one problem, one
-    coin). Then it is held for a person to read, who puts a duplicate into catalog/exclude.json.
+  - new there: it joins, unless its text speaks of a solution or of being another problem in other words, or it stands in the
+    same file as a problem we already have, so it may be a part or a version of it (one proof, one coin). Then it is held for
+    a person to read, who puts it into catalog/exclude.json or lets it in (catalog/allow.json).
 --only-drops: take out what is solved and leave the rest for a full run (nothing to build, so it can be done at any time).
 Problems in --fixed have a commit on chain: they never change and never leave.
 The library of definitions (catalog/lib) is not touched; a problem that needs a newer one does not build and stays out.
@@ -168,8 +169,12 @@ def main():
         elif k in fixed: rep["kept_on_chain"].append({"id": k, "why": "its statement changed there"}); take[k] = (base, p)
         elif quick: take[k] = (base, p)
         else: rep["changed"].append({"id": k, "title": q["title_text"], "same_theorem": theorem(base, p) == theorem(now, q)}); take[k] = (now, q)
+    allow_file = os.path.join(HERE, "..", "allow.json"); allow = set(json.load(open(allow_file))) if os.path.exists(allow_file) else set()  # read by a person: it may join
+    near = {}
+    for o, p in old.items(): near.setdefault(p["fc_file"], o)
     for k, q in new.items():
         if quick or k in old or k in used: continue
+        if k in allow: rep["added"].append({"id": k, "title": q["title_text"]}); take[k] = (now, q); continue
         # the whole file's introduction counts too, not only the theorem's own comment
         src = open(os.path.join(repo, q["fc_file"]), encoding="utf-8").read(); intro = re.search(r"/-!(.*?)-/", src, re.S)
         text = (intro.group(1) if intro else "") + "\n" + q["question"]
@@ -178,6 +183,7 @@ def main():
         elif twin or same:
             why = f"the same Lean code as {twin}" if twin else "may be another problem in other words: " + " ".join(q["question"][max(0, same.start() - 100): same.end() + 120].split())
             rep["held"].append({"id": k, "title": q["title_text"], "why": why, "source": q["source"]})
+        elif q["fc_file"] in near: rep["held"].append({"id": k, "title": q["title_text"], "why": f"the same file as {near[q['fc_file']]}: may be a part or a version of it", "source": q["source"]})
         else: rep["added"].append({"id": k, "title": q["title_text"]}); take[k] = (now, q)
 
     n = {k: len(v) for k, v in rep.items()}
