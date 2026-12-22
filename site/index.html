@@ -1024,7 +1024,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   const RKEY = "eu-receipts";
   const receipts = {
     all() { try { return JSON.parse(localStorage.getItem(RKEY)) || []; } catch { return []; } },
-    save(r) { const a = this.all().filter((x) => x.hash !== r.hash); a.unshift(r); try { localStorage.setItem(RKEY, JSON.stringify(a.slice(0, 40))); return true; } catch { return false; } },
+    // at most 40, or as many as the browser has room for. Finished ones go first, the oldest first; one that still waits for its reveal goes last.
+    save(r) {
+      const a = this.all().filter((x) => x.hash !== r.hash); a.unshift(r);
+      const drop = () => { const rank = (x) => (x.done ? 0 : x.revealed ? 1 : 2), k = a.reduce((m, x, i) => (i && (m < 0 || rank(x) <= rank(a[m])) ? i : m), -1); if (k < 0) return false; a.splice(k, 1); return true; };
+      while (a.length > 40) drop();
+      for (;;) try { localStorage.setItem(RKEY, JSON.stringify(a)); return true; } catch { if (!a.slice(1).some((x) => x.done || x.revealed) || !drop()) return false; }
+    },
+    update(r) { try { localStorage.setItem(RKEY, JSON.stringify(this.all().map((x) => (x.hash === r.hash ? r : x)))); } catch {} }, // in its place
     drop(h) { try { localStorage.setItem(RKEY, JSON.stringify(this.all().filter((x) => x.hash !== h))); } catch {} },
   };
   const download = (name, obj) => {
@@ -1040,7 +1047,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   }
 
   // launchpad: a commit computed in the browser; sent from the wallet once the launchpad is on chain
-  const B58 = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+  // an address is 32 bytes written in base58, no more and no less: the same test as the Solana library's PublicKey
+  const A58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  const isAddress = (s) => {
+    if (typeof s !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s)) return false;
+    let n = 0n; for (const c of s) n = n * 58n + BigInt(A58.indexOf(c));
+    const zeros = s.match(/^1*/)[0].length; // each leading 1 is a zero byte
+    return zeros + (n ? Math.ceil(n.toString(16).length / 2) : 0) === 32;
+  };
   const mk = $("#mk");
   // the form's problem: searched in the open list; its id32 is sha256 of its id, its coin's address a PDA of the program
   let picked = null; // { id, t, id32, mint }
@@ -1080,7 +1094,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     else if (e.key === "Escape") closeOpts();
   });
   pl.addEventListener("mousedown", (e) => { const li = e.target.closest("[data-i]"); if (li) { e.preventDefault(); pick(opts[+li.dataset.i].id); } });
-  pq.addEventListener("blur", () => setTimeout(closeOpts, 120));
+  pq.addEventListener("blur", () => setTimeout(() => { if (document.activeElement !== pq) closeOpts(); }, 120)); // back in the field meanwhile: the list stays
   let proof = null, proofText = null, proofName = "", salt = null, imgUrl = null, imgFile = null;
   const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
 
@@ -1196,7 +1210,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   const EX_STEPS = ["The problem", "Write it in Lean", "Commit", "Reveal", "The check", "60 minutes", "Launch"];
   const exNext = (label = "next step ›", off = false) => `<div class="exfoot"><button class="btn o" type="button" data-ex="prev"${ex.step ? "" : " disabled"}>‹ back</button><button class="btn" type="button" data-ex="next" id="exGo"${off ? " disabled" : ""}>${label}</button></div>`;
   const exOver = () => ex.left <= 0 && !ex.paused; // the hour is over and no objection stands: only then can the coin launch
-  const randomWallet = () => { const A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"; return Array.from(crypto.getRandomValues(new Uint8Array(44)), (b) => A[b % 58]).join(""); };
+  const randomWallet = () => { let n = BigInt("0x" + hex(crypto.getRandomValues(new Uint8Array(32)).map((b, i) => (i ? b : b | 1)))), s = ""; while (n) { s = A58[Number(n % 58n)] + s; n /= 58n; } return s; }; // 32 random bytes, a well-formed address
   const fmtClock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
   async function exHash() { // what the checker does: the hash of the proof, the wallet and the salt as they are now
     const enc = new TextEncoder();
@@ -1204,7 +1218,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   }
   async function exCommit() { // what the author does: keeps that hash as the commit. Nothing to commit without a proof and a wallet.
     if (!ex.salt) ex.salt = crypto.getRandomValues(new Uint8Array(32));
-    const n = ++ex.nth, h = ex.proof.trim() && B58.test(ex.wallet) ? await exHash() : "";
+    const n = ++ex.nth, h = ex.proof.trim() && isAddress(ex.wallet) ? await exHash() : "";
     if (n === ex.nth) ex.hash = h;
   }
   const exNote = () => (ex.paused ? "paused: two of three mathematicians decide. No launch until they do" : ex.left ? "running: launch opens when it reaches zero" : "no objection stands: ready to launch");
@@ -1243,7 +1257,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     if (i === 6 && !exOver()) i = 5; // no way to the launch around the clock, from the list of steps either
     ex.step = i; const turn = ++ex.turn;
     if ((i === 2 || i === 3) && !ex.hash) { // nothing to show or to reveal yet: make the demo commit first
-      ex.demo = i === 3; if (!ex.proof.trim()) ex.proof = EX_PROOF; if (!B58.test(ex.wallet)) ex.wallet = randomWallet();
+      ex.demo = i === 3; if (!ex.proof.trim()) ex.proof = EX_PROOF; if (!isAddress(ex.wallet)) ex.wallet = randomWallet();
       await exCommit(); if (turn !== ex.turn) return;
     }
     if (i === 2) ex.demo = false;
@@ -1290,6 +1304,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     if (b.dataset.ex === "again") { Object.assign(ex, { salt: null, hash: "", demo: false, left: 3600, paused: false, done: new Set() }); exShow(0); }
   });
   exShow(0);
+  let sending = false;
   const preview = () => {
     const p = picked, onChain = p && chainById.get(p.id);
     $("#pvProblem").textContent = p ? p.t : "—";
@@ -1307,7 +1322,15 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     const w = $("#mkWallet").value.trim();
     $("#mkWalletNote").textContent = wallet.key ? (chainLive() ? `Connected with ${wallet.name}. This wallet signs the commit and collects the author fees.` : `Connected with ${wallet.name}. The launchpad is not on chain yet, so nothing is signed.`)
       : chainLive() ? "Connect a wallet at the top of the page: it signs the commit and collects the author fees."
-      : !w ? "Only the address. Nothing is signed here." : B58.test(w) ? "Looks like a Solana address." : "This does not look like a Solana address.";
+      : !w ? "Only the address. Nothing is signed here." : isAddress(w) ? "A valid Solana address." : "This is not a Solana address.";
+  };
+  // a hash belongs to one proof and one wallet: when either changes, the old one is taken off the screen with its salt
+  let made = null; // { w, proof } the shown commit was made from
+  const formWallet = () => wallet.key || $("#mkWallet").value.trim();
+  const dropStale = () => {
+    if (!made || sending || (made.w === formWallet() && made.proof === proof)) return;
+    made = null; salt = null;
+    $("#mkOut").innerHTML = "<b>changed</b>The proof or the wallet is not the one this commit was made from. Make the commit again."; $("#pvState").textContent = "draft";
   };
   const checkProof = (text) => {
     const code = text.replace(/\/-[\s\S]*?-\//g, "").replace(/--.*$/gm, "");
@@ -1319,7 +1342,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   };
   $("#mkFile").addEventListener("change", async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const d = draft, buf = await f.arrayBuffer(); if (d !== draft) return;
+    proof = proofText = null; dropStale(); // the old file is gone from here on, also while the new one is being read
+    const d = draft, buf = await f.arrayBuffer(); if (d !== draft || e.target.files[0] !== f) return;
     let text;
     // the reveal sends the proof as text, so it must be UTF-8 and keep its bytes exactly (BOM included)
     try { text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(buf); }
@@ -1337,8 +1361,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     $("#mkImgName").textContent = `${f.name} · ${(f.size / 1024).toFixed(0)} KB`;
     preview();
   });
-  mk.addEventListener("input", preview);
-  let sending = false;
+  mk.addEventListener("input", () => { preview(); dropStale(); });
   mk.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (sending) return;
@@ -1346,35 +1369,38 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     if (live && !wallet.key) { out.innerHTML = "<b>not yet</b>Connect your wallet first: it signs the commit."; openWallet(); return; }
     const w = live ? wallet.key : $("#mkWallet").value.trim();
     const name = $("#mkName").value.trim(), symbol = $("#mkTicker").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    const missing = [!picked && "a problem", !proof && "a proof file", !B58.test(w) && "a valid wallet",
+    const missing = [!picked && "a problem", !proof && "a proof file", !isAddress(w) && "a valid wallet",
       live && !name && "a coin name", live && !symbol && "a ticker", live && !imgFile && "a coin picture"].filter(Boolean);
     if (missing.length) { out.innerHTML = `<b>not yet</b>Add ${missing.join(", ")}.`; return; }
     if (live && new TextEncoder().encode(name).length > 32) { out.innerHTML = "<b>not yet</b>The coin name is longer than 32 bytes."; return; }
     if (live && imgFile.size > 400 * 1024) { out.innerHTML = "<b>not yet</b>The picture is larger than 400 KB."; return; }
-    salt = crypto.getRandomValues(new Uint8Array(32));
-    const data = new Uint8Array([...new Uint8Array(proof), ...new TextEncoder().encode(w), ...salt]);
-    const h = hex(await crypto.subtle.digest("SHA-256", data));
+    // everything is taken as it is at the click: what is edited while the commit is made or sent does not get into it
+    const p = picked, src = proof, text = proofText, fileName = proofName, img = imgFile, side = $("#mkFalse").checked ? "false" : "true";
+    if (live && ["launched", "closed"].includes(chainById.get(p.id)?.status)) { out.innerHTML = `<b>not this one</b>This problem is ${chainById.get(p.id).status === "launched" ? "already launched" : "closed"}: pick another one.`; return; }
+    const d = draft, own = crypto.getRandomValues(new Uint8Array(32));
+    sending = live; const h = hex(await crypto.subtle.digest("SHA-256", new Uint8Array([...new Uint8Array(src), ...new TextEncoder().encode(w), ...own])));
     if (!live) {
+      if (d !== draft || proof !== src || formWallet() !== w) return; // changed meanwhile
+      salt = own; made = { w, proof: src };
       out.innerHTML = `<button class="btn o copy" type="button" data-copy="mkHash">copy</button><b>commit</b><span id="mkHash">${h}</span><br><br><b>salt (keep it)</b>${hex(salt)}`;
       $("#pvState").textContent = "ready to commit";
       return;
     }
-    const p = picked;
-    if (["launched", "closed"].includes(chainById.get(p.id)?.status)) { out.innerHTML = `<b>not this one</b>This problem is ${chainById.get(p.id).status === "launched" ? "already launched" : "closed"}: pick another one.`; return; }
-    const rec = { kind: "eureka-commit-receipt", v: 1, program: chain.programId, problem: p.id32, problemId: p.id, problemLabel: p.t, side: $("#mkFalse").checked ? "false" : "true",
-      wallet: w, hash: h, salt: hex(salt), proofName, proof: proofText, name, symbol, createdAt: new Date().toISOString() };
+    salt = own;
+    const rec = { kind: "eureka-commit-receipt", v: 1, program: chain.programId, problem: p.id32, problemId: p.id, problemLabel: p.t, side,
+      wallet: w, hash: h, salt: hex(own), proofName: fileName, proof: text, name, symbol, createdAt: new Date().toISOString() };
     const STEPS = ["receipt saved: it holds your salt and proof", "picture and metadata uploaded", "commit signed in your wallet", "commit on chain", "proof revealed for the checks"];
     const show = (k, err) => {
       out.innerHTML = `<b>${err ? "stopped" : k >= STEPS.length ? "committed" : "sending"}</b><ol class="steps">${STEPS.map((t, i) => `<li class="${i < k ? "y" : i === k ? (err ? "n" : "now") : ""}">${t}</li>`).join("")}</ol>`
         + (err ? `<p class="err">${esc(err)}</p>` : "") + (k >= 3 ? `<p class="tip">commit ${esc(h)}</p>` : "")
         + (k >= STEPS.length ? '<p class="tip">The checks run now. Follow them in my_commits.db below; if they pass, 60 minutes of objections start.</p>' : "");
     };
-    sending = true; $("#mkGo").disabled = $("#mkClear").disabled = true; $("#pvState").textContent = "sending";
+    $("#mkGo").disabled = $("#mkClear").disabled = true; $("#pvState").textContent = "sending";
     let k = 0;
     try {
       show(k);
-      download(`eureka-receipt-${h.slice(0, 10)}.json`, rec); receipts.save(rec); drawMine(); show(++k);
-      const image = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error("could not read the picture")); r.readAsDataURL(imgFile); });
+      download(`eureka-receipt-${h.slice(0, 10)}.json`, rec); if (!receipts.save(rec)) alert("This browser has no room for the receipt. Keep the file that was just saved: without it the proof cannot be revealed."); drawMine(); show(++k);
+      const image = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error("could not read the picture")); r.readAsDataURL(img); });
       const meta = await api("/api/metadata", { name, symbol, image, problem: p.id32 });
       rec.uri = meta.uri; receipts.save(rec); show(++k);
       const t = await api("/api/tx/commit", { wallet: w, hash: h, problem: p.id32, name, symbol, uri: meta.uri });
@@ -1386,11 +1412,11 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     } catch (err) {
       show(k, (err?.message || String(err)) + (k >= 3 ? " Your receipt is saved: reveal the proof from my_commits.db." : k >= 1 ? " Nothing was sent. You can press commit again." : ""));
       $("#pvState").textContent = "stopped";
-    } finally { sending = false; $("#mkGo").disabled = $("#mkClear").disabled = false; drawMine(); refreshChain(true); }
+    } finally { sending = false; made = { w: formWallet(), proof }; $("#mkGo").disabled = $("#mkClear").disabled = false; drawMine(); refreshChain(true); }
   });
   mk.addEventListener("reset", (e) => {
     if (sending) { e.preventDefault(); return; } // a commit is on its way: its receipt and progress stay in sight
-    draft++; picked = null; opts = []; closeOpts();
+    draft++; picked = null; made = null; opts = []; closeOpts();
     proof = proofText = salt = imgFile = null; proofName = ""; if (imgUrl) URL.revokeObjectURL(imgUrl); imgUrl = null;
     $("#mkFileName").textContent = "No file yet. The file stays in your browser."; $("#mkImgName").textContent = "PNG, JPEG or WebP up to 400 KB, square looks best.";
     $("#mkDrop").className = $("#mkImgDrop").className = "drop"; $("#mkChecks").innerHTML = "";
@@ -1512,11 +1538,26 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   // The chain is asked about every receipt: a receipt file is saved before the wallet signs, so by itself it knows neither
   // whether the commit landed nor when. The 30 minutes to reveal run from the commit's own time on chain.
   const onChain = new Map(); // commit hash → GET /api/commits
-  async function askMine() {
+  const finished = (c, r) => { // nothing more can happen to it: it is asked about once in ten minutes instead of every time
+    const st = chain.problems.find((p) => p.id32 === r.problem)?.status;
+    if (!c.onChain) return Date.now() - Date.parse(r.createdAt) > 600_000; // a transaction this old can no longer land
+    return (c.withdrawn || c.rejections >= 2 || st === "launched" || st === "closed" || (!c.revealed && c.now > c.revealBy));
+  };
+  let asking = null;
+  const askMine = () => (asking ??= askAll().finally(() => { asking = null; })); // one round at a time
+  async function askAll() {
     if (!chainLive()) return;
-    const mine = receipts.all().filter((r) => r.program === chain.programId).slice(0, 12);
-    await Promise.all(mine.map(async (r) => { try { onChain.set(r.hash, await api(`/api/commits/${r.wallet}/${r.hash}`)); } catch { /* keep what we knew */ } }));
-    drawMine();
+    const due = receipts.all().filter((r) => { const c = onChain.get(r.hash); return r.program === chain.programId && !(c && finished(c, r) && Date.now() - c.at < 600_000); });
+    for (let i = 0; i < due.length; i += 6) {
+      await Promise.all(due.slice(i, i + 6).map(async (r) => {
+        try {
+          const c = { ...(await api(`/api/commits/${r.wallet}/${r.hash}`)), at: Date.now() }; onChain.set(r.hash, c);
+          const now = receipts.all().find((x) => x.hash === r.hash), done = finished(c, r); // remembered, so that room is made at the right end
+          if (now && (!!now.done !== !!done || (c.onChain && !!now.revealed !== c.revealed))) receipts.update({ ...now, done, ...(c.onChain ? { revealed: c.revealed, commit: c.commit } : {}) });
+        } catch { /* keep what we knew */ }
+      }));
+      drawMine();
+    }
   }
   const drawMine = () => {
     const box = $("#mine"); box.hidden = !chainLive(); if (box.hidden) return;
@@ -1553,12 +1594,12 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;
     try {
       const r = JSON.parse(await f.text());
-      if (r.kind !== "eureka-commit-receipt" || !/^[0-9a-f]{64}$/.test(r.hash) || !/^[0-9a-f]{64}$/.test(r.salt) || typeof r.proof !== "string" || !B58.test(r.wallet)) throw new Error();
+      if (r.kind !== "eureka-commit-receipt" || !/^[0-9a-f]{64}$/.test(r.hash) || !/^[0-9a-f]{64}$/.test(r.salt) || typeof r.proof !== "string" || !isAddress(r.wallet)) throw new Error();
       const enc = new TextEncoder(), own = hex(await crypto.subtle.digest("SHA-256", new Uint8Array([...enc.encode(r.proof), ...enc.encode(r.wallet), ...Uint8Array.from(r.salt.match(/../g), (h) => parseInt(h, 16))])));
       if (own !== r.hash) { alert("This receipt is damaged: its proof, wallet and salt do not give its commit."); return; }
       // the file was saved before the wallet signed; whatever this browser has learned about the commit since then stays
       const had = receipts.all().find((x) => x.hash === r.hash) ?? {};
-      receipts.save({ ...r, ...Object.fromEntries(Object.entries(had).filter(([, v]) => v !== undefined && v !== null)) }); drawMine(); await askMine();
+      receipts.save({ ...r, ...Object.fromEntries(Object.entries(had).filter(([, v]) => v !== undefined && v !== null)) }); drawMine(); await asking; await askMine();
     } catch { alert("This is not a Eureka receipt file."); }
   });
 
@@ -1571,7 +1612,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     $("#wLabel").textContent = wallet.key ? short(wallet.key) : "connect wallet";
     const f = $("#mkWallet"); f.readOnly = !!wallet.key; if (wallet.key) f.value = wallet.key;
     $("#mkGo").textContent = chainLive() ? (wallet.key ? "commit from wallet ›" : "connect wallet to commit ›") : "make the commit ›";
-    preview(); drawCoins(); drawMine();
+    preview(); dropStale(); drawCoins(); drawMine();
   };
   const hooked = new WeakSet();
   async function connect(w, quiet) {
@@ -1579,7 +1620,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     try {
       await p.connect(quiet ? { onlyIfTrusted: true } : undefined);
       const key = p.publicKey?.toBase58?.() ?? (p.publicKey ? String(p.publicKey) : "");
-      if (!B58.test(key)) throw new Error("the wallet gave no address");
+      if (!isAddress(key)) throw new Error("the wallet gave no address");
       Object.assign(wallet, { name: w.name, p, key });
       try { localStorage.setItem("eu-wallet", w.name); } catch {}
       if (!hooked.has(p)) {
