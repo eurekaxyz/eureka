@@ -13,29 +13,29 @@ A Solana launchpad where a coin can only be launched by proving something nobody
 <p align="center"><img src="assets/how-it-works.png" alt="Prove either side of an open problem in Lean. Commit a hash from your wallet to Solana. Lean replays the proof and 2 of 3 checkers sign. 60 minutes of public objections. Launch one coin at one known address."></p>
 
 1. **Prove.** Pick a problem and prove one of its two Lean statements: that it is true, or that it is false.
-2. **Commit.** Your wallet sends `sha256(proof ‖ wallet ‖ salt)` to Solana. That fixes your place in line without showing the proof. You then have 2 hours to reveal it.
+2. **Commit.** Your wallet sends `sha256(proof ‖ wallet ‖ salt)` to Solana. That fixes your place in line without showing the proof. You then have 30 minutes to reveal it.
 3. **Check.** The proof runs in a sandbox with no network. Lean's `comparator` matches it against the listed statement, lists its axioms and replays it in the kernel. A verdict needs two of three checkers.
-4. **Review.** For 60 minutes the proof is public and anyone can object: already proved, wrong statement, not the author's. An objection stops the clock on chain by itself, until three mathematicians from outside the team decide by majority.
+4. **Review.** For 60 minutes the proof is public and anyone can object: already proved, wrong statement, not the author's. An objection stops the clock on chain by itself, until three mathematicians from outside the team decide by majority and publish why.
 5. **Launch.** It opens 3 minutes after the hour, so the last objection still counts. Anyone can press the button. The program creates the coin and its SOL pool on Meteora, and the author holds the creator's fees.
 
 One problem gets one coin, once. The mint address is derived from the program and the problem's id, so it is known before launch and nobody else can create it.
 
 ## The open list
 
-**1,796 problems** from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), Google DeepMind's collection of conjectures stated in Lean. Every statement here compiles on our checker.
+**1,748 problems** from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), Google DeepMind's collection of conjectures stated in Lean. Every statement here compiles on our checker.
 
 | Source | Problems |
 |---|---:|
-| Erdős problems | 647 |
-| OEIS conjectures | 392 |
-| Open problems on Wikipedia | 300 |
-| arXiv papers | 112 |
-| Books | 98 |
+| Erdős problems | 629 |
+| OEIS conjectures | 387 |
+| Open problems on Wikipedia | 292 |
+| arXiv papers | 107 |
+| Books | 96 |
 | Ben Green's 100 open problems | 74 |
-| Kourovka notebook | 63 |
-| Other papers | 48 |
+| Kourovka notebook | 62 |
+| Other papers | 44 |
 | Open quantum problems | 21 |
-| Everything else | 41 |
+| Everything else | 36 |
 
 | A few of them | Statements |
 |---|---|
@@ -45,7 +45,7 @@ One problem gets one coin, once. The mint address is derived from the program an
 | P versus NP | [true](catalog/list/statements/millennium-pvsnp.true.lean) / [false](catalog/list/statements/millennium-pvsnp.false.lean) |
 | Erdős–Straus conjecture | [true](catalog/list/statements/erdos-242.true.lean) / [false](catalog/list/statements/erdos-242.false.lean) |
 
-The list changes as problems are added or solved elsewhere, and its Merkle root goes on chain with every change. A problem's statements are fixed forever by the first commit on it. This copy was built on 21 December 2026.
+The list is compared with Formal Conjectures every day: solved problems leave, new ones join, and the Merkle root goes on chain with every change. A problem's statements are fixed forever by the first commit on it. This copy was built on 22 December 2026.
 
 Know that a problem is already solved, or see a statement that does not match it? [Tell us](https://github.com/eurekaxyz/eureka/issues/new/choose).
 

@@ -32,11 +32,12 @@ export function addresses(programId) {
 }
 
 // ---------- account layouts
-const TAGS = { config: "EUCONFG2", problem: "EUPROBL2", commit: "EUCOMMT2", verdict: "EUVERDT2", ruling: "EURULNG2" };
+const TAGS = { config: "EUCONFG2", problem: "EUPROBL2", commit: "EUCOMMT2", verdict: "EUVERDT3", ruling: "EURULNG2" };
 export const SIZES = { config: 305, problem: 443, commit: 358, verdict: 44, ruling: 46 };
 const pk = (d, o) => new PublicKey(d.subarray(o, o + 32));
 const str = (d, o, cap) => { const n = Math.min(d[o], cap); return d.subarray(o + 1, o + 1 + n).toString("utf8"); };
 const i64 = (d, o) => Number(d.readBigInt64LE(o));
+export const VOTES = { reject: 0, reopen: 1, close: 2 };
 // launch opens this long after the objections end, so that the last objection can still stop the clock (Config::grace in lib.rs)
 export const graceSeconds = (objectionSeconds) => Math.floor(objectionSeconds / 20);
 
@@ -61,7 +62,10 @@ export function decode(data) {
       kind: "commit", hash: d.subarray(8, 40).toString("hex"), problem: d.subarray(40, 72).toString("hex"), author: pk(d, 72), time: i64(d, 104),
       name: str(d, 112, 32), symbol: str(d, 145, 10), uri: str(d, 156, 200),
     };
-    case TAGS.verdict: return { kind: "verdict", hash: d.subarray(8, 40).toString("hex"), side: d[40] === 1 ? "true" : "false", votes: bits(d[41]), applied: d[42] === 1 };
+    case TAGS.verdict: {
+      const no = bits(d[40]), yes = bits(d[41]), side = yes.length >= no.length ? "true" : "false"; // the side with more votes
+      return { kind: "verdict", hash: d.subarray(8, 40).toString("hex"), side, votes: side === "true" ? yes : no, against: side === "true" ? no : yes, passed: Math.max(yes.length, no.length) >= 2, withdrawn: d[42] === 1 };
+    }
     case TAGS.ruling: return { kind: "ruling", problem: d.subarray(8, 40).toString("hex"), round: d.readUInt16LE(40), reopen: bits(d[42]), reject: bits(d[43]), close: bits(d[44]) };
     default: return null;
   }
@@ -99,10 +103,16 @@ export function instructions(programId) {
     },
     // a mathematician or a checker
     pause: ({ signer, id32 }) => ix("eu:pause", [acc(A.config), acc(signer, false, true), acc(A.problem(Buffer.from(id32, "hex")), true)]),
-    rule: ({ mathematician, id32, round, vote }) => {
+    // a checker, while an earlier commit on the same problem is still being checked
+    hold: ({ checker, id32, author, hash }) => {
+      const c = A.commit(author, Buffer.from(hash, "hex"));
+      return ix("eu:hold_", [acc(A.config), acc(checker, false, true), acc(A.problem(Buffer.from(id32, "hex")), true), acc(c), acc(A.verdict(c))]);
+    },
+    // author and commit: of the claim that holds the problem
+    rule: ({ mathematician, id32, round, vote, author, commit }) => {
       const id = Buffer.from(id32, "hex");
-      return ix("eu:rule_", [acc(A.config), acc(mathematician, true, true), acc(A.ruling(id, round), true), acc(A.problem(id), true), acc(sys)],
-        Buffer.from([{ reject: 0, reopen: 1, close: 2 }[vote] ?? vote]));
+      return ix("eu:rule_", [acc(A.config), acc(mathematician, true, true), acc(A.ruling(id, round), true), acc(A.problem(id), true), acc(A.verdict(A.commit(author, Buffer.from(commit, "hex"))), true), acc(sys)],
+        Buffer.from([VOTES[vote] ?? vote]));
     },
     // launch: anyone pays; the pool goes on Eureka's DBC config with the program's mint, the author becomes its creator
     launch: ({ id32, author, payer, dbcConfig }) => {

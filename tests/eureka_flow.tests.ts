@@ -137,9 +137,12 @@ const commitIx = (author: PublicKey, h: Buffer, id: Buffer, name: string, symbol
     h, id, strField(name, 32), strField(symbol, 10), strField(uri, 200)));
 const approveIx = (checker: PublicKey, h: Buffer, id: Buffer, side: number, author: PublicKey = authorOf.get(h.toString("hex"))!) =>
   ix("eu:apprv", [acc(EU_CONFIG), acc(checker, true, true), acc(verdictPda(commitPda(author, h)), true), acc(commitPda(author, h)), acc(problemPda(id), true), acc(SystemProgram.programId)], Buffer.from([side]));
+let chainOf: LiteSVM; // the tests' chain: a ruling names the verdict of the claim that holds the problem
+const holderVerdict = (id: Buffer) => { const s = problemState(chainOf, id); return verdictPda(commitPda(s.author, Buffer.from(s.commit))); };
+const holdIx = (checker: PublicKey, id: Buffer, earlier: PublicKey) => ix("eu:hold_", [acc(EU_CONFIG), acc(checker, false, true), acc(problemPda(id), true), acc(earlier), acc(verdictPda(earlier))]);
 const pauseIx = (math: PublicKey, id: Buffer) => ix("eu:pause", [acc(EU_CONFIG), acc(math, false, true), acc(problemPda(id), true)]);
 const ruleIx = (math: PublicKey, id: Buffer, round: number, uphold: number) =>
-  ix("eu:rule_", [acc(EU_CONFIG), acc(math, true, true), acc(rulingPda(id, round), true), acc(problemPda(id), true), acc(SystemProgram.programId)], Buffer.from([uphold]));
+  ix("eu:rule_", [acc(EU_CONFIG), acc(math, true, true), acc(rulingPda(id, round), true), acc(problemPda(id), true), acc(holderVerdict(id), true), acc(SystemProgram.programId)], Buffer.from([uphold]));
 function launchIx(id: Buffer, author: PublicKey, payer: PublicKey, dbcConfig: PublicKey, mint = mintPda(id)) {
   const pool = derivePoolAddress(dbcConfig, mint, NATIVE_MINT);
   return ix("eu:launc", [
@@ -152,7 +155,7 @@ function launchIx(id: Buffer, author: PublicKey, payer: PublicKey, dbcConfig: Pu
 }
 const tx = (...ixs: TransactionInstruction[]) => new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 1_000_000 }), ...ixs);
 const err = (n: number) => `custom program error: 0x${n.toString(16)}`;
-const E = { NotAdmin: 2, AlreadyRegistered: 7, AlreadyLaunched: 8, TooEarly: 9, WrongAuthor: 10, NotChecker: 13, NotMathematician: 14, AlreadyVoted: 15, SideMismatch: 16, LaterCommit: 17, NotClaimed: 18, NotPaused: 19, ListUnchanged: 20, ListNotSet: 21, NotInList: 22, WrongProblem: 23, Paused: 24, WindowOver: 25, Closed: 26, BadInput: 4 };
+const E = { NotAdmin: 2, BadAccount: 3, AlreadyRegistered: 7, AlreadyLaunched: 8, TooEarly: 9, WrongAuthor: 10, NotChecker: 13, NotMathematician: 14, AlreadyVoted: 15, Withdrawn: 16, LaterCommit: 17, NotClaimed: 18, NotPaused: 19, ListUnchanged: 20, ListNotSet: 21, NotInList: 22, WrongProblem: 23, Paused: 24, WindowOver: 25, Closed: 26, BadInput: 4, NothingToHoldFor: 27 };
 const WINDOW = 3600n; // the objection window: 60 minutes
 const GRACE = WINDOW / 20n; // launch opens 3 minutes later
 
@@ -185,7 +188,7 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
   const hC = () => commitHash("theorem erdos_1 : True := by decide", carol.publicKey, "salt-c");
 
   before(async () => {
-    svm = startSvm();
+    svm = startSvm(); chainOf = svm;
     program = createVirtualCurveProgram();
     [meteoraAdmin, partner, euAdmin, alice, bob, carol, launcher, buyer, stranger] = Array.from({ length: 9 }, () => generateAndFund(svm));
     checkers = [0, 1, 2].map(() => generateAndFund(svm));
@@ -270,12 +273,13 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     send([carol], commitIx(carol.publicKey, hC(), ID, "Carol's theorem", "CAROL", "https://eureka.example/carol.json"));
   });
 
-  it("verdict: only checkers vote, once each, on one side; one vote is not enough", () => {
+  it("verdict: only checkers vote, once each; one vote for each side is not a verdict", () => {
     fails(E.NotChecker, [stranger], approveIx(stranger.publicKey, hA(), ID, 1));
     fails(E.NotChecker, [maths[0]], approveIx(maths[0].publicKey, hA(), ID, 1));
     send([checkers[0]], approveIx(checkers[0].publicKey, hA(), ID, 1));
     fails(E.AlreadyVoted, [checkers[0]], approveIx(checkers[0].publicKey, hA(), ID, 1));
-    fails(E.SideMismatch, [checkers[1]], approveIx(checkers[1].publicKey, hA(), ID, 0));
+    send([checkers[1]], approveIx(checkers[1].publicKey, hA(), ID, 0)); // the other side: counted apart, one each
+    fails(E.AlreadyVoted, [checkers[1]], approveIx(checkers[1].publicKey, hA(), ID, 1)); // and nobody changes his vote
     expect(problemState(svm, ID).status).to.equal(0);
   });
 
@@ -330,7 +334,8 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     expect(s.status).to.equal(0);
     expect(s.author.equals(PublicKey.default)).to.be.true;
     fails(E.NotClaimed, [launcher], launchIx(ID, bob.publicKey, launcher.publicKey, dbcConfig));
-    fails(E.AlreadyVoted, [checkers[1]], approveIx(checkers[1].publicKey, hB(), ID, 1));
+    fails(E.Withdrawn, [checkers[1]], approveIx(checkers[1].publicKey, hB(), ID, 1)); // sent again
+    fails(E.Withdrawn, [checkers[2]], approveIx(checkers[2].publicKey, hB(), ID, 1)); // and a third vote is too late
   });
 
   it("Carol's commit gets its second vote now and holds the problem; after 60 untouched minutes and the 3 for a last objection anyone launches", () => {
@@ -388,6 +393,15 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     expect(mine.keys.map((k: any) => [k.pubkey.toBase58(), k.isSigner, k.isWritable])).to.deep.equal(ref.keys.map((k) => [k.pubkey.toBase58(), k.isSigner, k.isWritable]));
   });
 
+  it("the backend builds the same ruling and hold as these tests (backend/chain.mjs)", async () => {
+    const { instructions } = await (new Function("p", "return import(p)"))(path.resolve(process.env.EUREKA ?? "../eureka", "backend/chain.mjs"));
+    const I = instructions(EU.toBase58()), s = problemState(svm, ID), keys = (x: any) => x.keys.map((k: any) => [k.pubkey.toBase58(), k.isSigner, k.isWritable]);
+    const rule = I.rule({ mathematician: maths[0].publicKey, id32: ID.toString("hex"), round: 7, vote: "close", author: s.author, commit: Buffer.from(s.commit).toString("hex") }), ref = ruleIx(maths[0].publicKey, ID, 7, 2);
+    expect(keys(rule)).to.deep.equal(keys(ref)); expect(Buffer.from(rule.data).equals(Buffer.from(ref.data))).to.be.true;
+    const hold = I.hold({ checker: checkers[0].publicKey, id32: ID.toString("hex"), author: alice.publicKey, hash: hA().toString("hex") }), ref2 = holdIx(checkers[0].publicKey, ID, commitPda(alice.publicKey, hA()));
+    expect(keys(hold)).to.deep.equal(keys(ref2)); expect(Buffer.from(hold.data).equals(Buffer.from(ref2.data))).to.be.true;
+  });
+
   it("after launch: no second coin, no new commits, no new claims on that problem", () => {
     fails(E.AlreadyLaunched, [launcher], launchIx(ID, carol.publicKey, launcher.publicKey, dbcConfig));
     fails(E.AlreadyLaunched, [alice], commitIx(alice.publicKey, H(Buffer.from("late")), ID, "Late", "LATE", "https://eureka.example/late.json"));
@@ -420,5 +434,79 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     expect(svm.getAccount(wsol)?.lamports ?? 0).to.equal(0);
     console.log(`      claimed ${ps.creatorQuoteFee} lamports as SOL (+ ${wsolLamports} from the earlier wSOL account)`);
     expect(after - before + 10_000n >= ps.creatorQuoteFee + wsolLamports).to.be.true;
+  });
+
+  // ---- found in the review of 22 December: each of these went wrong before
+  const m3 = ["n", "S", "https://eureka.example/x.json"] as const;
+  const h3 = (who: Keypair, s: string) => commitHash("proof " + s, who.publicKey, s);
+  const vote = (k: number, hash: Buffer, id: Buffer, side = 1) => send([checkers[k]], approveIx(checkers[k].publicKey, hash, id, side));
+  const Q = ["r-1", "r-2", "r-3", "r-4"].map(leaf), qTree = merkle(Q);
+  it("(more problems join the list for the next tests)", () => {
+    send([euAdmin], listIx(euAdmin.publicKey, qTree.root));
+    Q.forEach((q, i) => send([stranger], problemIx(stranger.publicKey, q, qTree.proof(i))));
+  });
+
+  it("one checker who signs the wrong side, even first, does not stop a right proof", () => {
+    const id = Q[0].id, a = h3(alice, "q1"); send([alice], commitIx(alice.publicKey, a, id, ...m3));
+    vote(2, a, id, 0); vote(0, a, id); expect(problemState(svm, id).status).to.equal(0);
+    vote(1, a, id);
+    const s = problemState(svm, id); expect(s.status).to.equal(1); expect(s.side).to.equal(1); expect(s.author.equals(alice.publicKey)).to.be.true;
+  });
+
+  it("next in line: a claim that was replaced gets the problem back when the earlier one is withdrawn; the withdrawn one never does", () => {
+    const id = Q[1].id, thief = h3(bob, "q2b"), a = h3(alice, "q2a"), c = h3(carol, "q2c");
+    send([bob], commitIx(bob.publicKey, thief, id, ...m3)); warp(60n); send([alice], commitIx(alice.publicKey, a, id, ...m3)); warp(60n); send([carol], commitIx(carol.publicKey, c, id, ...m3));
+    vote(0, c, id); vote(1, c, id); vote(0, a, id); vote(1, a, id);
+    fails(E.LaterCommit, [checkers[0]], approveIx(checkers[0].publicKey, c, id, 1)); // Carol cannot take it back while Alice holds it
+    vote(0, thief, id); vote(1, thief, id);
+    expect(problemState(svm, id).author.equals(bob.publicKey)).to.be.true;
+    send([maths[0]], pauseIx(maths[0].publicKey, id)); const r = problemState(svm, id).round;
+    // the ruling must name the verdict of the claim that holds the problem, not another one
+    const bad = ruleIx(maths[0].publicKey, id, r, 1); bad.keys[4] = acc(verdictPda(commitPda(alice.publicKey, a)), true); fails(E.BadAccount, [maths[0]], bad);
+    send([maths[0]], ruleIx(maths[0].publicKey, id, r, 1)); send([maths[1]], ruleIx(maths[1].publicKey, id, r, 1));
+    expect(problemState(svm, id).status).to.equal(0);
+    // no new vote is needed: a checker sends his old one again
+    vote(0, c, id); expect(problemState(svm, id).author.equals(carol.publicKey)).to.be.true;
+    vote(0, a, id); const s = problemState(svm, id);
+    expect(s.author.equals(alice.publicKey)).to.be.true; expect(s.readyAt).to.equal(now() + WINDOW); // earlier than Carol, and a full new hour
+    fails(E.AlreadyVoted, [checkers[1]], approveIx(checkers[1].publicKey, a, id, 1)); // sending it again does not restart the clock
+    fails(E.Withdrawn, [checkers[0]], approveIx(checkers[0].publicKey, thief, id, 1));
+  });
+
+  it("an earlier commit still being checked holds the later claim's launch back, but not for ever", () => {
+    const id = Q[2].id, a = h3(alice, "q3a"), b = h3(bob, "q3b"), c = h3(carol, "q3c"), t0 = now();
+    const A = commitPda(alice.publicKey, a), B = commitPda(bob.publicKey, b), C = commitPda(carol.publicKey, c);
+    send([alice], commitIx(alice.publicKey, a, id, ...m3)); warp(60n); send([bob], commitIx(bob.publicKey, b, id, ...m3)); warp(60n); send([carol], commitIx(carol.publicKey, c, id, ...m3));
+    fails(E.NotClaimed, [checkers[0]], holdIx(checkers[0].publicKey, id, A));
+    vote(0, b, id); vote(1, b, id);
+    fails(E.NothingToHoldFor, [checkers[0]], holdIx(checkers[0].publicKey, id, A)); // plenty of time left
+    warp(WINDOW - 60n);
+    fails(E.NotChecker, [stranger], holdIx(stranger.publicKey, id, A));
+    fails(E.NotChecker, [maths[0]], holdIx(maths[0].publicKey, id, A));
+    fails(E.NothingToHoldFor, [checkers[0]], holdIx(checkers[0].publicKey, id, C)); // Carol came later
+    fails(E.NothingToHoldFor, [checkers[0]], holdIx(checkers[0].publicKey, id, B)); // the claim itself
+    fails(E.WrongProblem, [checkers[0]], holdIx(checkers[0].publicKey, id, commitPda(alice.publicKey, h3(alice, "q1"))));
+    send([checkers[0]], holdIx(checkers[0].publicKey, id, A));
+    expect(problemState(svm, id).readyAt).to.equal(now() + WINDOW / 4n);
+    warp(WINDOW / 8n); fails(E.TooEarly, [launcher], launchIx(id, bob.publicKey, launcher.publicKey, dbcConfig));
+    let holds = 1; // the checker goes on as long as he can
+    for (;;) { warp(WINDOW / 8n); try { send([checkers[0]], holdIx(checkers[0].publicKey, id, A)); holds++; } catch (e) { expect(String(e)).to.include(err(E.NothingToHoldFor)); svm.expireBlockhash(); break; } if (holds > 100) throw new Error("no end"); }
+    expect(problemState(svm, id).readyAt).to.equal(t0 + 6n * WINDOW);
+    // the earlier proof passes at last: it takes the problem
+    vote(0, a, id); vote(2, a, id); expect(problemState(svm, id).author.equals(alice.publicKey)).to.be.true;
+  });
+
+  it("no hold for a withdrawn commit, on a paused clock, or once the launch is open", () => {
+    const id = Q[3].id, a = h3(alice, "q4a"), b = h3(bob, "q4b"), A = commitPda(alice.publicKey, a);
+    send([alice], commitIx(alice.publicKey, a, id, ...m3)); warp(60n); send([bob], commitIx(bob.publicKey, b, id, ...m3));
+    vote(0, a, id); vote(1, a, id); send([maths[0]], pauseIx(maths[0].publicKey, id)); let r = problemState(svm, id).round;
+    send([maths[0]], ruleIx(maths[0].publicKey, id, r, 1)); send([maths[1]], ruleIx(maths[1].publicKey, id, r, 1));
+    vote(0, b, id); vote(1, b, id); warp(WINDOW - 60n);
+    fails(E.Withdrawn, [checkers[0]], holdIx(checkers[0].publicKey, id, A));
+    send([checkers[0]], pauseIx(checkers[0].publicKey, id)); fails(E.Withdrawn, [checkers[0]], holdIx(checkers[0].publicKey, id, A));
+    r = problemState(svm, id).round; send([maths[0]], ruleIx(maths[0].publicKey, id, r, 0)); send([maths[1]], ruleIx(maths[1].publicKey, id, r, 0));
+    warp(60n + GRACE); send([launcher], launchIx(id, bob.publicKey, launcher.publicKey, dbcConfig));
+    vote(2, b, id); // the third checker comes after the launch: written down, nothing breaks
+    expect(problemState(svm, id).status).to.equal(2);
   });
 });

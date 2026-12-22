@@ -2,6 +2,7 @@
 """Builds Eureka's open problem list from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0).
 
     import-fc.py <formal-conjectures checkout> [--out catalog/list] [--mathlib <mathlib4 checkout, same tag as the checker>]
+                 [--keep-lib]   leave catalog/lib as it is (the daily comparison, sync-fc.py: the library changes only by hand)
 
 Takes every theorem tagged `research open` (nobody has solved it), keeps the ones that need only Mathlib, and writes
 for each one two standalone statement files:
@@ -334,9 +335,10 @@ def main():
     settings = json.load(open(os.path.join(os.path.dirname(excl_file), "settings.json")))
     # the project's own library of definitions, vendored as it is; the server builds it with the checker's Lean and Mathlib
     lib = os.path.join(os.path.dirname(excl_file), "lib")
-    shutil.rmtree(os.path.join(lib, "FormalConjecturesForMathlib"), ignore_errors=True)
-    shutil.copytree(os.path.join(repo, "FormalConjecturesForMathlib"), os.path.join(lib, "FormalConjecturesForMathlib"))
-    shutil.copy(os.path.join(repo, "LICENSE"), os.path.join(lib, "LICENSE"))
+    if "--keep-lib" not in sys.argv:
+        shutil.rmtree(os.path.join(lib, "FormalConjecturesForMathlib"), ignore_errors=True)
+        shutil.copytree(os.path.join(repo, "FormalConjecturesForMathlib"), os.path.join(lib, "FormalConjecturesForMathlib"))
+        shutil.copy(os.path.join(repo, "LICENSE"), os.path.join(lib, "LICENSE"))
     lib_sha = lib_hash(lib)
     files = sorted(os.path.relpath(os.path.join(d, f), repo) for d, _, fs in os.walk(os.path.join(repo, "FormalConjectures"))
                    for f in fs if f.endswith(".lean"))

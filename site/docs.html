@@ -91,7 +91,7 @@ a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-
 
   <main class="doc">
     <h1>Docs</h1>
-    <p class="status"><b>Not launched yet.</b> The list of open problems is public now; the launch program's address is published at launch. Until then nothing can be committed or launched; the launchpad prepares a commit in your browser only.</p>
+    <p class="status"><b>Not launched yet.</b> The list of open problems is public now; the launch program is not on Solana's mainnet yet, and its address is published at launch. Until then the launchpad either prepares a commit in your browser only, or runs on a test network where coins are worth nothing. It says which.</p>
 
 <style>
 .glance{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);border:2px solid var(--edge);margin-bottom:34px}
@@ -107,10 +107,10 @@ a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-
     <section class="glance" aria-label="At a glance">
       <div class="stub"><span>the rule</span><b>No proof, no coin</b></div>
       <dl>
-        <div><dt>Problems</dt><dd>unsolved problems from Formal Conjectures, each stated exactly in Lean</dd></div>
+        <div><dt>Problems</dt><dd>problems Formal Conjectures marks open, each stated exactly in Lean</dd></div>
         <div><dt>Coins per problem</dt><dd>one, launched only on Eureka; no slop, no copies</dd></div>
-        <div><dt>Reveal the proof</dt><dd>within 2 hours of the commit</dd></div>
-        <div><dt>Objections</dt><dd>60 minutes after the check</dd></div>
+        <div><dt>Reveal the proof</dt><dd>within 30 minutes of the commit</dd></div>
+        <div><dt>Objections</dt><dd>60 minutes after the check; the launch opens 3 minutes later</dd></div>
         <div><dt>Pair</dt><dd>SOL, on Meteora</dd></div>
         <div><dt>Trading fee</dt><dd>2%: 0.96% to the author</dd></div>
         <div><dt>Code</dt><dd><a href="https://github.com/eurekaxyz/eureka" target="_blank" rel="noopener">github.com/eurekaxyz/eureka</a></dd></div>
@@ -141,12 +141,12 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
         <li>Open <a href="index.html#problems">Problems</a> and pick an open problem.</li>
         <li>Prove it, or prove that it is false, in Lean, against the exact statement.</li>
         <li>On the <a href="index.html#launch">Launchpad</a>, attach the proof, name the coin and send a commit from your wallet.</li>
-        <li>Reveal the proof within 2 hours. It is checked, then public for 60 minutes of objections.</li>
-        <li>If it stands, anyone can launch the coin. It trades against SOL, and you claim your share of every trade.</li>
+        <li>Reveal the proof within 30 minutes. It is checked, then open to objections for 60 minutes.</li>
+        <li>If it stands, the launch opens 3 minutes later and anyone can press it. It trades against SOL, and you claim your share of every trade.</li>
       </ol>
       <p id="why"><b>No slop, no vamps.</b> Most launchpads let anyone launch anything in seconds. That is why they fill with slop, coins with no reason to exist, and vamps, copies that ride on someone else's coin. Eureka is built so that neither can happen here.</p>
       <ul>
-        <li><b>Every coin is a breakthrough.</b> A coin exists only for a result nobody had proved before, checked by Lean against the exact statement and open to public objections for 60 minutes. The problems on the list have resisted mathematicians for decades, some for centuries, so each coin marks a real achievement.</li>
+        <li><b>Every coin is a new result.</b> A coin exists only for a result with no known proof before, checked by Lean against the exact statement and open to public objections for 60 minutes. Some problems on the list have stood for centuries, others were posed this year; no proof of any of them is known to the people who keep it.</li>
         <li><b>One problem, one coin.</b> Each problem has a single record in the launch program, and the coin's address is derived from the problem itself. Once a problem has its coin, a second one cannot be made here. If two people solve the same problem, the earlier commit on chain wins.</li>
         <li><b>It launches only on Eureka.</b> The real coin's address belongs to Eureka's program, so only that program can create it, and only after the proof passes every check. Nobody can launch the theorem's coin on another launchpad.</li>
         <li><b>Copies are easy to spot.</b> Anyone can reuse a name or picture elsewhere, but a copy has a different address and no proof behind it. The real address is known before launch and will be shown on the problem's page; see <a href="#verify">Verify it yourself</a>.</li>
@@ -155,7 +155,7 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
 
     <section id="problems">
       <h2>Choosing a problem</h2>
-      <p>The list holds problems nobody has solved: no proof on paper and none in Lean. They come from Formal Conjectures, Google DeepMind's open collection of conjectures already written in Lean (Apache-2.0), which gathers Erdős's problems, OEIS conjectures, open problems on Wikipedia, arXiv papers, the Kourovka notebook, Ben Green's list and more. Any of them can become a coin.</p>
+      <p>The list holds problems marked open: as far as their keepers know, there is no proof on paper and none in Lean. They come from Formal Conjectures, Google DeepMind's open collection of conjectures already written in Lean (Apache-2.0), which gathers Erdős's problems, OEIS conjectures, open problems on Wikipedia, arXiv papers, the Kourovka notebook, Ben Green's list and more. Any of them can become a coin.</p>
       <table>
         <thead><tr><th>What goes in</th><th>Why</th></tr></thead>
         <tbody>
@@ -165,12 +165,13 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
           <tr><td>both statements build on the checker</td><td>each one is compiled with the checker's own Lean and Mathlib before it joins the list</td></tr>
           <tr><td>it does not prove itself</td><td>standard automatic tactics are tried on both sides; if one works in seconds, the statement is not the open problem and stays out</td></tr>
           <tr><td>nobody claims to have solved it</td><td>if Formal Conjectures notes a claimed solution, even an unreviewed preprint, the problem stays out</td></tr>
+          <tr><td>it is on the list once</td><td>the same problem often appears under several names or wordings; one entry stays, so one proof cannot launch two coins</td></tr>
         </tbody>
       </table>
       <ul>
         <li><b>Two statements.</b> Each problem comes as two Lean theorems: one that it is true, and its exact negation. You prove either. There is no single statement with a blank for the answer: that kind is easy to cheat.</li>
         <li><b>Exactly as in Formal Conjectures.</b> The definitions and the statement are copied from Formal Conjectures with only what plain Lean needs changed: the imports, the project's own tags removed, the theorem renamed. Each file says where it came from.</li>
-        <li><b>The list changes.</b> New problems join as the collection grows; a problem solved elsewhere leaves. Every change puts the list's hash on chain, so anyone can check a problem against it.</li>
+        <li><b>The list changes.</b> It is compared with Formal Conjectures every day. New problems join as the collection grows; a problem solved elsewhere leaves. Every change puts the list's hash on chain, so anyone can check a problem against it.</li>
         <li><b>Fixed once touched.</b> The first commit on a problem registers it on chain with the hashes of both statements. From then on nothing can change them, whatever later lists say.</li>
         <li><b>"Open" can be wrong.</b> A collection marks a problem open when its keepers know no solution. If a proof turns out to exist already, that is exactly what the 60 minutes of objections are for: "already proved", with a link.</li>
       </ul>
@@ -199,8 +200,8 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
       <ul>
         <li>The salt is 32 random bytes the launchpad makes for you. Keep it: you need it to reveal.</li>
         <li>Your wallet is inside the hash. Someone who copies your commit cannot reveal it, because their wallet gives a different hash.</li>
-        <li>You have <b>2 hours</b> to reveal: upload the proof and the salt. If the hash doesn't match, or 2 hours pass, the commit drops out.</li>
-        <li>If two people solve the same problem, the earlier commit on chain wins. The next one in line steps in only if the first drops out.</li>
+        <li>You have <b>30 minutes</b> to reveal, counted from the commit's time on chain: upload the proof and the salt. If the hash doesn't match, or the time passes, the commit drops out.</li>
+        <li>If two people solve the same problem, the earlier commit on chain wins, even if its proof takes longer to check: the later one cannot launch meanwhile. The next in line steps in only if the first drops out, and then by itself.</li>
       </ul>
       <p>On the launchpad this is one button. Connect Phantom, Solflare or Backpack, and the page saves a receipt file with your salt and proof, uploads the coin picture, asks your wallet to sign the commit and reveals the proof once the commit is on chain. The page never sees your keys. If anything stops halfway, open the receipt in <b>my_commits.db</b> and reveal from there.</p>
     </section>
@@ -210,14 +211,16 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
       <p>The proof is checked by Comparator, the Lean team's tool for exactly this job: it compares your theorem with the list's statement, lists the axioms the proof uses and replays it in the Lean kernel.</p>
       <ul>
         <li>A proof is code someone else wrote, so it runs in a sandbox: no network, no access to keys or settings, and Lean, Mathlib and the library are read-only for it.</li>
-        <li>Three checkers run the check, each on their own machine with their own key. A verdict needs two signatures.</li>
+        <li>Three checkers run the check, each on their own machine with their own key. A verdict needs two signatures on the same side; one checker alone can neither pass a proof nor stop it.</li>
+        <li>If a checker's machine fails, that is no verdict: it tries again. A proof is turned down only when Lean refuses it, or when it runs out of time or memory three times. The author sees what the checker said.</li>
+        <li>While an earlier commit on the same problem is still being checked, the checkers hold the later one's launch back, for at most 6 hours after that earlier commit.</li>
         <li>The proof is public from the moment it is revealed. When the verdict is in, the 60 minutes start.</li>
       </ul>
     </section>
 
     <section id="objections">
       <h2>60 minutes of objections</h2>
-      <p>A machine can tell whether a proof is right. It cannot tell whether someone proved the same thing years ago. For that the proof stays public for 60 minutes, and anyone can object.</p>
+      <p>A machine can tell whether a proof is right. It cannot tell whether someone proved the same thing years ago. For that there are 60 minutes in which anyone can object, on the <a href="index.html#objections">Steps</a> page or from the coin's card.</p>
       <table>
         <thead><tr><th>Reason</th><th>What to bring</th></tr></thead>
         <tbody>
@@ -227,9 +230,10 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
         </tbody>
       </table>
       <ul>
-        <li>Any objection pauses the clock until it is answered. The checkers' machines do it on chain by themselves, within seconds. If someone keeps sending junk about the same claim, from the fourth decided objection on a mathematician pauses it by hand.</li>
-        <li>Three mathematicians from outside the team decide by majority. The decision and its reason are public.</li>
-        <li>If an objection is upheld, the claim is withdrawn and there is no coin; the problem is open again. If the statement itself is wrong, two mathematicians close the problem for good.</li>
+        <li>Any objection pauses the clock until it is answered. The checkers' machines do it on chain by themselves, within seconds. If someone keeps sending junk about the same claim, after three rejected ones a mathematician pauses it by hand.</li>
+        <li>An objection sent while the clock is already stopped counts too: the clock stops again until it is answered.</li>
+        <li>Three mathematicians from outside the team decide by majority. Each of them publishes a reason, shown with the objection once the vote is on chain.</li>
+        <li>If an objection is upheld, the claim is withdrawn and there is no coin. If the proof was not the author's, the problem is open again and goes to the next in line. If it was already proved, or the statement is wrong, the problem is closed for good.</li>
       </ul>
     </section>
 
@@ -293,14 +297,15 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
       <table>
         <thead><tr><th>Key</th><th>What it can do</th><th>What it cannot do</th></tr></thead>
         <tbody>
-          <tr><td>Checkers (3)</td><td>sign a verdict, two of three are needed; pause the clock when someone objects</td><td>end a pause, launch a coin or move funds</td></tr>
-          <tr><td>Mathematicians (3)</td><td>pause the clock on an objection; withdraw the claim or let the clock run on, two of three; close a problem whose statement is wrong</td><td>change a proof or a verdict</td></tr>
+          <tr><td>Checkers (3)</td><td>sign a verdict, two of three are needed; pause the clock when someone objects; hold a launch back while an earlier commit is being checked</td><td>end a pause, launch a coin or move funds</td></tr>
+          <tr><td>Mathematicians (3)</td><td>pause the clock on an objection; withdraw the claim or let the clock run on, two of three; close a problem that was already proved or whose statement is wrong</td><td>change a proof or a verdict</td></tr>
           <tr><td>Eureka admin</td><td>put a new hash of the open list on chain when problems join or leave</td><td>change a problem once it has a commit, launch before the 60 minutes are up, launch twice, take the author's fees</td></tr>
+          <tr><td>Upgrade authority</td><td>replace the launch program's code, and with it any rule here, until this right is given up</td><td>nothing in the code holds it back: this one is on trust</td></tr>
           <tr><td>The author</td><td>claim the creator's fees, forever</td><td>change the coin's name or picture</td></tr>
         </tbody>
       </table>
       <p>The three checker keys belong to three different people on three different machines, at most one from the team. Two could collude, but every proof is public, so a false verdict is there for anyone to see.</p>
-      <p>These rules are enforced by the launch program itself, not by the team: the program refuses a verdict without two checker signatures, a launch before the clock has run out or while it is paused, and a problem that is not in the list whose hash is on chain.</p>
+      <p>The launch program itself enforces these rules: it refuses a verdict without two checker signatures, a launch before the clock has run out or while it is paused, and a problem that is not in the list whose hash is on chain.</p>
     </section>
 
     <section id="not">

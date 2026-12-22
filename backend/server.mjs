@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Eureka backend. The chain is the source of truth; this server only
-//  - takes reveals (proof + salt) and checks them against the on-chain commit and the 2-hour rule,
+//  - takes reveals (proof + salt) and checks them against the on-chain commit and the 30-minute rule,
 //  - keeps the reveals public and queues them for the three checkers,
-//  - takes objections during the 60-minute window and lists them,
+//  - takes objections during the 60-minute window and lists them, with what the mathematicians decided and why,
 //  - serves the open problem list (catalog/list/list.json: unsolved problems stated in Lean) and the chain state.
 // It holds no keys: checkers sign verdicts on their own machines, mathematicians pause and rule with theirs.
 //
 // env: RPC_URL, PROGRAM_ID, PORT (8787), DATA_DIR (./data), LIST_FILE (catalog/list/list.json, statements beside it),
-//      ALLOW_ORIGIN (*), REVEAL_SECONDS (7200), MAX_PROOF_BYTES (524288),
+//      ALLOW_ORIGIN (*), REVEAL_SECONDS (1800: shorter than the objection window, so an earlier commit is always known before a later one can launch), MAX_PROOF_BYTES (524288),
 //      SITE_DIR (the folder with the site's index.html, for /problems/<id>), SITE_URL (its address; default PUBLIC_URL),
 //      PUBLIC_URL (this server's public https address: coin metadata links point to it),
 //      TRUST_PROXY (1 behind Caddy/nginx: take the client address from X-Forwarded-For)
@@ -16,14 +16,14 @@ import http from "node:http";
 import path from "node:path";
 import crypto from "node:crypto";
 import { ComputeBudgetProgram, Connection, PublicKey, Transaction } from "@solana/web3.js";
-import { graceSeconds, addresses, claimCreatorFeeInstructions, commitHash, dbcPoolAddress, decode, decodePool, instructions, readAll, TOKEN_PROGRAM } from "./chain.mjs";
+import { VOTES, graceSeconds, addresses, claimCreatorFeeInstructions, commitHash, dbcPoolAddress, decode, decodePool, instructions, readAll, TOKEN_PROGRAM } from "./chain.mjs";
 
 const env = (k, d) => process.env[k] ?? d;
 export function createServer(opts = {}) {
   const RPC_URL = opts.rpcUrl ?? env("RPC_URL", "http://127.0.0.1:8899");
   const PROGRAM_ID = new PublicKey(opts.programId ?? env("PROGRAM_ID"));
   const DATA = path.resolve(opts.dataDir ?? env("DATA_DIR", "./data"));
-  const REVEAL_SECONDS = Number(opts.revealSeconds ?? env("REVEAL_SECONDS", 7200));
+  const REVEAL_SECONDS = Number(opts.revealSeconds ?? env("REVEAL_SECONDS", 1800));
   const MAX_PROOF = Number(env("MAX_PROOF_BYTES", 512 * 1024));
   const ORIGIN = env("ALLOW_ORIGIN", "*");
   const LIST_FILE = path.resolve(opts.listFile ?? env("LIST_FILE", path.join(path.dirname(new URL(import.meta.url).pathname), "../catalog/list/list.json")));
@@ -33,7 +33,7 @@ export function createServer(opts = {}) {
   const TRUST_PROXY = (opts.trustProxy ?? env("TRUST_PROXY", "0")) === "1" || opts.trustProxy === true;
   const conn = new Connection(RPC_URL, "confirmed");
   const A = addresses(PROGRAM_ID), I = instructions(PROGRAM_ID);
-  for (const d of ["reveals", "reports", "objections", "meta"]) fs.mkdirSync(path.join(DATA, d), { recursive: true });
+  for (const d of ["reveals", "reports", "objections", "decisions", "meta"]) fs.mkdirSync(path.join(DATA, d), { recursive: true });
 
   // ---------- storage: one JSON file per record
   const file = (dir, name) => path.join(DATA, dir, name.replace(/[^A-Za-z0-9_.-]/g, "") + ".json");
@@ -59,6 +59,11 @@ export function createServer(opts = {}) {
     return cache.v;
   };
 
+  // which Solana this is, by its genesis block: the site must not call a test network "Solana"
+  const GENESIS = { "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d": "mainnet", EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG: "devnet", "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY": "testnet" };
+  let net = null;
+  const network = async () => net ?? (net = await conn.getGenesisHash().then((g) => GENESIS[g] ?? "local").catch(() => null));
+
   // ---------- the open list: read again whenever the file changes (a list update is a new file and a new root on chain)
   let L = { mtime: -1, list: null, byId: new Map(), by32: new Map(), index: null };
   const openList = () => {
@@ -71,10 +76,10 @@ export function createServer(opts = {}) {
       const indexFile = path.join(path.dirname(LIST_FILE), "index.json");
       let index = fs.existsSync(indexFile) ? fs.readFileSync(indexFile, "utf8").trim() : null;
       if (!index || JSON.parse(index).root !== list.root)
-        index = JSON.stringify({ root: list.root, count: list.count, built: list.built, sourceCommit: list.formal_conjectures_commit,
+        index = JSON.stringify({ root: list.root, count: list.count, built: list.built, checked: list.checked ?? null, sourceCommit: list.formal_conjectures_commit,
           fields: ["id", "title", "areas"], problems: list.problems.map((q) => [q.id, q.title_text ?? q.title, q.areas]) });
       L = { mtime: st.mtimeMs, list, byId: new Map(list.problems.map((q) => [q.id, q])), by32: new Map(list.problems.map((q) => [q.id32, q])), index,
-        etag: `"${list.root.slice(0, 16)}"` };
+        etag: `"${list.root.slice(0, 16)}-${Date.parse(list.built) || 0}"` };
     } catch (e) { console.error(new Date().toISOString(), "cannot read the list:", e.message); }
     return L;
   };
@@ -101,19 +106,58 @@ export function createServer(opts = {}) {
       return crypto.verify(null, Buffer.from(msg), crypto.createPublicKey({ key: der, format: "der", type: "spki" }), Buffer.from(sigB64, "base64"));
     } catch { return false; }
   };
+  // ---------- objections and what became of them. The chain decides: a mathematician's written decision (/api/decisions)
+  // counts only once his vote is in the ruling on chain, and an objection is answered when two of three did so in one round.
+  const VOTE_NAMES = Object.keys(VOTES);
+  const decisionsOf = (s, id32) => list("decisions").filter((d) => {
+    if (id32 && d.problem !== id32) return false;
+    const seat = s?.config?.mathematicians.findIndex((m) => m.toBase58() === d.by) ?? -1;
+    return seat >= 0 && !!s.rulings.find((x) => x.problem === d.problem && x.round === d.round)?.[d.vote].includes(seat);
+  }).sort((a, b) => a.at - b.at);
+  const withStatus = (s, id32) => {
+    const all = list("objections").filter((o) => !id32 || o.problem === id32).sort((a, b) => a.at - b.at);
+    const made = all.length ? decisionsOf(s, id32) : [];
+    return all.map((o) => {
+      const on = made.filter((d) => d.objections.includes(o.id)), rounds = [...new Set(on.map((d) => d.round))];
+      const two = (votes) => rounds.find((n) => on.filter((d) => d.round === n && votes.includes(d.vote)).length >= 2);
+      const no = two(["reject"]), yes = two(["reopen", "close"]), p = s?.problems.find((x) => x.id === o.problem);
+      const status = yes !== undefined ? "upheld" : no !== undefined ? "rejected" : s && !(p?.status === "claimed" && p.commit === o.commit) ? "over" : "open"; // over: that claim is gone
+      const round = yes ?? no;
+      return { ...o, status, decision: round === undefined ? null : { round, votes: on.filter((d) => d.round === round).map(({ by, vote, reason, at }) => ({ by, vote, reason, at })) } };
+    });
+  };
   // the objector's contact is for the three mathematicians only (/api/objections/private): every public answer goes through here
-  const publicObjection = ({ id, problem, round, commit, reason, text, links, at, status, marks }) => ({ id, problem, round, commit, reason, text, links, at, status, ...(marks ? { marks } : {}) });
-  const objectionsOf = (id32) => list("objections").filter((o) => !id32 || o.problem === id32).sort((a, b) => a.at - b.at).map(publicObjection);
-  // objections to the claim as it stands now; a decision on chain starts a new round
-  const standing = (p) => (p.status === "claimed" ? list("objections").filter((o) => o.problem === p.id && o.round === p.round && o.commit === p.commit && o.status !== "rejected") : []);
+  const publicObjection = ({ id, problem, round, commit, reason, text, links, at, status, decision }) => ({ id, problem, round, commit, reason, text, links, at, status, decision: decision ?? null });
+  const objectionsOf = (s, id32) => withStatus(s, id32).map(publicObjection);
+  // objections to the claim as it stands now that nobody has answered yet, also those that came in while the clock was already stopped
+  const standing = (p, s) => (p.status === "claimed" ? withStatus(s, p.id).filter((o) => o.commit === p.commit && o.status === "open") : []);
+  // rounds of this claim that ended with the clock running on (from its first objection on: earlier rounds may be another claim's)
+  const rejectedRounds = (p, s) => {
+    const first = Math.min(...list("objections").filter((o) => o.problem === p.id && o.commit === p.commit).map((o) => o.round));
+    return s.rulings.filter((x) => x.problem === p.id && x.round >= first && x.reject.length >= 2).length;
+  };
+
+  // ---------- the checkers' queue: revealed commits that can still get their problem
+  const queueOf = (s) => {
+    const no = new Map(); // two checkers have run it and it failed: that is final
+    for (const x of list("reports")) if (!x.passed) no.set(x.commit, (no.get(x.commit) ?? 0) + 1);
+    return list("reveals").flatMap((rec) => {
+      const p = s.problems.find((x) => x.id === rec.problem);
+      if (!p || p.status === "launched" || p.status === "closed" || (no.get(rec.commit) ?? 0) >= 2) return [];
+      const v = s.verdicts.find((x) => x.address === A.verdict(rec.commit).toBase58());
+      if (v?.withdrawn || (p.status === "claimed" && rec.commitTime >= p.commitTime)) return []; // the claim itself, or a later one
+      // passed: it has its two votes and lost the problem to an earlier commit that was withdrawn since: a checker sends his vote again
+      return [{ rec, passed: !!v?.passed }];
+    }).sort((a, b) => a.rec.commitTime - b.rec.commitTime);
+  };
   const problemView = (p, s) => {
     const grace = graceSeconds(s.config?.objectionSeconds ?? 0);
     const left = p.status === "claimed" ? Math.max(0, (p.pausedAt ? p.readyAt - p.pausedAt : p.readyAt - s.now)) : null;
     return {
       id32: p.id, id: openList().by32.get(p.id)?.id ?? null, title: openList().by32.get(p.id)?.title_text ?? null,
       registered: true, status: p.status, statementTrue: p.statementTrue, statementFalse: p.statementFalse,
-      claim: p.status === "claimed" || p.status === "launched" ? { author: p.author.toBase58(), commit: p.commit, commitTime: p.commitTime, side: p.side, name: p.name, symbol: p.symbol, uri: p.uri } : null,
-      clock: p.status === "claimed" ? { readyAt: p.readyAt, paused: !!p.pausedAt, pausedAt: p.pausedAt || null, secondsLeft: left, launchAt: p.readyAt + grace, launchIn: Math.max(0, p.readyAt + grace - (p.pausedAt || s.now)), round: p.round, objections: standing(p).length } : null,
+      claim: p.status === "claimed" || p.status === "launched" ? { author: p.author.toBase58(), commit: p.commit, address: A.commit(p.author, Buffer.from(p.commit, "hex")).toBase58(), commitTime: p.commitTime, side: p.side, name: p.name, symbol: p.symbol, uri: p.uri } : null,
+      clock: p.status === "claimed" ? { readyAt: p.readyAt, paused: !!p.pausedAt, pausedAt: p.pausedAt || null, secondsLeft: left, launchAt: p.readyAt + grace, launchIn: Math.max(0, p.readyAt + grace - (p.pausedAt || s.now)), round: p.round, objections: standing(p, s).length, rejectedRounds: rejectedRounds(p, s), earlier: queueOf(s).filter((x) => x.rec.problem === p.id).length } : null,
       mint: A.mint(Buffer.from(p.id, "hex")).toBase58(),
     };
   };
@@ -178,7 +222,7 @@ export function createServer(opts = {}) {
       const s = await state();
       const l = openList();
       return [200, {
-        programId: PROGRAM_ID.toBase58(), now: s.now, listCount: l.list?.count ?? 0,
+        programId: PROGRAM_ID.toBase58(), network: await network(), now: s.now, listCount: l.list?.count ?? 0,
         config: s.config && { listRoot: s.config.listRoot, listSynced: !!l.list && s.config.listRoot === l.list.root, objectionSeconds: s.config.objectionSeconds,
           checkers: s.config.checkers.map(String), mathematicians: s.config.mathematicians.map(String) },
         problems: s.problems.map((p) => problemView(p, s)),
@@ -199,7 +243,8 @@ export function createServer(opts = {}) {
       const commits = (s?.commits ?? []).filter((c) => c.problem === id32).map((c) => {
         const v = s.verdicts.find((x) => x.address === A.verdict(c.address).toBase58());
         return { address: c.address, author: c.author.toBase58(), hash: c.hash, time: c.time, name: c.name, symbol: c.symbol,
-          revealed: !!get("reveals", c.address), verdict: v ? { side: v.side, votes: v.votes.length, applied: v.applied } : null };
+          revealed: !!get("reveals", c.address), rejections: list("reports").filter((x) => x.commit === c.address && !x.passed).length,
+          verdict: v ? { side: v.side, votes: v.votes.length, against: v.against.length, withdrawn: v.withdrawn } : null };
       }).sort((a, b) => a.time - b.time);
       const text = q && { id: q.id, id32, title: q.title_text ?? q.title, question: q.question_text ?? q.question, questionTex: q.question, areas: q.areas, reference: q.reference, source: q.source,
         theoremTrue: q.theorem_true, theoremFalse: q.theorem_false, statementTrue: statement(q, "true"), statementFalse: statement(q, "false"),
@@ -207,10 +252,22 @@ export function createServer(opts = {}) {
       return [200, { now: s?.now ?? Math.floor(Date.now() / 1000), listed: !!q, chain: !!s, ...text, mint: A.mint(Buffer.from(id32, "hex")).toBase58(),
         problem: !s ? null : p ? problemView(p, s) : { id32, id: q.id, title: q.title_text ?? q.title, registered: false, status: "open", claim: null, clock: null, mint: A.mint(Buffer.from(id32, "hex")).toBase58() },
         commits, rulings: (s?.rulings ?? []).filter((x) => x.problem === id32),
-        objections: objectionsOf(id32) }];
+        objections: objectionsOf(s, id32), decisions: s ? decisionsOf(s, id32).map(({ by, round, vote, reason, objections, at }) => ({ by, round, vote, reason, objections, at })) : [] }];
     }
 
-    // reveal: the proof and the salt must reproduce an on-chain commit, within 2 hours of it
+    // one commit as the chain holds it: the site asks for every receipt it keeps, so an old or imported receipt shows the true state
+    if (req.method === "GET" && r1 === "commits" && isKey(r2) && isHex(r3, 32)) {
+      const s = await state(), address = A.commit(r2, Buffer.from(r3, "hex")).toBase58(), c = s.commits.find((x) => x.address === address);
+      if (!c) return [200, { now: s.now, commit: address, onChain: false }];
+      const v = s.verdicts.find((x) => x.address === A.verdict(address).toBase58()), p = s.problems.find((x) => x.id === c.problem), rev = get("reveals", address);
+      const failed = list("reports").filter((x) => x.commit === address && !x.passed);
+      return [200, { now: s.now, commit: address, onChain: true, problem: c.problem, time: c.time, revealBy: c.time + REVEAL_SECONDS, revealed: !!rev,
+        holds: !!p && p.commit === c.hash && p.author.equals(c.author) && ["claimed", "launched"].includes(p.status), withdrawn: !!v?.withdrawn, passed: !!v?.passed, votes: v?.votes.length ?? 0,
+        inQueue: queueOf(s).some((x) => x.rec.commit === address), rejections: failed.length, log: failed.length >= 2 ? failed[0].log.slice(-3000) : null,
+        decisions: v?.withdrawn ? decisionsOf(s, c.problem).filter((d) => d.commit === c.hash && d.vote !== "reject").map(({ vote, reason, at }) => ({ vote, reason, at })) : [] }];
+    }
+
+    // reveal: the proof and the salt must reproduce an on-chain commit, within 30 minutes of it
     if (req.method === "POST" && r1 === "reveal") {
       if (limited(ip, "reveal", 10, 60_000)) return [429, { error: "too many reveals, wait a minute" }];
       const { wallet, hash, salt, proof } = body ?? {};
@@ -224,7 +281,7 @@ export function createServer(opts = {}) {
       const c = info && info.owner.equals(PROGRAM_ID) ? decode(info.data) : null;
       if (!c || c.kind !== "commit") return [404, { error: "no such commit on chain" }];
       const s = await state(true);
-      if (s.now - c.time > REVEAL_SECONDS) return [410, { error: "the 2 hours to reveal have passed: the commit has dropped out" }];
+      if (s.now - c.time > REVEAL_SECONDS) return [410, { error: `the ${Math.round(REVEAL_SECONDS / 60)} minutes to reveal have passed: the commit has dropped out` }];
       const p = s.problems.find((x) => x.id === c.problem);
       if (!p || p.status === "launched" || p.status === "closed") return [409, { error: `the problem is ${p?.status ?? "missing"}` }];
       const rec = { commit: commitAddr.toBase58(), wallet: new PublicKey(wallet).toBase58(), hash, salt, problem: c.problem, commitTime: c.time, revealedAt: s.now,
@@ -239,22 +296,14 @@ export function createServer(opts = {}) {
       return rec ? [200, { ...rec, reports: list("reports").filter((x) => x.commit === r2) }] : [404, { error: "not revealed" }];
     }
 
-    // the checkers' queue: revealed commits whose problem is still open or held by a later commit
     if (req.method === "GET" && r1 === "queue") {
       const s = await state();
-      const queue = list("reveals").filter((rec) => {
-        const p = s.problems.find((x) => x.id === rec.problem);
-        if (!p || p.status === "launched" || p.status === "closed") return false;
-        const v = s.verdicts.find((x) => x.address === A.verdict(rec.commit).toBase58());
-        if (v?.applied) return false;
-        return p.status === "open" || rec.commitTime < p.commitTime;
-      }).map(({ proof, ...rest }) => {
+      const queue = queueOf(s).map(({ rec: { proof, ...rest }, passed }) => {
         const c = s.commits.find((x) => x.address === rest.commit);
-        return { ...rest, name: c?.name ?? null, symbol: c?.symbol ?? null, uri: c?.uri ?? null, proofUrl: `/api/reveals/${rest.commit}` };
-      }).sort((a, b) => a.commitTime - b.commitTime);
+        return { ...rest, passed, name: c?.name ?? null, symbol: c?.symbol ?? null, uri: c?.uri ?? null, proofUrl: `/api/reveals/${rest.commit}` };
+      });
       return [200, { now: s.now, queue }];
     }
-
 
     // ---------- coin metadata: the picture and the JSON the coin's uri points to
     if (req.method === "POST" && r1 === "metadata") {
@@ -305,7 +354,7 @@ export function createServer(opts = {}) {
       } else if (p.status === "launched" || p.status === "closed") return [409, { error: `the problem is ${p.status}` }];
       if (await conn.getAccountInfo(A.commit(wallet, Buffer.from(hash, "hex")))) return [409, { error: "this commit already exists" }];
       ixs.push(I.commit({ author: wallet, hash, id32: problem, name, symbol: symbol.toUpperCase(), uri }));
-      return [200, { transaction: await unsigned(wallet, ...ixs), registers: !p, commit: A.commit(wallet, Buffer.from(hash, "hex")).toBase58(), revealBy: s.now + REVEAL_SECONDS }];
+      return [200, { transaction: await unsigned(wallet, ...ixs), registers: !p, commit: A.commit(wallet, Buffer.from(hash, "hex")).toBase58(), revealSeconds: REVEAL_SECONDS }];
     }
     // has the wallet's transaction landed? (the site has no RPC of its own)
     if (req.method === "GET" && r1 === "tx" && /^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(r2 ?? "")) {
@@ -324,7 +373,8 @@ export function createServer(opts = {}) {
       if (p.pausedAt) return [409, { error: "an objection has paused the clock" }];
       const opens = p.readyAt + graceSeconds(s.config.objectionSeconds);
       if (s.now < opens) return [409, { error: s.now < p.readyAt ? `${p.readyAt - s.now} seconds of objections left` : `launch opens in ${opens - s.now} seconds` }];
-      if (standing(p).length) return [409, { error: "an objection to this claim has not been decided yet" }];
+      if (queueOf(s).some((x) => x.rec.problem === p.id)) return [409, { error: "an earlier commit on this problem is still being checked" }];
+      if (standing(p, s).length) return [409, { error: "an objection to this claim has not been decided yet" }];
       return [200, { transaction: await unsigned(payer, I.launch({ id32: problem, author: p.author, payer, dbcConfig: s.config.dbcConfig })), mint: A.mint(Buffer.from(problem, "hex")).toBase58(), author: p.author.toBase58() }];
     }
 
@@ -387,13 +437,12 @@ export function createServer(opts = {}) {
       const p = s.problems.find((x) => x.id === problem);
       if (!p || p.status !== "claimed") return [409, { error: "there is no claim on this problem to object to" }];
       if (!p.pausedAt && s.now >= p.readyAt) return [409, { error: "the 60 minutes are over" }];
-      const o = { id: crypto.randomUUID(), problem, round: p.round, commit: p.commit, reason, text: text.trim(), links, contact: String(contact).slice(0, 200), at: s.now, status: "open" };
+      const o = { id: crypto.randomUUID(), problem, round: p.round, commit: p.commit, reason, text: text.trim(), links, contact: String(contact).slice(0, 200), at: s.now };
       put("objections", o.id, o);
-      return [201, publicObjection(o)];
+      return [201, publicObjection({ ...o, status: "open" })];
     }
 
-    // the three mathematicians see objections with the objector's contact, and mark how they handled them.
-    // Signed with a mathematician key: "eureka-objections:<unix seconds>" (valid 2 minutes) or "eureka-objection:<id>:<status>"
+    // the three mathematicians see objections with the objector's contact ("eureka-objections:<unix seconds>", signed, valid 2 minutes)
     const isMath = async (key) => { const s = await state(); return !!s.config && s.config.mathematicians.some((m) => m.toBase58() === key); };
     if (req.method === "POST" && r1 === "objections" && r2 === "private") {
       if (limited(ip, "private", 30, 60_000)) return [429, { error: "too many requests, wait a minute" }];
@@ -402,23 +451,31 @@ export function createServer(opts = {}) {
       if (!isKey(mathematician) || !Number.isInteger(ts) || Math.abs(now - ts) > 120) return [400, { error: "need mathematician and a fresh ts" }];
       if (!(await isMath(mathematician))) return [403, { error: "not one of the three mathematicians" }];
       if (!ed25519Verify(mathematician, `eureka-objections:${ts}`, signature ?? "")) return [401, { error: "bad signature" }];
-      return [200, { objections: list("objections").sort((a, b) => a.at - b.at) }];
+      return [200, { objections: withStatus(await state(), null) }];
     }
-    if (req.method === "POST" && r1 === "objections" && isUuid(r2)) {
+    // a mathematician's decision in words: which objections he answers with his vote in this round, and why. It is public from
+    // the moment his vote is on chain, and cannot be changed after that. Signed: "eureka-decision:<problem>:<round>:<vote>:<ids>:<sha256 of the reason>"
+    if (req.method === "POST" && r1 === "decisions") {
       if (limited(ip, "private", 30, 60_000)) return [429, { error: "too many requests, wait a minute" }];
-      const { mathematician, status, signature } = body ?? {};
-      if (!["open", "paused", "rejected", "upheld"].includes(status)) return [400, { error: "status: open, paused, rejected or upheld" }];
+      const { mathematician, problem, round, vote, objections = [], reason, signature } = body ?? {};
+      if (!isHex(problem, 32) || !Number.isInteger(round) || round < 0 || round > 65535 || !VOTE_NAMES.includes(vote)) return [400, { error: "need problem, round and vote (reject, reopen or close)" }];
+      if (typeof reason !== "string" || reason.trim().length < 10 || reason.length > 4000) return [400, { error: "reason: 10 to 4000 characters, it is public" }];
+      if (!Array.isArray(objections) || objections.length > 200 || !objections.every(isUuid)) return [400, { error: "objections: a list of ids" }];
       if (!isKey(mathematician) || !(await isMath(mathematician))) return [403, { error: "not one of the three mathematicians" }];
-      if (!ed25519Verify(mathematician, `eureka-objection:${r2}:${status}`, signature ?? "")) return [401, { error: "bad signature" }];
-      const o = get("objections", r2);
-      if (!o) return [404, { error: "no such objection" }];
-      o.status = status; o.marks = [...(o.marks ?? []), { by: mathematician, status, at: Math.floor(Date.now() / 1000) }];
-      put("objections", o.id, o);
-      return [200, publicObjection(o)];
+      if (!ed25519Verify(mathematician, `eureka-decision:${problem}:${round}:${vote}:${objections.join(",")}:${crypto.createHash("sha256").update(reason, "utf8").digest("hex")}`, signature ?? "")) return [401, { error: "bad signature" }];
+      const s = await state(true), p = s.problems.find((x) => x.id === problem), about = objections.map((id) => get("objections", id));
+      if (!p) return [404, { error: "no such problem on chain" }];
+      if (about.some((o) => !o || o.problem !== problem || o.round > round)) return [404, { error: "an objection in the list is not on this claim" }];
+      const name = `${problem}-${round}-${mathematician}`, seat = s.config.mathematicians.findIndex((m) => m.toBase58() === mathematician);
+      const ruling = s.rulings.find((x) => x.problem === problem && x.round === round), cast = VOTE_NAMES.find((v) => ruling?.[v].includes(seat));
+      if (cast ? !!get("decisions", name) || cast !== vote : !(p.status === "claimed" && p.round === round)) return [409, { error: cast ? "your vote in this round is on chain already, its reason cannot change" : "this round is over" }];
+      if (!cast && about.some((o) => o.commit !== p.commit)) return [404, { error: "an objection in the list is not on this claim" }];
+      put("decisions", name, { problem, round, commit: cast ? about[0]?.commit ?? null : p.commit, by: mathematician, vote, objections, reason: reason.trim(), signature, signedReason: reason, at: Math.floor(Date.now() / 1000) });
+      return [201, { ok: true }];
     }
     if (req.method === "GET" && r1 === "objections") {
       const pid = url.searchParams.get("problem");
-      return [200, { objections: objectionsOf(pid) }];
+      return [200, { objections: objectionsOf(await state(), pid) }];
     }
     return [404, { error: "not found" }];
   }

@@ -1,8 +1,8 @@
 # The open list
 
-Every problem here is unsolved and already written in Lean. The first accepted proof, of either side, may launch the problem's coin.
+Every problem here is marked open in Formal Conjectures, with no known proof, and already written in Lean. The first accepted proof, of either side, may launch the problem's coin.
 
-The source is [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0), theorems marked `research open`, at commit [`5f895c0`](https://github.com/google-deepmind/formal-conjectures/tree/5f895c05f41b1e370046994efbea9156eccb9252).
+The source is [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0), theorems marked `research open`, at commit [`d4399c9`](https://github.com/google-deepmind/formal-conjectures/tree/d4399c9755950c03b62b547218037120d8d73865).
 
 | File | What |
 |---|---|
@@ -11,7 +11,7 @@ The source is [Formal Conjectures](https://github.com/google-deepmind/formal-con
 | `list/statements/<id>.false.lean` | its exact negation; theorem `eureka_<id>_false` |
 | `list/compiled.json` | which statements build on the checker; only those are in the list |
 | `list/skipped.json` | what was not imported, and why |
-| `exclude.json` | problems still marked open whose solution is already claimed somewhere |
+| `exclude.json` | problems still marked open that stay out: a solution is claimed somewhere, or the list already has the same problem in other words |
 | `lib/` | Formal Conjectures' library of definitions, unchanged. The checkers build it as `EurekaLib` |
 
 ## What gets in
@@ -21,6 +21,18 @@ The source is [Formal Conjectures](https://github.com/google-deepmind/formal-con
 - both sides compile on the checker ([`check-list.py`](../backend/checker/check-list.py));
 - no solution is claimed, not even in an unreviewed preprint;
 - it does not prove itself: standard automatic tactics are tried on both sides ([`sweep.py`](../backend/checker/sweep.py)), and a problem that falls in seconds is dropped. The first full run is still going, so a few problems may drop out.
+
+## Every day
+
+[`tools/sync-fc.py`](tools/sync-fc.py) compares the list with Formal Conjectures once a day, on our server:
+
+- solved there, removed, or a solution is claimed: the problem leaves the list;
+- new there: it joins once both sides build and it survived the automatic tactics. If its text speaks of a solution, a person reads it first;
+- its Lean code was corrected there: the new version replaces ours;
+- anything else upstream (comments, a move to another file) changes nothing here. Authors may work on a file for months, so it stays the same byte for byte;
+- a problem with a commit on chain never changes.
+
+`list/sync.json` says what the last comparison did. The live list is at [eurekadotfun.xyz/list.json](https://eurekadotfun.xyz/list.json); this copy follows it with the next update of the repository.
 
 ## Verify it
 

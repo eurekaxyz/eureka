@@ -11,7 +11,7 @@ import { decode } from "../chain.mjs";
 import { ops, signMessage } from "../ops.mjs";
 import { instructions, commitHash, addresses } from "../chain.mjs";
 import { createServer } from "../server.mjs";
-import { pauseObjections, runOnce } from "../checker-agent.mjs";
+import { holdLaunches, pauseObjections, runOnce } from "../checker-agent.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const SO = path.resolve(HERE, "../../program/build/eureka_launch.so");
@@ -49,9 +49,9 @@ try {
   ok(`config and the open list's root on chain (${list.count} problems); one problem registered`);
 
   // ---- backend
-  server = createServer({ rpcUrl: RPC, programId: programKp.publicKey.toBase58(), dataDir: path.join(tmp, "data"), revealSeconds: REVEAL, publicUrl: "https://eureka.test", listFile: LIST });
+  server = createServer({ rpcUrl: RPC, programId: programKp.publicKey.toBase58(), dataDir: path.join(tmp, "data"), revealSeconds: REVEAL, publicUrl: "https://eureka.test", listFile: LIST, trustProxy: true });
   await new Promise((r) => server.listen(PORT, r));
-  const api = async (method, p, body) => { const r = await fetch(API + p, { method, headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined }); return [r.status, await r.json()]; };
+  const api = async (method, p, body) => { const r = await fetch(API + p, { method, headers: { "content-type": "application/json", "x-forwarded-for": `10.0.0.${Math.floor(Math.random() * 250)}` }, body: body ? JSON.stringify(body) : undefined }); return [r.status, await r.json()]; };
   let [st, s] = await api("GET", "/api/list");
   assert.equal(st, 200); assert.equal(s.count, list.count); assert.equal(s.problems.length, list.count); assert.equal(s.fields[0], "id"); assert.equal(s.problems[0][0], list.problems[0].id); assert.equal(s.problems[0][1], list.problems[0].title_text);
   const etag = (await fetch(API + "/api/list")).headers.get("etag");
@@ -214,7 +214,7 @@ try {
   [st] = await api("POST", "/api/objections/private", { mathematician: maths[1].publicKey.toBase58(), ts, signature: signMessage(alice, `eureka-objections:${ts}`) });
   assert.equal(st, 401);
   ok("ops.mjs: a mathematician sees the objection with its contact; anyone else is refused, a forged signature too");
-  await assert.rejects(M[1].rule(P.id32, "reject"), /pause it first/);
+  await assert.rejects(M[1].rule(P.id32, "reject", { reason: "too early" }), /pause it first/);
   let pr = (await api("GET", `/api/problems/${P.id32}`))[1].problem;
   assert.equal(pr.clock.objections, 1);
   const guard = (k) => pauseObjections({ keypair: k, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), log: () => {} });
@@ -222,21 +222,44 @@ try {
   const both = (await Promise.all([guard(checkers[1]), guard(checkers[2])])).flat();
   assert.ok(both.length >= 1 && both.every((x) => x === P.id32));
   await assert.rejects(M[0].pause(P.id32)); // already stopped
-  assert.equal((await M[0].mark(objId, "paused")).status, "paused");
-  await sleep(2500);
+    await sleep(2500);
   [st, s] = await api("GET", `/api/problems/${P.id32}`);
   assert.equal(s.problem.clock.paused, true);
   await sleep(4000);
   const leftPaused = (await api("GET", `/api/problems/${P.id32}`))[1].problem.clock.secondsLeft;
   assert.equal(leftPaused, s.problem.clock.secondsLeft); ok("a checker's agent stops the clock on chain for an objection by itself; the backend shows it stopped");
   assert.deepEqual(await guard(checkers[1]), []);
-  await M[1].rule(P.id32, "reject");
-  await M[2].rule(P.id32, "reject");
-  await M[2].mark(objId, "rejected");
+  // a second objection comes in while the clock is already stopped for the first
+  [st, res] = await api("POST", "/api/objections", { problem: P.id32, reason: "not_authors", text: "This is word for word the proof I posted on the forum last week.", links: ["https://example.org/post"] });
+  assert.equal(st, 201); const obj2 = res.id;
+  await assert.rejects(M[1].rule(P.id32, "reject"), /--reason/);
+  await assert.rejects(M[1].rule(P.id32, "reject", { reason: "The shortlist has a weaker bound." }), /name the ones you answer/);
+  await assert.rejects(M[1].rule(P.id32, "reopen", { reason: "It was proved in 2019.", ids: [objId] }), /--vote close/);
+  // only what is on chain counts: a decision whose vote never got there is not shown and answers nothing
+  await assert.rejects(ops({ connection: broken, programId: programKp.publicKey.toBase58(), backend: API, keypair: maths[0] }).rule(P.id32, "reject", { reason: "This vote will not reach the chain.", ids: "all" }));
+  const forged = { mathematician: maths[0].publicKey.toBase58(), problem: P.id32, round: s.problem.clock.round, vote: "reject", objections: [objId], reason: "written by somebody else" };
+  assert.equal((await api("POST", "/api/decisions", { ...forged, signature: signMessage(alice, "x") }))[0], 401);
+  assert.equal((await api("POST", "/api/decisions", { ...forged, mathematician: alice.publicKey.toBase58(), signature: signMessage(alice, "x") }))[0], 403);
+  await M[1].rule(P.id32, "reject", { reason: "The shortlist has a weaker bound: it does not give this inequality.", ids: [objId] });
+  assert.equal((await api("GET", `/api/objections?problem=${P.id32}`))[1].objections[0].status, "open"); // one voice is not a decision
+  await M[2].rule(P.id32, "reject", { reason: "Agreed, the 2019 bound is weaker.", ids: [objId] });
+  await sleep(2500);
+  [st, res] = await api("GET", `/api/objections?problem=${P.id32}`);
+  assert.deepEqual(res.objections.map((o) => o.status), ["rejected", "open"]);
+  assert.deepEqual(res.objections[0].decision.votes.map((v) => v.reason).sort(), ["Agreed, the 2019 bound is weaker.", "The shortlist has a weaker bound: it does not give this inequality."]);
+  assert.equal((await api("GET", `/api/problems/${P.id32}`))[1].decisions.length, 2);
+  [st, s] = await api("GET", `/api/problems/${P.id32}`); assert.equal(s.problem.clock.paused, false); assert.equal(s.problem.clock.objections, 1);
+  assert.equal((await api("POST", "/api/tx/launch", { payer: dave.publicKey.toBase58(), problem: P.id32 }))[0], 409);
+  assert.deepEqual(await guard(checkers[1]), [P.id32]); // the second objection stops the clock again: nobody has answered it
+  await sleep(2500);
+  await M[0].rule(P.id32, "reject", { reason: "The forum post is by the same person, same key." });
+  await M[1].rule(P.id32, "reject", { reason: "Same author, the post says so." });
+  assert.equal((await api("POST", "/api/decisions", { ...forged, round: s.problem.clock.round, signature: signMessage(maths[0], "x") }))[0], 401);
+  ok("the reasons of a decision are public once the votes are on chain; an objection made during a pause is not lost: it stops the clock again until it is answered too");
   assert.equal((await api("GET", `/api/objections?problem=${P.id32}`))[1].objections[0].status, "rejected");
   await sleep(2500);
   [st, s] = await api("GET", `/api/problems/${P.id32}`);
-  assert.equal(s.problem.clock.paused, false); assert.equal(s.rulings.length, 1); assert.equal(s.problem.clock.objections, 0);
+  assert.equal(s.problem.clock.paused, false); assert.equal(s.rulings.length, 2); assert.equal(s.problem.clock.objections, 0); assert.equal(s.problem.clock.rejectedRounds, 2);
   assert.deepEqual(await guard(checkers[1]), []); // a decided objection does not stop it again
   ok("two mathematicians reject the objection through ops.mjs; the clock runs on and the objection shows as rejected");
   [st] = await api("GET", `/api/coins/${P.id32}`); assert.equal(st, 409);
@@ -253,6 +276,59 @@ try {
   const txL = Transaction.from(Buffer.from(res.transaction, "base64"));
   assert.ok(txL.instructions.some((x) => x.programId.equals(programKp.publicKey)));
   ok("after the window the backend builds the launch transaction for anyone to sign (same instruction as the Meteora tests)");
+  // ---------- one after another on one problem: the order of the commits decides, whatever is checked first
+  {
+    const id = R.id32, body = (n) => `theorem eureka_r : ... := by\n  -- eureka-test-pass ${n}\n`, make = async (k, n) => {
+      const salt = crypto.randomBytes(32), proof = body(n), hash = commitHash(Buffer.from(proof), k.publicKey, salt).toString("hex");
+      const [c, j] = await api("POST", "/api/tx/commit", { wallet: k.publicKey.toBase58(), hash, problem: id, name: n, symbol: "NXT", uri: "https://eureka.test/meta/x.json" });
+      assert.equal(c, 200); assert.equal(j.revealSeconds, REVEAL); assert.equal(j.revealBy, undefined); const tx = Transaction.from(Buffer.from(j.transaction, "base64")); tx.partialSign(k);
+      await conn.confirmTransaction(await conn.sendRawTransaction(tx.serialize()), "confirmed"); await sleep(1500);
+      return { k, hash, reveal: async () => { const [c, j] = await api("POST", "/api/reveal", { wallet: k.publicKey.toBase58(), hash, salt: salt.toString("hex"), proof }); assert.equal(c, 201); return j.commit; } };
+    };
+    const view = async () => (await api("GET", `/api/problems/${id}`))[1].problem, look = async (x) => (await api("GET", `/api/commits/${x.k.publicKey.toBase58()}/${x.hash}`))[1];
+    assert.equal((await look({ k: alice, hash: "0".repeat(64) })).onChain, false);
+    const a = await make(alice, "first"), b = await make(bob, "second");
+    const seen = await look(a); assert.equal(seen.onChain, true); assert.equal(seen.revealed, false); assert.equal(seen.revealBy, seen.time + REVEAL);
+    ok("GET /api/commits: a commit's own time on chain and its deadline for the reveal, counted from that moment");
+    const cb = await b.reveal(); await a.reveal();
+    // the checkers get to Bob's first: a check that cannot run is no verdict, and says nothing about the proof
+    const only = (which, cmd = "") => { const f = path.join(tmp, "only.sh"); fs.writeFileSync(f, `#!/bin/bash\ngrep -q "eureka-test-pass ${which}" "$1" || { ${cmd || `echo '{"error":"setup","log":"another machine fault"}'`}; exit 0; }\necho "$2 $3 $4" > "${tmp}/args"\nexec "${path.join(HERE, "fake-check.sh")}" "$1"\n`, { mode: 0o755 }); return f; };
+    const run = (k, cmd) => runOnce({ keypair: k, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), checkCmd: cmd, seenFile: path.join(tmp, `n-${k.publicKey.toBase58()}.json`), log: () => {} });
+    await run(checkers[0], only("second")); await run(checkers[1], only("second")); await sleep(2500);
+    assert.equal(fs.readFileSync(path.join(tmp, "args"), "utf8").trim(), `${id} ${R.statement_true} ${R.statement_false}`);
+    let p = await view(); assert.equal(p.claim.author, bob.publicKey.toBase58()); assert.equal(p.clock.earlier, 1);
+    assert.equal((await look(a)).rejections, 0); assert.equal((await look(a)).inQueue, true); assert.equal((await look(b)).holds, true);
+    ok("a checker whose machine fails reports nothing and signs nothing; it gets the statement hashes that are fixed on chain");
+    // nearly at the end of Bob's hour: the checker holds the launch for Alice's earlier commit
+    const hold = (k, ahead) => holdLaunches({ keypair: k, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), seenFile: path.join(tmp, `n-${k.publicKey.toBase58()}.json`), ahead, log: () => {} });
+    assert.deepEqual(await hold(checkers[0], 1), []);
+    await sleep(Math.max(0, p.clock.launchIn - 4) * 1000); const before = (await view()).clock.readyAt;
+    assert.deepEqual(await hold(checkers[0], 10), [id]); await sleep(2500);
+    assert.ok((await view()).clock.readyAt > before);
+    assert.equal((await api("POST", "/api/tx/launch", { payer: dave.publicKey.toBase58(), problem: id }))[0], 409);
+    ok("while an earlier commit is still being checked, the checkers hold the later claim's launch back on chain");
+    // the machines work again
+    const soon = (k) => { const f = path.join(tmp, `n-${k.publicKey.toBase58()}.json`), j = JSON.parse(fs.readFileSync(f)); for (const x of Object.values(j)) delete x.notBefore; fs.writeFileSync(f, JSON.stringify(j)); };
+    soon(checkers[0]); soon(checkers[1]); await run(checkers[0], only("first")); await run(checkers[1], only("first")); await sleep(2500);
+    p = await view(); assert.equal(p.claim.author, alice.publicKey.toBase58()); assert.equal((await api("GET", "/api/queue"))[1].queue.length, 0);
+    [st, res] = await api("POST", "/api/objections", { problem: id, reason: "not_authors", text: "This proof was taken from Bob, here is his repository." }); assert.equal(st, 201);
+    assert.deepEqual(await guard(checkers[2]), [id]); await sleep(2500);
+    await M[0].rule(id, "reopen", { reason: "Bob's repository is older and has this very file." }); await M[2].rule(id, "reopen", { reason: "Copied, the comments are Bob's." }); await sleep(2500);
+    const gone = await look(a); assert.equal(gone.withdrawn, true); assert.equal(gone.decisions.length, 2); assert.equal((await view()).status, "open");
+    assert.equal((await api("GET", `/api/objections?problem=${id}`))[1].objections[0].status, "upheld");
+    [st, res] = await api("GET", "/api/queue"); assert.deepEqual(res.queue.map((q) => [q.commit, q.passed]), [[cb, true]]);
+    assert.deepEqual((await run(checkers[1], only("nothing"))).map((d) => d.again), [true]); await sleep(2500);
+    p = await view(); assert.equal(p.claim.author, bob.publicKey.toBase58()); assert.equal((await api("GET", "/api/queue"))[1].queue.length, 0);
+    ok("the earlier claim is withdrawn: the next in line gets the problem back by itself, its proof is not checked again");
+    // a proof that never finishes: three runs without a result are the end of it
+    const c = await make(carol, "endless"); // later than Bob, so take Bob's claim away first
+    [st, res] = await api("POST", "/api/objections", { problem: id, reason: "not_authors", text: "And Bob took it from someone else as well, see here." }); assert.equal(st, 201); await guard(checkers[2]); await sleep(2500);
+    await c.reveal(); for (const m of [M[0], M[1]]) await m.rule(id, "reopen", { reason: "Neither is Bob's, it is from a paper." }); await sleep(2500);
+    const heavy = only("nothing", `echo '{"error":"resources","log":"timed out after 3600 s"}'`);
+    for (const k of [checkers[0], checkers[1]]) { assert.deepEqual(await run(k, heavy), []); soon(k); assert.deepEqual(await run(k, heavy), []); soon(k); assert.deepEqual((await run(k, heavy)).map((d) => d.passed), [false]); }
+    const end = await look(c); assert.equal(end.rejections, 2); assert.equal(end.inQueue, false); assert.match(end.log, /3 runs ended without a result/);
+    ok("a proof that runs out of time three times is turned down, and its author sees why");
+  }
   console.log(`\n${passed} checks passed`);
 } finally {
   server?.close();

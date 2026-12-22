@@ -5,8 +5,11 @@
 //!   as problems are added or dropped; a problem is registered, by anyone, only with a proof that it is in the
 //!   current list, and once registered its statements can never change;
 //! - an author commits a hash of the proof (tied to his wallet) from his own wallet;
-//! - a claim stands once 2 of 3 independent checkers sign the same verdict on that commit;
-//!   an earlier commit with its own 2-of-3 verdict replaces a later one;
+//! - a claim stands once 2 of 3 independent checkers sign the same verdict on that commit; votes for "true" and for
+//!   "false" are counted apart, so one checker who is wrong or hostile cannot stop the other two;
+//! - an earlier commit with its own 2-of-3 verdict replaces a later one; while an earlier commit is still being
+//!   checked, a checker holds the later claim's launch back (for a limited time);
+//! - a commit withdrawn by the mathematicians never comes back; one that was only replaced does, as next in line;
 //! - then the objection window (set at init; Eureka uses 60 minutes): any checker (their agents do it by themselves
 //!   for every objection) or mathematician pauses the clock, 2 of 3 mathematicians decide to withdraw the claim or
 //!   let the clock run on;
@@ -96,8 +99,11 @@ const K_NAME: usize = 112;
 const K_BUMP: usize = K_NAME + 33 + 11 + 201;
 pub const COMMIT_LEN: usize = K_BUMP + 1;
 
-/// verdict on a commit (seeds: "verdict", commit record): tag | commit hash | side u8 | checker votes (bits) | applied u8 | bump
-pub const VERDICT_TAG: &[u8; 8] = b"EUVERDT2";
+/// verdict on a commit (seeds: "verdict", commit record): tag | commit hash | votes for "false" (bits) | votes for "true" (bits) |
+/// withdrawn u8 | bump. Each checker votes once; two votes on the same side are a verdict.
+pub const VERDICT_TAG: &[u8; 8] = b"EUVERDT3";
+const V_VOTES: usize = 40; // + side
+const V_WITHDRAWN: usize = 42;
 pub const VERDICT_LEN: usize = 8 + 32 + 4;
 
 /// ruling on one objection round: tag | problem id | round u16 | reopen votes | reject votes | close votes (bits) | bump
@@ -110,6 +116,7 @@ pub const PROBLEM_IX_TAG: &[u8; 8] = b"eu:probl";
 pub const COMMIT_IX_TAG: &[u8; 8] = b"eu:commt";
 pub const APPROVE_TAG: &[u8; 8] = b"eu:apprv";
 pub const PAUSE_TAG: &[u8; 8] = b"eu:pause";
+pub const HOLD_TAG: &[u8; 8] = b"eu:hold_";
 pub const RULE_TAG: &[u8; 8] = b"eu:rule_";
 pub const LAUNCH_TAG: &[u8; 8] = b"eu:launc";
 
@@ -130,7 +137,7 @@ pub enum EurekaError {
     NotChecker = 13,
     NotMathematician = 14,
     AlreadyVoted = 15,
-    SideMismatch = 16,
+    Withdrawn = 16,
     LaterCommit = 17,
     NotClaimed = 18,
     NotPaused = 19,
@@ -141,6 +148,7 @@ pub enum EurekaError {
     Paused = 24,
     WindowOver = 25,
     Closed = 26,
+    NothingToHoldFor = 27,
 }
 impl From<EurekaError> for ProgramError {
     fn from(e: EurekaError) -> Self { ProgramError::Custom(e as u32) }
@@ -188,6 +196,7 @@ pub fn process_instruction(program_id: &Pubkey, accounts: &[AccountInfo], data: 
         t if t == COMMIT_IX_TAG => commit(program_id, accounts, rest),
         t if t == APPROVE_TAG => approve(program_id, accounts, rest),
         t if t == PAUSE_TAG => pause(program_id, accounts),
+        t if t == HOLD_TAG => hold(program_id, accounts),
         t if t == RULE_TAG => rule(program_id, accounts, rest),
         t if t == LAUNCH_TAG => launch(program_id, accounts, &bytes::<32>(rest, 0).ok_or(ProgramError::InvalidInstructionData)?),
         _ => Err(ProgramError::InvalidInstructionData),
@@ -254,6 +263,10 @@ struct Config {
 impl Config {
     /// between the end of the objections and the launch: time for the last objection to reach the chain
     fn grace(&self) -> i64 { self.window / 20 }
+    /// one hold keeps the launch closed for this long (15 minutes for 60)
+    fn hold_step(&self) -> i64 { self.window / 4 }
+    /// and no hold reaches further than this after the earlier commit it is for (6 hours for 60 minutes)
+    fn hold_most(&self) -> i64 { self.window.saturating_mul(6) }
 }
 
 fn load_config(program_id: &Pubkey, config: &AccountInfo) -> Result<Config, ProgramError> {
@@ -449,8 +462,32 @@ fn commit(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> Program
     Ok(())
 }
 
+struct Commit {
+    hash: [u8; 32],
+    id: [u8; 32],
+    author: Pubkey,
+    time: i64,
+    /// name | symbol | uri
+    meta: Vec<u8>,
+}
+fn load_commit(program_id: &Pubkey, record: &AccountInfo) -> Result<Commit, ProgramError> {
+    let d = record.try_borrow_data()?;
+    if record.owner != program_id || d.len() < COMMIT_LEN || d.get(..8) != Some(&COMMIT_TAG[..]) {
+        return Err(EurekaError::BadAccount.into());
+    }
+    let hash = bytes::<32>(&d, K_HASH).ok_or(EurekaError::BadAccount)?;
+    let author = rd32(&d, K_AUTHOR)?;
+    let bump = *d.get(K_BUMP).ok_or(EurekaError::BadAccount)?;
+    if Pubkey::create_program_address(&[COMMIT_SEED, author.as_ref(), &hash, &[bump]], program_id).ok() != Some(*record.key) {
+        return Err(EurekaError::BadAccount.into());
+    }
+    Ok(Commit { hash, id: bytes::<32>(&d, K_ID).ok_or(EurekaError::BadAccount)?, author, time: rd_i64(&d, K_TIME)?, meta: d[K_NAME..K_BUMP].to_vec() })
+}
+
 /// Accounts: config, checker (signer, pays), verdict record (w), commit record, problem record (w), system program.
-/// Data: side u8 (1 = the statement is true, 0 = it is false). The second matching vote applies the verdict.
+/// Data: side u8 (1 = the statement is true, 0 = it is false). The second vote on the same side applies the verdict.
+/// A checker who has voted may send it again: that changes no vote, it only gives the problem back to a commit that
+/// had its two votes and lost the problem to an earlier commit which was withdrawn since.
 fn approve(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
     let it = &mut accounts.iter();
     let config = next_account_info(it)?;
@@ -465,21 +502,8 @@ fn approve(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> Progra
     if side > 1 {
         return Err(EurekaError::BadInput.into());
     }
-    // the commit
-    let (hash, cid, author, ctime, meta) = {
-        let d = commit_rec.try_borrow_data()?;
-        if commit_rec.owner != program_id || d.len() < COMMIT_LEN || d.get(..8) != Some(&COMMIT_TAG[..]) {
-            return Err(EurekaError::BadAccount.into());
-        }
-        let hash = bytes::<32>(&d, K_HASH).ok_or(EurekaError::BadAccount)?;
-        let author = rd32(&d, K_AUTHOR)?;
-        let bump = *d.get(K_BUMP).ok_or(EurekaError::BadAccount)?;
-        if Pubkey::create_program_address(&[COMMIT_SEED, author.as_ref(), &hash, &[bump]], program_id).ok() != Some(*commit_rec.key) {
-            return Err(EurekaError::BadAccount.into());
-        }
-        (hash, bytes::<32>(&d, K_ID).ok_or(EurekaError::BadAccount)?, author, rd_i64(&d, K_TIME)?, d[K_NAME..K_BUMP].to_vec())
-    };
-    if check_problem(program_id, problem)? != cid {
+    let c = load_commit(program_id, commit_rec)?;
+    if check_problem(program_id, problem)? != c.id {
         return Err(EurekaError::WrongProblem.into());
     }
     // the vote
@@ -491,32 +515,37 @@ fn approve(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> Progra
         create_pda(program_id, checker, verdict, VERDICT_LEN, &[VERDICT_SEED, commit_rec.key.as_ref(), &[vbump]])?;
         let mut d = verdict.try_borrow_mut_data()?;
         wr(&mut d, 0, VERDICT_TAG)?;
-        wr(&mut d, 8, &hash)?;
-        wr(&mut d, 40, &[side, 0, 0, vbump])?;
+        wr(&mut d, 8, &c.hash)?;
+        wr(&mut d, V_VOTES, &[0, 0, 0, vbump])?;
     } else if verdict.owner != program_id || verdict.try_borrow_data()?.get(..8) != Some(&VERDICT_TAG[..]) {
         return Err(EurekaError::BadAccount.into());
     }
-    let (votes, applied) = {
+    let (again, votes) = {
         let mut d = verdict.try_borrow_mut_data()?;
-        if d[40] != side {
-            return Err(EurekaError::SideMismatch.into());
+        if d[V_WITHDRAWN] != 0 {
+            return Err(EurekaError::Withdrawn.into());
         }
-        if d[41] & bit != 0 {
+        let again = (d[V_VOTES] | d[V_VOTES + 1]) & bit != 0;
+        if !again {
+            d[V_VOTES + side as usize] |= bit;
+        }
+        (again, count(d[V_VOTES + side as usize]))
+    };
+    let mut d = problem.try_borrow_mut_data()?;
+    // the commit that holds the problem (or launched on it) already: a third vote is only written down
+    let holds = matches!(d[P_STATUS], CLAIMED | LAUNCHED) && rd32(&d, P_AUTHOR)? == c.author && d.get(P_COMMIT..P_COMMIT + 32) == Some(&c.hash[..]);
+    if votes < 2 || holds {
+        if again {
             return Err(EurekaError::AlreadyVoted.into());
         }
-        d[41] |= bit;
-        (d[41], d[42])
-    };
-    if count(votes) < 2 || applied != 0 {
         msg!("eureka: verdict vote recorded");
         return Ok(());
     }
     // 2 of 3: the claim stands, unless an earlier commit already holds the problem
-    let mut d = problem.try_borrow_mut_data()?;
     match d[P_STATUS] {
         LAUNCHED => return Err(EurekaError::AlreadyLaunched.into()),
         CLOSED => return Err(EurekaError::Closed.into()),
-        CLAIMED if rd_i64(&d, P_CTIME)? <= ctime => return Err(EurekaError::LaterCommit.into()),
+        CLAIMED if rd_i64(&d, P_CTIME)? <= c.time => return Err(EurekaError::LaterCommit.into()),
         _ => {}
     }
     let round = u16::from_le_bytes([d[P_ROUND], d[P_ROUND + 1]]);
@@ -525,19 +554,61 @@ fn approve(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> Progra
         wr(&mut d, P_ROUND, &round.wrapping_add(1).to_le_bytes())?;
     }
     wr(&mut d, P_STATUS, &[CLAIMED, side])?;
-    wr(&mut d, P_AUTHOR, author.as_ref())?;
-    wr(&mut d, P_COMMIT, &hash)?;
-    wr(&mut d, P_CTIME, &ctime.to_le_bytes())?;
+    wr(&mut d, P_AUTHOR, c.author.as_ref())?;
+    wr(&mut d, P_COMMIT, &c.hash)?;
+    wr(&mut d, P_CTIME, &c.time.to_le_bytes())?;
     wr(&mut d, P_READY, &now()?.checked_add(cfg.window).ok_or(EurekaError::BadInput)?.to_le_bytes())?;
     wr(&mut d, P_PAUSED, &0i64.to_le_bytes())?;
-    wr(&mut d, P_NAME, &meta)?;
-    drop(d);
-    verdict.try_borrow_mut_data()?[42] = 1;
+    wr(&mut d, P_NAME, &c.meta)?;
     msg!("eureka: verdict applied, objection window open");
     Ok(())
 }
 
-/// Accounts: config, mathematician (signer), problem record (w). Stops the clock of a claim.
+/// Accounts: config, checker (signer), problem record (w), an earlier commit on the same problem, its verdict record.
+/// The earlier commit is still being checked: the later claim that holds the problem now may not launch meanwhile.
+/// Each hold moves the end of the clock to at least a quarter of the window from now; the last one possible ends six
+/// windows after the earlier commit, so nobody can keep a launch closed for good with it.
+fn hold(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
+    let it = &mut accounts.iter();
+    let config = next_account_info(it)?;
+    let checker = next_account_info(it)?;
+    let problem = next_account_info(it)?;
+    let earlier = next_account_info(it)?;
+    let verdict = next_account_info(it)?;
+    let cfg = load_config(program_id, config)?;
+    member(&cfg.checkers, checker).ok_or(EurekaError::NotChecker)?;
+    let c = load_commit(program_id, earlier)?;
+    if check_problem(program_id, problem)? != c.id {
+        return Err(EurekaError::WrongProblem.into());
+    }
+    if *verdict.key != Pubkey::find_program_address(&[VERDICT_SEED, earlier.key.as_ref()], program_id).0 {
+        return Err(EurekaError::BadAccount.into());
+    }
+    if !verdict.try_data_is_empty()? && verdict.try_borrow_data()?.get(V_WITHDRAWN) != Some(&0) {
+        return Err(EurekaError::Withdrawn.into());
+    }
+    let t = now()?;
+    let mut d = problem.try_borrow_mut_data()?;
+    if d[P_STATUS] != CLAIMED {
+        return Err(EurekaError::NotClaimed.into());
+    }
+    if rd_i64(&d, P_PAUSED)? != 0 {
+        return Err(EurekaError::Paused.into());
+    }
+    let ready = rd_i64(&d, P_READY)?;
+    if t >= ready.checked_add(cfg.grace()).ok_or(EurekaError::BadInput)? {
+        return Err(EurekaError::WindowOver.into());
+    }
+    let until = t.checked_add(cfg.hold_step()).ok_or(EurekaError::BadInput)?.min(c.time.checked_add(cfg.hold_most()).ok_or(EurekaError::BadInput)?);
+    if c.time >= rd_i64(&d, P_CTIME)? || until <= ready {
+        return Err(EurekaError::NothingToHoldFor.into());
+    }
+    wr(&mut d, P_READY, &until.to_le_bytes())?;
+    msg!("eureka: an earlier commit is being checked, launch held back");
+    Ok(())
+}
+
+/// Accounts: config, mathematician or checker (signer), problem record (w). Stops the clock of a claim.
 fn pause(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
     let it = &mut accounts.iter();
     let config = next_account_info(it)?;
@@ -563,10 +634,11 @@ fn pause(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
     Ok(())
 }
 
-/// Accounts: config, mathematician (signer, pays), ruling record (w), problem record (w), system program.
+/// Accounts: config, mathematician (signer, pays), ruling record (w), problem record (w), verdict record of the commit that
+/// holds the problem (w), system program.
 /// Data: vote u8: 0 = objection rejected, the clock runs on; 1 = upheld, the claim is withdrawn and the
 /// problem reopens (the proof is someone else's); 2 = upheld, the claim is withdrawn and the problem closes
-/// (the statement is wrong, or it was proved before). Two upholds of either kind withdraw the claim; the problem
+/// (the statement is wrong, or it was proved before). A withdrawn commit can never hold the problem again. Two upholds of either kind withdraw the claim; the problem
 /// closes only if two of them say close, so three voters always reach a decision.
 fn rule(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramResult {
     let it = &mut accounts.iter();
@@ -574,6 +646,7 @@ fn rule(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramRe
     let math = next_account_info(it)?;
     let ruling = next_account_info(it)?;
     let problem = next_account_info(it)?;
+    let verdict = next_account_info(it)?;
     let _system = next_account_info(it)?;
     let cfg = load_config(program_id, config)?;
     let bit = member(&cfg.maths, math).ok_or(EurekaError::NotMathematician)?;
@@ -582,13 +655,18 @@ fn rule(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramRe
         return Err(EurekaError::BadInput.into());
     }
     let id = check_problem(program_id, problem)?;
-    let (round, paused_at) = {
+    let (round, paused_at, author, hash) = {
         let d = problem.try_borrow_data()?;
         if d[P_STATUS] != CLAIMED {
             return Err(EurekaError::NotClaimed.into());
         }
-        (u16::from_le_bytes([d[P_ROUND], d[P_ROUND + 1]]), rd_i64(&d, P_PAUSED)?)
+        (u16::from_le_bytes([d[P_ROUND], d[P_ROUND + 1]]), rd_i64(&d, P_PAUSED)?, rd32(&d, P_AUTHOR)?, bytes::<32>(&d, P_COMMIT).ok_or(EurekaError::BadAccount)?)
     };
+    // the verdict that gave this claim the problem: it is struck out if the claim is withdrawn
+    let (commit_key, _) = Pubkey::find_program_address(&[COMMIT_SEED, author.as_ref(), &hash], program_id);
+    if *verdict.key != Pubkey::find_program_address(&[VERDICT_SEED, commit_key.as_ref()], program_id).0 || verdict.owner != program_id {
+        return Err(EurekaError::BadAccount.into());
+    }
     if paused_at == 0 {
         return Err(EurekaError::NotPaused.into());
     }
@@ -623,6 +701,7 @@ fn rule(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> ProgramRe
         wr(&mut d, P_STATUS, &[if closed { CLOSED } else { OPEN }, 0])?;
         wr(&mut d, P_ROUND, &next)?;
         wr(&mut d, P_AUTHOR, &[0u8; 32 + 32 + 8 + 8 + 8])?; // author | commit | times
+        wr(&mut verdict.try_borrow_mut_data()?, V_WITHDRAWN, &[1])?;
         msg!(if closed { "eureka: objection upheld, problem closed" } else { "eureka: objection upheld, claim withdrawn" });
     } else if count(down) >= 2 {
         // rejected: the clock runs on with the time that was left

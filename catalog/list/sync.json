@@ -1,0 +1,59 @@
+{
+ "commit": "d4399c9755950c03b62b547218037120d8d73865",
+ "from": "5f895c05f41b1e370046994efbea9156eccb9252",
+ "at": "2026-12-22T06:24:43Z",
+ "count": 1816,
+ "only_drops": true,
+ "added": [],
+ "changed": [],
+ "dropped": [
+  {
+   "id": "arxiv-2505-12941-framestewart",
+   "title": "The Frame–Stewart conjecture for the Tower of Hanoi",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "arxiv-2511-02892-strongcolouring-strong-colouring-cycles-four",
+   "title": "Strong colouring for maximum degree 2 · cycles four",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "arxiv-2610-39116-intersectingtriangulations",
+   "title": "Intersecting families of triangulations",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "erdos-872",
+   "title": "Erdős Problem 872",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "kourovka-20-52",
+   "title": "Conjecture 20.52",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "paper-knuthstablemarriage-maximum-proposals",
+   "title": "Knuth's extremal conjectures for stable marriage · maximum proposals",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "paper-knuthstablemarriage-cyclic-maximizers",
+   "title": "Knuth's extremal conjectures for stable marriage · cyclic maximizers",
+   "why": "Formal Conjectures now marks it solved"
+  }
+ ],
+ "held": [],
+ "moved": [
+  {
+   "id": "arxiv-2511-02892-strongcolouring-strong-colouring-cycles-four-two-mul",
+   "to": "arxiv-2511-02892-strongcolouring"
+  },
+  {
+   "id": "paper-knuthstablemarriage-minimum-proposals",
+   "to": "paper-knuthstablemarriage"
+  }
+ ],
+ "kept_on_chain": [],
+ "too_much": false
+}

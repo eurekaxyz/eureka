@@ -53,10 +53,22 @@ def source(p):
     return out, where
 
 
-def attempt(p):
+def prepare(p):
+    """read before the first attempt: the daily comparison may take files away while the sweep runs for hours"""
+    try: return p, *source(p), cl.digest(p), None
+    except Exception as e: return p, None, None, None, f"setup: {e}"
+
+
+def attempt(job):
+    """never raises: one broken problem must not cost the results of the others"""
+    p = job[0]
+    try: return tried(*job)
+    except Exception as e: return p["id"], {"weak": None, "error": f"{type(e).__name__}: {e}", "sha": job[3]}
+
+
+def tried(p, text, where, sha, err):
+    if err: return p["id"], {"weak": None, "error": err, "sha": sha}
     path = os.path.join(TMP, p["id"] + ".lean")
-    try: text, where = source(p)
-    except Exception as e: return p["id"], {"weak": None, "error": f"setup: {e}", "sha": cl.digest(p)}
     open(path, "w", encoding="utf-8").write(text); shutil.chown(path, "eureka", "eureka")
     t0 = time.time()
     try:
@@ -64,34 +76,39 @@ def attempt(p):
                             f"cd {PROJECT} && timeout 600 lake env lean --json '{path}'"], capture_output=True, text=True, timeout=700)
         done = r.returncode in (0, 1)
     except subprocess.TimeoutExpired: r, done = None, False
-    if not done: return p["id"], {"weak": None, "error": "timed out", "sha": cl.digest(p), "seconds": round(time.time() - t0)}
+    if not done: return p["id"], {"weak": None, "error": "timed out", "sha": sha, "seconds": round(time.time() - t0)}
     msgs = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
     first = where[0][2]
     if any(m["severity"] == "error" and m["pos"]["line"] < first for m in msgs):
-        return p["id"], {"weak": None, "error": "the definitions do not build", "sha": cl.digest(p)}
+        return p["id"], {"weak": None, "error": "the definitions do not build", "sha": sha}
     fell = []
     for side, tac, a, b in where:
         if not any(a <= m["pos"]["line"] <= b and (m["severity"] == "error" or "sorry" in m.get("data", "")) for m in msgs): fell.append([side, tac])
-    return p["id"], {"weak": fell or False, "sha": cl.digest(p), "seconds": round(time.time() - t0)}
+    return p["id"], {"weak": fell or False, "sha": sha, "seconds": round(time.time() - t0)}
 
 
 def main():
     built = json.load(open(RES))
     probs = [p for p in json.load(open(os.path.join(LIST, "problems.json")))["problems"] if built.get(p["id"], {}).get("ok")]
+    left_out = os.path.join(LIST, "..", "exclude.json")  # not on the site anyway
+    skip = json.load(open(left_out))["problems"] if os.path.exists(left_out) else {}
+    probs = [p for p in probs if p["id"] not in skip]
     old = json.load(open(WEAK)) if os.path.exists(WEAK) else {}
     res = {p["id"]: old[p["id"]] for p in probs if p["id"] in old and old[p["id"]].get("weak") is not None and old[p["id"]].get("sha") == cl.digest(p)}
     todo = [p for p in probs if p["id"] not in res]
+    jobs = [prepare(p) for p in todo]
     os.makedirs(TMP, exist_ok=True); shutil.chown(TMP, "eureka", "eureka")
     print(f"sweep: {len(probs)} problems, {len(res)} already done, {len(todo)} to go, {JOBS} at a time", flush=True)
     t0, n = time.time(), 0
     def save():
         json.dump(res, open(WEAK + ".tmp", "w"), indent=0); os.replace(WEAK + ".tmp", WEAK)
     with cf.ThreadPoolExecutor(JOBS) as ex:
-        for f in cf.as_completed([ex.submit(attempt, p) for p in todo]):
+        for f in cf.as_completed([ex.submit(attempt, j) for j in jobs]):
             pid, r = f.result(); res[pid] = r; n += 1
             if r["weak"]: print(f"  weak: {pid} ({', '.join(s + ' ← ' + t for s, t in r['weak'][:3])})", flush=True)
+            save()
             if n % 20 == 0 or n == len(todo):
-                save(); left = (time.time() - t0) / n * (len(todo) - n)
+                left = (time.time() - t0) / n * (len(todo) - n)
                 print(f"sweep {len(res)}/{len(probs)}, weak {sum(1 for v in res.values() if v['weak'])}, ~{left / 60:.0f} min left", flush=True)
     save()
     print(f"=== sweep finished: weak {sum(1 for v in res.values() if v['weak'])}, not checked {sum(1 for v in res.values() if v['weak'] is None)}", flush=True)

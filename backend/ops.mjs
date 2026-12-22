@@ -6,10 +6,14 @@
 //   node ops.mjs watch      --key ~/eureka-math.json                           prints new objections as they come in
 //   node ops.mjs pause      --key ~/eureka-math.json --problem <slug|id32>     stops the clock (any one mathematician;
 //                                                    the checkers' agents do it by themselves for the first objections)
-//   node ops.mjs rule       --key ~/eureka-math.json --problem <slug|id32> --vote reject|reopen|close
+//   node ops.mjs rule       --key ~/eureka-math.json --problem <slug|id32> --vote reject|reopen|close --reason "<why, public>"
+//                           [--ids <objection id,…> | --ids all]
 //                                                    2 of 3 decide: reject = the clock resumes with the time left,
-//                                                    reopen = the claim is withdrawn, close = withdrawn and the problem closes
-//   node ops.mjs mark       --key ~/eureka-math.json --id <objection id> --status paused|rejected|upheld|open
+//                                                    reopen = the claim is withdrawn and the problem is open again (the proof is not
+//                                                    the author's), close = withdrawn and the problem closes for good (it was already
+//                                                    proved, or the Lean statement is wrong)
+//                                                    --ids says which open objections this answers; it may be left out when there is
+//                                                    only one. One that is not named stays open and stops the clock again.
 //
 // env: RPC_URL, PROGRAM_ID, BACKEND (the launchpad server, e.g. https://api.example.org)
 import fs from "node:fs";
@@ -40,20 +44,30 @@ export function ops({ connection, programId, backend, keypair }) {
       return objections.filter((o) => !id32 || o.problem === id32);
     },
     async pause(id32) { return send(I.pause({ signer: keypair.publicKey, id32 })); },
-    async rule(id32, vote) {
+    async rule(id32, vote, { reason, ids, anyway } = {}) {
       const p = await problem(id32);
       if (!p) throw new Error("no such problem on chain");
       if (p.status !== "claimed" || !p.pausedAt) throw new Error("rule only on a paused claim (pause it first)");
-      return send(I.rule({ mathematician: keypair.publicKey, id32, round: p.round, vote }));
+      if (!["reject", "reopen", "close"].includes(vote)) throw new Error("--vote: reject, reopen or close");
+      if (typeof reason !== "string" || reason.trim().length < 10) throw new Error("--reason: say why, it is published with the decision (10 characters or more)");
+      const open = (await this.objections(id32)).filter((o) => o.commit === p.commit && o.status === "open");
+      let about = ids === "all" ? open : ids ? open.filter((o) => ids.includes(o.id)) : open;
+      if (!ids && open.length > 1) throw new Error(`${open.length} objections are open: name the ones you answer with --ids, or --ids all\n${open.map((o) => `  ${o.id}  ${o.reason}`).join("\n")}`);
+      if (Array.isArray(ids) && about.length !== ids.length) throw new Error("--ids: one of them is not an open objection to this claim");
+      if (vote === "reopen" && !anyway && about.some((o) => o.reason !== "not_authors")) throw new Error("already proved or a wrong statement means --vote close: reopened, the same proof could be sent again (--anyway to reopen all the same)");
+      about = about.map((o) => o.id);
+      // the words first, the vote second: the server shows them only once this vote is on chain
+      await post("/api/decisions", { mathematician: keypair.publicKey.toBase58(), problem: id32, round: p.round, vote, objections: about, reason,
+        signature: signMessage(keypair, `eureka-decision:${id32}:${p.round}:${vote}:${about.join(",")}:${crypto.createHash("sha256").update(reason, "utf8").digest("hex")}`) });
+      return send(I.rule({ mathematician: keypair.publicKey, id32, round: p.round, vote, author: p.author, commit: p.commit }));
     },
-    async mark(id, status) { return post(`/api/objections/${id}`, { mathematician: keypair.publicKey.toBase58(), status, signature: signMessage(keypair, `eureka-objection:${id}:${status}`) }); },
   };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const args = Object.fromEntries(process.argv.slice(3).reduce((a, x, i, all) => (x.startsWith("--") ? [...a, [x.slice(2), all[i + 1] === undefined || all[i + 1].startsWith("--") ? true : all[i + 1]]] : a), []));
   const cmd = process.argv[2];
-  if (!args.key || !["objections", "watch", "pause", "rule", "mark"].includes(cmd)) { console.log("usage: see the header of ops.mjs"); process.exit(2); }
+  if (!args.key || !["objections", "watch", "pause", "rule"].includes(cmd)) { console.log("usage: see the header of ops.mjs"); process.exit(2); }
   const keypair = Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(args.key.replace(/^~(?=$|\/)/, os.homedir()), "utf8"))));
   const o = ops({ connection: new Connection(process.env.RPC_URL ?? "http://127.0.0.1:8899", "confirmed"), programId: process.env.PROGRAM_ID, backend: process.env.BACKEND ?? "http://127.0.0.1:8787", keypair });
   const show = (x) => console.log(`${new Date(x.at * 1000).toISOString()}  ${x.id}\n  problem ${x.problem.slice(0, 12)}…  round ${x.round}  ${x.reason}  [${x.status}]\n  ${x.text.replace(/\n/g, "\n  ")}\n  links: ${x.links.join(" ") || "—"}\n  contact: ${x.contact || "—"}\n`);
@@ -63,7 +77,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const seen = new Set();
       for (;;) { for (const x of await o.objections().catch((e) => (console.error(e.message), []))) if (!seen.has(x.id)) { seen.add(x.id); show(x); } await new Promise((r) => setTimeout(r, 20_000)); }
     } else if (cmd === "pause") console.log("paused", await o.pause(toId32(args.problem)));
-    else if (cmd === "rule") console.log("voted", args.vote, await o.rule(toId32(args.problem), args.vote));
-    else if (cmd === "mark") console.log(JSON.stringify(await o.mark(args.id, args.status)));
+    else if (cmd === "rule") console.log("voted", args.vote, await o.rule(toId32(args.problem), args.vote, { reason: args.reason, ids: args.ids === "all" || !args.ids ? args.ids : String(args.ids).split(","), anyway: !!args.anyway }));
   } catch (e) { console.error(e.message); process.exit(1); }
 }

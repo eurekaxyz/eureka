@@ -68,4 +68,21 @@ for name, pid, proof, expect in cases:
     if not ok: print("      " + (res.get("log") or "")[-1500:].replace("\n", "\n      "))
     os.unlink(f.name)
 os.unlink(secret.name)
+# a fault of the machine is not a verdict on the proof: the agent tries again instead of turning the author down
+with tempfile.NamedTemporaryFile("w", suffix=".lean", delete=False) as f: f.write("theorem eureka_selftest_core : 2 + 2 = 4 := by\n  decide\n")
+def answer(args, **env):
+    r = subprocess.run([sys.executable, CHECK, f.name, core, *args], capture_output=True, text=True, env={**os.environ, "EUREKA_LIST": listed, **env})
+    try: return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception: return {"log": r.stdout + r.stderr}
+right = [probs[0]["statement_true"], probs[0]["statement_false"]]
+for name, res, want in (
+    ("the statements registered on chain are the list's", answer(right), {"passed": True}),
+    ("other statements registered on chain: nothing is judged", answer(["0" * 64, right[1]]), {"error": "setup"}),
+    ("no list on this machine: nothing is judged", answer([], EUREKA_LIST="/nonexistent/list.json"), {"error": "setup"}),
+    ("no time to finish: not a verdict", answer([], CHECK_TIMEOUT="0"), {"error": "resources"})):
+    ok = all(res.get(k) == v for k, v in want.items()) and ("error" in want or "error" not in res) and ("passed" in want or "passed" not in res)
+    bad += not ok
+    print(f"{'OK  ' if ok else 'FAIL'} {name}")
+    if not ok: print("      " + str(res)[-1500:])
+os.unlink(f.name)
 sys.exit(1 if bad else 0)

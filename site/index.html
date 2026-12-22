@@ -182,16 +182,19 @@ nav.tabs svg{width:15px;height:15px;flex:none}
 .under{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-top:2px solid var(--edge);flex-wrap:wrap}
 .note{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.three a.win{text-decoration:none;transition:transform .35s var(--ease)}
-.three a.win:hover{transform:translateY(-4px)}
-.rule{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;padding:20px 18px}
-.rule .ico{width:84px;height:84px;display:grid;place-items:center;border:2px solid var(--edge);background:var(--badge);color:#06101f;box-shadow:inset 3px 3px 0 #ffffff55,inset -4px -4px 0 #0004,0 10px 16px -8px #000c;transition:transform .45s var(--ease)}
-.rule .ico.b{background:var(--tab);color:#fff;box-shadow:inset 3px 3px 0 #ffffff40,inset -4px -4px 0 #0006,0 10px 16px -8px #000c}
-.rule .ico svg{width:56px;height:56px}
-.three a.win:hover .ico{transform:rotate(-6deg) scale(1.06)}
-.rule h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;line-height:1.05;letter-spacing:-.01em;margin-bottom:8px}
-.rule p{font-size:13px;color:var(--dim);line-height:1.6}
+/* the way to a coin: one object travels the track and is rebuilt, pixel by pixel, at each of the five stops */
+.way .scene{position:relative;background:var(--scr);border-bottom:2px solid var(--edge)}
+.way canvas{display:block;width:100%;height:196px}
+.way ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.way li{border-right:2px solid var(--edge)}.way li:last-child{border:0}
+.way li button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;height:100%;padding:18px 18px 20px;border:0;background:none;color:var(--dim);text-align:center;position:relative;transition:background .3s}
+.way li button::before{content:"";position:absolute;left:0;top:0;height:4px;width:calc(var(--p,0)*100%);background:var(--badge)}
+.way li.past button::before{width:100%;background:#2b5f9e}
+.way h3{font:700 18px/1.1 'Unbounded',sans-serif;letter-spacing:-.01em;color:#8fa6c6;transition:color .3s}
+.way li p{font-size:13px;line-height:1.55;margin-top:8px;color:var(--mute);transition:color .3s}
+.way li.now button{background:#122c4d}.way li.now h3{color:#fff}.way li.now p{color:#cfe0f5}
+.way li:not(.now) button:hover{background:#0f2744}
+@media(max-width:760px){.way canvas{height:112px}.way ol{grid-template-columns:minmax(0,1fr)}.way li{grid-area:1/1;visibility:hidden;border:0}.way li.now{visibility:visible}.way li button{min-height:118px}.way.still ol{display:block}.way.still li{visibility:visible;border-top:2px solid var(--edge)}}
 
 .smap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:16px}
 .tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;aspect-ratio:1/1.05;padding:12px;border:2px solid var(--edge);text-decoration:none;color:var(--ink);overflow:hidden;
@@ -211,7 +214,7 @@ nav.tabs svg{width:15px;height:15px;flex:none}
 @media(max-width:1080px){.smap{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:620px){.smap{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}.tile{aspect-ratio:auto;min-height:118px;padding:9px}.tile .cap{font-size:9.5px}.tile .t{font-size:12px}}
 
-@media(max-width:1080px){.hero,.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1080px){.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){
   .lab3{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;border-bottom:2px solid var(--edge);min-height:280px}
 }
@@ -241,16 +244,22 @@ nav.tabs svg{width:15px;height:15px;flex:none}
   </div>
 </div>
 
-<div class="three">
-  <a class="win" href="docs.html#why"><div class="tb"><span>rule_1.txt</span></div><div class="rule"><div class="ico"><svg data-px="seal"></svg></div><div><h3>Every coin is a theorem</h3><p>No proof, no coin. Each one marks a result nobody had proved before.</p></div></div></a>
-  <a class="win" href="docs.html#why"><div class="tb"><span>rule_2.txt</span></div><div class="rule"><div class="ico b"><svg data-px="lock"></svg></div><div><h3>One problem, one coin</h3><p>The coin's address comes from the problem. No second coin, no vamps.</p></div></div></a>
-  <a class="win" href="docs.html#why"><div class="tb"><span>rule_3.txt</span></div><div class="rule"><div class="ico"><svg data-px="rocket"></svg></div><div><h3>Launches only here</h3><p>Only Eureka's program can create the real coin, after the proof passes.</p></div></div></a>
+<div class="win way" id="way">
+  <div class="tb"><span>theorem_to_coin.exe</span><span id="wayNo">step 1 of 5</span></div>
+  <div class="scene"><canvas id="wayC" aria-hidden="true"></canvas></div>
+  <ol aria-label="From a proof to a coin, in five steps">
+    <li class="now"><button type="button"><h3>Prove</h3><p>Pick an open problem. Prove it true, or prove it false.</p></button></li>
+    <li><button type="button"><h3>Commit, reveal</h3><p>A hash from your wallet holds your place. Then you have 30 minutes to show the proof.</p></button></li>
+    <li><button type="button"><h3>Check</h3><p>Lean replays every step. Two of three checkers sign.</p></button></li>
+    <li><button type="button"><h3>Review</h3><p>60 minutes in public. Anyone can object. The launch opens 3 minutes later.</p></button></li>
+    <li><button type="button"><h3>Launch</h3><p>One coin for this problem, ever. 0.96% of every trade is yours.</p></button></li>
+  </ol>
 </div>
 
 <div class="win">
-  <div class="tb"><span>open_problems.db</span><span id="homeCount">unsolved</span></div>
+  <div class="tb"><span>open_problems.db</span><span id="homeCount">open</span></div>
   <div class="smap" id="smap" aria-label="Some of the open problems"></div>
-  <div class="under"><span class="note">nobody has solved these · each one already stated in Lean · one coin per problem</span><a class="btn" href="#problems">all problems ›</a></div>
+  <div class="under"><span class="note">marked open, no known proof · each one already stated in Lean · one coin per problem</span><a class="btn" href="#problems">all problems ›</a></div>
 </div>
 </section>
 
@@ -337,15 +346,15 @@ nav.tabs svg{width:15px;height:15px;flex:none}
 @media(max-width:700px){.mrow{grid-template-columns:minmax(0,1fr)}.mrow .acts{justify-content:flex-start}}
 @media(max-width:900px){.make{grid-template-columns:minmax(0,1fr)}.preview{position:static}.duo{grid-template-columns:minmax(0,1fr)}}
 </style>
-<div class="win head"><div class="lab">launchpad.exe</div><h2 class="px enter">Launch a coin</h2><p>Your coin is your theorem. Choose an open problem, attach your Lean proof and design the coin. You send the commit from your wallet, and the coin goes live once the proof passes the check and 60 minutes of objections.</p><p class="chain" id="chainState" aria-live="polite">The launchpad is not connected to the chain yet. You can already prepare a commit here and keep the salt.</p></div>
+<div class="win head"><div class="lab">launchpad.exe</div><h2 class="px enter">Launch a coin</h2><p>Your coin is your theorem. Choose an open problem, attach your Lean proof and design the coin. You send the commit from your wallet, then reveal the proof within 30 minutes. Once it passes the check and 60 minutes of objections, the launch opens 3 minutes later.</p><p class="chain" id="chainState" aria-live="polite">The launchpad is not connected to the chain yet. You can already prepare a commit here and keep the salt.</p></div>
 
 <div class="make">
   <form class="win" id="mk" autocomplete="off">
     <div class="tb"><span>new_coin.exe</span><span>draft</span></div>
     <div class="form">
       <div class="field"><label for="mkProblemQ" class="flab">Problem</label>
-        <div class="pick"><input type="text" id="mkProblemQ" placeholder="search the open problems: prime, graph, Erdős 242…" spellcheck="false" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mkProblemList"><ul id="mkProblemList" role="listbox" hidden></ul></div>
-        <small id="mkProblemNote">Any problem from the open list. Nobody has solved them yet.</small></div>
+        <div class="pick"><input type="text" id="mkProblemQ" placeholder="search the open problems: prime, graph, Erdős–Straus…" spellcheck="false" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mkProblemList"><ul id="mkProblemList" role="listbox" hidden></ul></div>
+        <small id="mkProblemNote">Any problem from the open list: marked open, no known proof.</small></div>
       <div class="field"><span>You prove that it is</span>
         <div class="seg" role="radiogroup" aria-label="Direction"><label><input type="radio" name="mkDir" id="mkTrue" value="true" checked>true</label><label><input type="radio" name="mkDir" id="mkFalse" value="false">false</label></div>
         <small>Each problem has two exact Lean statements. Prove either one.</small></div>
@@ -361,7 +370,7 @@ nav.tabs svg{width:15px;height:15px;flex:none}
       <div class="field"><span>Commit</span>
         <div class="out" id="mkOut"><b>waiting</b>Add a proof file and your wallet: the commit hash appears here.</div>
         <small id="mkOutNote">sha256(proof file ‖ wallet ‖ salt). Keep the salt: you need it to reveal. Nothing leaves this page.</small></div>
-      <div class="btns"><button class="btn" type="submit" id="mkGo">make the commit ›</button><button class="btn o" type="reset">clear</button></div>
+      <div class="btns"><button class="btn" type="submit" id="mkGo">make the commit ›</button><button class="btn o" type="reset" id="mkClear">clear</button></div>
     </div>
   </form>
 
@@ -376,7 +385,7 @@ nav.tabs svg{width:15px;height:15px;flex:none}
         <dt>claim</dt><dd id="pvClaim">true</dd>
         <dt>pair</dt><dd>SOL, on Meteora</dd>
         <dt>author fee</dt><dd>0.96% of every trade</dd>
-        <dt>address</dt><dd id="pvAddr">derived from the problem when the program is live</dd>
+        <dt>address</dt><dd id="pvAddr">shown once the launch program is on chain</dd>
       </dl>
     </div>
   </aside>
@@ -389,7 +398,7 @@ nav.tabs svg{width:15px;height:15px;flex:none}
 </div>
 
 <div class="win list">
-  <div class="tb"><span>coins.db</span><span class="tabs" role="group" aria-label="Filter coins"><button class="btn o" type="button" aria-pressed="true" data-f="all">all</button><button class="btn o" type="button" aria-pressed="false" data-f="check">checking</button><button class="btn o" type="button" aria-pressed="false" data-f="48h">60 minutes</button><button class="btn o" type="button" aria-pressed="false" data-f="live">live</button></span></div>
+  <div class="tb"><span>coins.db</span><span class="tabs" role="group" aria-label="Filter coins"><button class="btn o" type="button" aria-pressed="true" data-f="all">all</button><button class="btn o" type="button" aria-pressed="false" data-f="check">checking</button><button class="btn o" type="button" aria-pressed="false" data-f="review">60 minutes</button><button class="btn o" type="button" aria-pressed="false" data-f="live">live</button></span></div>
   <div class="grid rise" id="coinGrid"></div>
   <p class="empty" id="coinEmpty">No coins yet. Every coin appears here from its commit on: checking, then 60 minutes of objections, then live and trading against SOL.</p>
 </div>
@@ -417,6 +426,7 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 18px;border-top:1.5px solid #12304f;cursor:pointer;transition:background .2s}
 .prow:first-child{border-top:0}.prow:hover,.prow:focus-visible{background:#0c2240}
 .prow h4{font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.aka{display:block;font-size:.86em;color:var(--badge);margin-top:4px}
 .prow p{grid-column:1;font-size:13px;color:var(--dim);line-height:1.55;overflow-wrap:anywhere}
 .prow .tags{grid-column:1;display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--edge);padding:2px 7px;color:var(--mute)}
@@ -426,6 +436,10 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
 .pd{margin:auto;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:0;color:var(--ink);overflow:auto}
 .pd::backdrop{background:#020914cc}
 .pd .tb button{min-height:30px;padding:6px 12px;font-size:10.5px}
+.lk{background:none;border:0;padding:0;font:inherit;color:var(--blue);text-decoration:underline;cursor:pointer;text-align:left}
+.obj{border-top:1.5px dashed var(--soft);padding:10px 0;display:grid;gap:6px;overflow-wrap:anywhere}.obj .ans{color:var(--dim)}
+#odForm{display:grid;gap:14px;margin-top:12px}#odForm[hidden]{display:none}#odForm textarea,#odForm select,#odForm input{width:100%;background:var(--scr);color:var(--ink);border:2px solid var(--edge);padding:10px 12px;font:13px/1.5 'Martian Mono',monospace;min-height:44px}#odForm textarea{resize:vertical}
+.mrow .whole{margin-top:6px}.mrow .whole pre{max-height:240px;overflow:auto}
 .pdb{padding:20px 22px;display:grid;gap:12px}
 .pdb h3{font-family:'Unbounded',sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.1;font-weight:700;overflow-wrap:anywhere}
 .pdmeta{font-size:12px;color:var(--mute);letter-spacing:.06em}
@@ -441,12 +455,12 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
 .roll span{display:flex;flex-direction:column;transition:transform 1.1s var(--ease)}
 .roll span i{font-style:normal;height:1em}
 </style>
-<div class="win head"><div class="lab">problems.db</div><h2 class="px enter">Open problems</h2><p>Every problem here is unsolved: nobody has a proof yet, on paper or in Lean. Each one is already written as an exact Lean statement, taken from Formal Conjectures, Google DeepMind's open collection of conjectures (Apache-2.0). Prove it, or prove it false, and the coin is yours.</p><p class="chain" id="listState" aria-live="polite">Loading the list…</p></div>
+<div class="win head"><div class="lab">problems.db</div><h2 class="px enter">Open problems</h2><p>Every problem here is marked open in Formal Conjectures: its keepers know of no proof, on paper or in Lean. If one turns up, the problem leaves the list. Each one is already written as an exact Lean statement, taken from there, Google DeepMind's open collection of conjectures (Apache-2.0). Prove it, or prove it false, and the coin is yours.</p><p class="chain" id="listState" aria-live="polite">Loading the list…</p></div>
 <div class="cards rise" id="cards"></div>
 <div class="win plist">
   <div class="tb"><span>search.exe</span><span id="plCount"></span></div>
   <div class="pfilter">
-    <label class="pq"><span class="vh">Search the problems</span><input type="search" id="plQ" placeholder="search: prime, graph, Erdős 242, A245211…" spellcheck="false" autocomplete="off"></label>
+    <label class="pq"><span class="vh">Search the problems</span><input type="search" id="plQ" placeholder="search: prime, graph, Erdős–Straus, A245211…" spellcheck="false" autocomplete="off"></label>
     <label><span class="vh">Area</span><select id="plArea"><option value="">every area</option></select></label>
     <label><span class="vh">Source</span><select id="plSrc"><option value="">every source</option></select></label>
     <label><span class="vh">Status</span><select id="plStatus"><option value="">any status</option><option value="taken">with a commit or a coin</option><option value="free">nobody has committed yet</option></select></label>
@@ -492,8 +506,8 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
       <li>Pick a problem. Each has two statements, one saying it is true and one saying it is false. Prove either.</li>
       <li>Write the proof in Lean. No <code>sorry</code>, no extra axioms, no <code>native_decide</code>.</li>
       <li>Commit: send the hash below from your wallet. Your place in line starts here.</li>
-      <li>Reveal the proof within 2 hours.</li>
-      <li>Wait for the check and the 60 minutes. Then anyone can launch your coin, and its fees are yours.</li>
+      <li>Reveal the proof within 30 minutes.</li>
+      <li>Wait for the check and the 60 minutes. The launch opens 3 minutes later: anyone can press it, and the fees are yours.</li>
     </ol>
     <div class="code"><button class="btn o copy" data-copy="commit" type="button">copy</button><pre id="commit">commit = sha256(proof file ‖ your wallet ‖ random salt)</pre></div>
     <p class="note" style="margin-top:10px">the wallet is part of the hash: a copied commit is worth nothing to anyone else</p>
@@ -516,7 +530,27 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
   <div class="win" style="--i:1"><div class="tb"><span>reason_2</span></div><div class="body"><h3>Wrong statement</h3>The Lean statement does not say what the problem says.</div></div>
   <div class="win" style="--i:2"><div class="tb"><span>reason_3</span></div><div class="body"><h3>Not the author's</h3>The proof was taken from someone else.</div></div>
 </div>
-<div class="win"><div class="tb"><span>under_review</span><span>0</span></div><p class="txt">Any objection pauses the clock on chain by itself, until it is answered. Three mathematicians decide by majority; the decision and its reason are public. If they uphold it, the claim is withdrawn and there is no coin; if the statement itself is wrong, the problem is closed for good. Nothing is under review: no proof has been submitted yet.</p></div>
+<div class="win"><div class="tb"><span>under_review</span><span id="rvCount"></span></div>
+  <p class="txt">An objection pauses the clock on chain by itself, until it is answered. After three rejected ones on the same claim, a mathematician pauses it by hand, so that junk cannot block a coin forever. Three mathematicians decide by majority, and publish why. If they uphold it, the claim is withdrawn and there is no coin. If the proof was not the author's, the problem opens again; if it was already proved, or the statement is wrong, it closes for good.</p>
+  <div id="rvRows" aria-live="polite"></div>
+  <p class="empty" id="rvEmpty">Nothing is under review right now.</p></div>
+<dialog class="win pd" id="od" aria-labelledby="odTitle">
+  <div class="tb"><span>objection.txt</span><button class="btn o" type="button" id="odClose">close ✕</button></div>
+  <div class="pdb">
+    <h3 id="odTitle"></h3>
+    <p class="pdmeta" id="odMeta"></p>
+    <p id="odProof"></p>
+    <div id="odList"></div>
+    <form id="odForm" autocomplete="off">
+      <label class="field"><span>Reason</span><select id="odReason"><option value="already_proved">already proved</option><option value="wrong_statement">wrong statement</option><option value="not_authors">not the author's</option></select></label>
+      <label class="field"><span>What is wrong</span><textarea id="odText" rows="5" minlength="20" maxlength="4000" required></textarea><small id="odHint"></small></label>
+      <label class="field"><span>Links</span><input type="text" id="odLinks" placeholder="https://… (up to 5, separated by spaces)" spellcheck="false"></label>
+      <label class="field"><span>Contact, optional</span><input type="text" id="odContact" maxlength="200" spellcheck="false"><small>Only the three mathematicians see it. The rest of the objection is public.</small></label>
+      <div class="btns"><button class="btn" type="submit" id="odSend">send the objection ›</button></div>
+    </form>
+    <p class="note" id="odMsg" aria-live="polite"></p>
+  </div>
+</dialog>
 <div class="win head" id="part-verify"><div class="lab">step_3 · verify.txt</div><h2 class="px enter">3. Verify it yourself</h2><p>Two things never need to be taken on trust: whether the proof is right, and which coin is the real one.</p></div>
 <div class="two rise">
   <div class="win" style="--i:0"><div class="tb"><span>the_proof</span></div><div class="body">
@@ -544,7 +578,7 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
 .exnav button::before{counter-increment:ex;content:counter(ex);display:grid;place-items:center;width:26px;height:26px;border:2px solid currentColor;font-size:12px}
 .exnav button:hover{color:var(--ink);background:var(--hov)}
 .exnav button[aria-current]{color:#06101f;background:var(--badge)}
-.exnav button.done{color:var(--dim)}.exnav button.done::before{content:"✓"}
+.exnav button.shut{opacity:.55}.exnav button.done{color:var(--dim)}.exnav button.done::before{content:"✓"}
 .expane{padding:22px 22px 18px;min-height:420px;display:flex;flex-direction:column;gap:14px}
 .expane h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:24px;line-height:1.15}
 .expane p{color:var(--dim);max-width:64ch}
@@ -581,7 +615,7 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
 <style>
 footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 20px;border-top:3px solid var(--edge);background:var(--scr);color:#cfe0f5!important;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 </style>
-<footer><span>Eureka · proofs checked by Lean against statements from public lists · sources credited on every coin page</span><span><a href="docs.html">docs</a> · pre-launch draft · not investment advice</span></footer>
+<footer><span>Eureka · proofs checked by Lean against statements from public lists · sources credited on every coin page</span><span><a href="docs.html">docs</a> · <span id="footState">pre-launch</span> · not investment advice</span></footer>
 </div>
 
 <script>
@@ -608,8 +642,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   }
 
   // ticker
-  const tick = ["pre-launch", "<b>nothing has been launched yet</b>", "no proof, no coin", "lean checks the proof", "60 minutes of objections", "one theorem, one coin", "paired with SOL"];
-  $("#tick").innerHTML = [...tick, ...tick].map((t) => `<span>${t}</span><span>·</span>`).join("");
+  const drawTick = (state) => { const tick = [...state, "no proof, no coin", "lean checks the proof", "60 minutes of objections", "one theorem, one coin", "paired with SOL"];
+    $("#tick").innerHTML = [...tick, ...tick].map((t) => `<span>${t}</span><span>·</span>`).join(""); };
+  drawTick(["pre-launch", "<b>nothing has been launched yet</b>"]);
 
   // rolling digits: each character rolls into place like a counter
   const roll = (el) => {
@@ -638,13 +673,35 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     const [k, n] = id.split("-");
     return k === "erdos" && /^\d+$/.test(n) ? `Erdős ${n}` : k === "oeis" && /^\d+$/.test(n) ? `OEIS A${n.padStart(6, "0")}` : SOURCES[k] ?? k;
   };
-  const fold = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  // a few famous ones, with the year each was first asked (shown only if the problem is on the list)
+  // for searching: accents, dashes, apostrophes, small digits (n², a₁) and British spelling make no difference
+  const LETTERS = { "ł": "l", "ø": "o", "đ": "d", "ð": "d", "ı": "i", "ß": "ss", "æ": "ae", "œ": "oe" };
+  const fold = (t) => t.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[łøđðıßæœ]/g, (c) => LETTERS[c])
+    .replace(/['’‘ʼ`^_]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").replace(/colour/g, "color").trim();
+  // Formal Conjectures lists Erdős problems by number: the names people know them by, shown next to the number
+  const KNOWN_AS = {
+    "erdos-7": "The odd covering problem", "erdos-20": "The sunflower conjecture (Erdős–Rado)", "erdos-28": "Erdős–Turán conjecture on additive bases",
+    "erdos-52": "The sum-product conjecture (Erdős–Szemerédi)", "erdos-64": "Erdős–Gyárfás conjecture", "erdos-89": "Erdős distinct distances problem",
+    "erdos-107": "The happy ending problem (Erdős–Szekeres conjecture)", "erdos-114": "Erdős–Herzog–Piranian conjecture", "erdos-120": "Erdős similarity problem",
+    "erdos-149": "Erdős–Nešetřil conjecture", "erdos-242": "Erdős–Straus conjecture",
+    "erdos-422": "Hofstadter's Q-sequence", "erdos-583": "Gallai's path decomposition conjecture",
+    "erdos-628": "Erdős–Lovász Tihany conjecture", "erdos-723": "Prime power conjecture for projective planes", "erdos-743": "Gyárfás–Lehel tree packing conjecture",
+  };
+  // words people would search for that the short text leaves out
+  const ALSO = {
+    "wiki-erdosulamproblem": "Erdős Problem 212", "wiki-littlewoodconjecture-littlewood-conjecture": "Erdős Problem 495", "wiki-carmichaeltotient": "Erdős Problem 694",
+    "wiki-lehmertotient": "Erdős Problem 828 A051903", "wiki-mersenne-catalans-mersenne-conjecture": "A007013", "wiki-dickson-conjecture": "prime tuples conjecture",
+    "wiki-mersenne-infinitely-many-mersenne-primes": "even perfect numbers", "wiki-balancedprimes-balanced-primes": "Erdős Problem 141 218 three consecutive primes in arithmetic progression",
+    "other-thomassenlinegraphconjecture-thomassen-line-graph-conjecture": "Matthews–Sumner conjecture claw-free", "arxiv-2605-02731-deancycles-dean-conjecture-five": "Dean's conjecture",
+    "erdos-30": "Sidon set", "erdos-155": "Sidon set", "erdos-483": "Schur number", "erdos-1057": "Carmichael numbers", "erdos-406": "powers of 2 ternary",
+    "wiki-eulerbrick-perfect-euler-brick-existence": "perfect cuboid", "wiki-inscribedsquare-inscribed-square-problem": "square peg problem Toeplitz conjecture",
+  };
+  // a few famous ones, with the year each was first asked (shown only if the problem is on the list).
+  // The question is ours, in plain words: it must say exactly what the Lean statement says, every condition included.
   const FAMOUS = [
     { id: "wiki-goldbachconjecture-goldbach", file: "goldbach.lean", yrs: 1742, t: "Goldbach", q: "Is every even number greater than 2 the sum of two primes?", who: "Christian Goldbach" },
     { id: "wiki-oppermann-conjecture", file: "oppermann.lean", yrs: 1882, t: "Oppermann", q: "For every n > 1, is there a prime between n² − n and n², and another between n² and n² + n?", who: "Ludvig Oppermann" },
-    { id: "erdos-242", file: "erdos_straus.lean", yrs: 1948, t: "Erdős–Straus", q: "Can every fraction 4/n, for n ≥ 2, be written as the sum of three fractions with 1 on top?", who: "Paul Erdős, Ernst Straus" },
-    { id: "wiki-lonelyrunnerconjecture", file: "lonely_runner.lean", yrs: 1967, t: "Lonely runner", q: "Runners at different constant speeds circle a track. Is each of them, at some moment, far from all the others?", who: "Jörg M. Wills" },
+    { id: "erdos-242", file: "erdos_straus.lean", yrs: 1948, t: "Erdős–Straus", q: "For every integer n > 2, can 4/n be written as the sum of three different unit fractions, 1/x + 1/y + 1/z?", who: "Paul Erdős, Ernst Straus" },
+    { id: "wiki-lonelyrunnerconjecture", file: "lonely_runner.lean", yrs: 1967, t: "Lonely runner", q: "n runners start together and circle a track, each at a different constant speed. Is each of them, at some moment, at least 1/n of a lap from every other?", who: "Jörg M. Wills" },
   ];
   const LIST = { items: [], byId: new Map(), count: 0, commit: "", ready: null };
   const loadList = () => LIST.ready || (LIST.ready = (async () => {
@@ -658,19 +715,28 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     LIST.items = j.problems.map((r) => {
       const it = { id: r[at("id")], t: r[at("title")], areas: r[at("areas")] || [], q: at("question") >= 0 ? r[at("question")] : "", src: at("source") >= 0 ? r[at("source")] : "" };
       const [k, n] = it.id.split("-");
-      it.key = fold(`${it.id} ${it.t} ${it.areas.join(" ")} ${it.q} ${k === "oeis" ? "a" + n.padStart(6, "0") : ""}`);
-      it.tkey = fold(`${it.id} ${it.t}`);
+      it.name = KNOWN_AS[it.id] || "";
+      const known = `${it.t} ${it.name} ${FAMOUS.find((f) => f.id === it.id)?.t ?? ""}`;
+      it.raw = `${it.t} ${it.name} ${it.q}`.toLowerCase();
+      it.key = fold(`${it.id} ${known} ${ALSO[it.id] ?? ""} ${it.areas.join(" ")} ${it.q} ${k === "oeis" ? "a" + n.padStart(6, "0") : ""}`);
+      it.tight = it.key.replaceAll(" ", "");
+      it.tkey = fold(`${it.id} ${known}`);
       return it;
     });
     LIST.byId = new Map(LIST.items.map((x) => [x.id, x]));
-    LIST.count = j.count; LIST.commit = j.sourceCommit || "";
+    LIST.count = j.count; LIST.commit = j.sourceCommit || ""; LIST.checked = j.checked || "";
     return LIST;
   })());
   const search = (q, n = Infinity, filter = () => true) => {
-    const terms = fold(q).split(/[\s,]+/).filter(Boolean);
-    const hit = LIST.items.filter((x) => filter(x) && terms.every((w) => x.key.includes(w)));
-    // titles that say every word first, the shortest of them first (the problem itself before its variants)
-    if (terms.length) hit.sort((a, b) => (terms.every((w) => b.tkey.includes(w)) - terms.every((w) => a.tkey.includes(w))) || a.t.length - b.t.length);
+    const raw = q.trim().toLowerCase(), text = fold(q), terms = text.split(" ").filter(Boolean), tight = text.replaceAll(" ", "");
+    const words = (key) => terms.every((w) => key.includes(w));
+    // a formula (4/n) is looked up as typed too, if any text has it
+    if (/[/+=<>*]/.test(raw) && terms.every((w) => w.length < 3) && LIST.items.some((x) => x.raw.includes(raw))) return LIST.items.filter((x) => filter(x) && x.raw.includes(raw)).slice(0, n);
+    // nothing but signs (∑, ∞) is looked up as typed; "semi group" also finds "semigroup"
+    const hit = LIST.items.filter((x) => filter(x) && (!terms.length ? x.raw.includes(raw) : words(x.key) || (tight.length > 5 && x.tight.includes(tight))));
+    // first the titles with these very words in a row, then titles with every word, then texts with the formula as typed; shorter titles first
+    const score = (x) => (x.tkey.includes(text) ? 4 : 0) + (words(x.tkey) ? 2 : 0) + (x.raw.includes(raw) ? 1 : 0);
+    if (terms.length) { const s = new Map(hit.map((x) => [x, score(x)])); hit.sort((a, b) => s.get(b) - s.get(a) || a.t.length - b.t.length); }
     return hit.slice(0, n);
   };
   const sha256hex = async (text) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -764,23 +830,127 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     const tiles = [...fam.map((f) => ({ id: f.id, cls: "fam", t: f.t, cap: `<b>${year - f.yrs} years open</b>${esc(tag(f.id))}` })),
       ...rest.slice(0, 12 - fam.length).map((x) => ({ id: x.id, cls: "", t: x.t, cap: `<b>${esc(x.areas[0] || "open")}</b>${esc(tag(x.id))}` }))];
     $("#smap").innerHTML = tiles.map((t, i) => `<a class="tile ${t.cls}" href="${CLEAN ? "/problems/" + esc(t.id) : "#problems"}" data-open="${esc(t.id)}" style="--d:${(i * .35).toFixed(2)}s"><span class="no">${esc(tag(t.id))}</span><span class="t">${esc(t.t)}</span><span class="cap">${t.cap}</span></a>`).join("");
-    $("#homeCount").textContent = `${LIST.count.toLocaleString("en-US")} unsolved`;
+    $("#homeCount").textContent = `${LIST.count.toLocaleString("en-US")} open`;
   };
-  // pixel icons for the three rule windows, 12 x 12
-  const PX = {
-    seal: ["....####....", "..##....##..", ".#........#.", ".#..####..#.", "#...####...#", "#...####...#", "#...####...#", "#...####...#", ".#........#.", ".#........#.", "..##....##..", "....####...."],
-    cal: ["............", ".##......##.", "############", "#..........#", "############", "#..........#", "#.##.##.##.#", "#.##.##.##.#", "#..........#", "#.##.##....#", "#.##.##....#", "############"],
-    glass: ["############", ".#........#.", ".#........#.", "..#......#..", "...#.##.#...", "....####....", "....#..#....", "...#....#...", "..#..##..#..", ".#.######.#.", ".##########.", "############"],
-    crown: ["............", "#....##....#", "##...##...##", "##..####..##", "###.####.###", "############", "############", "############", ".##########.", "............", "############", "############"],
-    lock: ["....####....", "...#....#...", "..#......#..", "..#......#..", "..#......#..", ".##########.", ".##########.", ".####..####.", ".####..####.", ".####..####.", ".##########.", ".##########."],
-    rocket: [".....##.....", "....####....", "....####....", "...##..##...", "...##..##...", "...######...", "...######...", "..########..", ".###.##.###.", ".##..##..##.", ".....##.....", "....#..#...."],
-  };
-  for (const svg of $$("svg[data-px]")) {
-    svg.setAttribute("viewBox", "0 0 12 12"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("shape-rendering", "crispEdges");
-    svg.innerHTML = PX[svg.dataset.px].flatMap((row, y) => [...row].map((c, x) => c === "#" ? `<rect x="${x}" y="${y}" width="1" height="1" fill="currentColor"/>` : "")).join("");
-  }
-
-  // open problems, in Proven's list form
+  // home: from a proof to a coin. One object goes along the track; its pixels stream to the next stop and settle into the next shape.
+  (() => {
+    const box = $("#way"), cv = $("#wayC"), g = cv.getContext("2d"), items = $$("#way li"), no = $("#wayNo");
+    const A = {
+      doc: ["..##########....", "..#........##...", "..#........#.#..", "..#.****...####.", "..#...........#.", "..#.********..#.", "..#...........#.", "..#.*****.**..#.", "..#...........#.", "..#.*******...#.", "..#...........#.", "..#.****......#.", "..#...........#.", "..#.......**..#.", "..#.......**..#.", "..#############."],
+      lock: [".....######.....", "....##....##....", "....#......#....", "....#......#....", "....#......#....", "..############..", "..#oooooooooo#..", "..#oooooooooo#..", "..#ooo****ooo#..", "..#ooo****ooo#..", "..#oooo**oooo#..", "..#oooo**oooo#..", "..#oooo**oooo#..", "..#oooooooooo#..", "..############..", "................"],
+      shield: [".##############.", ".#oooooooooooo#.", ".#oooooooooo**#.", ".#ooooooooo***#.", ".#oooooooo***o#.", ".#ooooooo***oo#.", ".#**oooo***ooo#.", ".#***oo***oooo#.", ".#o******ooooo#.", "..#o****ooooo#..", "..#oo**oooooo#..", "...#oooooooo#...", "....#oooooo#....", ".....#oooo#.....", "......#oo#......", ".......##......."],
+      clock: [".....######.....", "...##oooooo##...", "..#oooooooooo#..", ".#oooooooooooo#.", ".#oooooooooooo#.", "#oooooooooooooo#", "#oooooooooooooo#", "#oooooooooooooo#", "#oooooooooooooo#", "#oooooooooooooo#", "#oooooooooooooo#", ".#oooooooooooo#.", ".#oooooooooooo#.", "..#oooooooooo#..", "...##oooooo##...", ".....######....."],
+    };
+    const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+    const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+    const lit = (y) => (y < .4 ? mix([255, 255, 255], [196, 239, 255], y / .4) : mix([196, 239, 255], [94, 176, 255], (y - .4) / .6));
+    // a shape is a list of cells in a unit square: x, y, size, colour, and whether it is part of the outline
+    const fromArt = (rows) => rows.flatMap((r, y) => [...r].flatMap((c, x) => (c === "." ? [] : [{ x: x / 16, y: y / 16, s: 1 / 16, c: c === "o" ? [12, 46, 98] : c === "*" ? [255, 255, 255] : lit(y / 15), line: c === "#", text: c === "*" }])));
+    const shapes = [fromArt(A.doc), fromArt(A.lock), fromArt(A.shield), fromArt(A.clock), null];
+    const N = 5, HOLD = 2300, GO = 1050, LAST = 3600;
+    let W = 0, H = 0, S = 96, xs = [], cy = 0, dpr = 1, coin = null, step = 0, phase = "hold", t0 = 0, raf = 0, pinned = false, seen = false, flight = null;
+    const size = () => {
+      dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; if (!W) return false;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
+      S = W < 620 ? 48 : 112; cy = Math.round(H / 2); xs = Array.from({ length: N }, (_, i) => Math.round(W * (i + .5) / N)); return true;
+    };
+    const at = (i) => [xs[i] - S / 2, cy - S / 2];
+    const paint = (i, cells, how) => {
+      const [ox, oy] = at(i);
+      for (const p of cells) {
+        if (how === "ahead" && !p.line) continue;
+        g.fillStyle = how === "ahead" ? "#12315a" : how === "past" ? (p.line || p.text ? "#2b5f9e" : "#081b37") : rgb(p.c);
+        g.fillRect(ox + p.x * S, oy + p.y * S, p.s * S + .3, p.s * S + .3);
+      }
+      if (i === 3 && how === "past") hands("#2b5f9e");
+    };
+    const hands = (color) => { const [ox, oy] = at(3), u = S / 16; g.fillStyle = color; for (let r = 0; r < 6; r++) g.fillRect(ox + 8 * u, oy + (8 - r) * u, u + .3, u + .3); for (let r = 0; r < 4; r++) g.fillRect(ox + (8 + r) * u, oy + 8 * u, u + .3, u + .3); };
+    const glow = (x, k) => { const r = g.createRadialGradient(x, cy, S * .1, x, cy, S * 1.15); r.addColorStop(0, `rgba(74,148,255,${.42 * k})`); r.addColorStop(1, "rgba(74,148,255,0)"); g.fillStyle = r; g.fillRect(x - S * 1.2, 0, S * 2.4, H); };
+    // each stop does its own small thing while the object stands there
+    const alive = (i, q, ms) => {
+      const [ox, oy] = at(i), u = S / 16, px = (x, y, w = 1, h = 1, c = "#fff") => { g.fillStyle = c; g.fillRect(ox + x * u, oy + y * u, w * u + .3, h * u + .3); };
+      if (i === 0) { // the proof is being written
+        const left = 1 - Math.min(1, q * 1.5); const rows = [3, 5, 7, 9, 11, 13];
+        rows.forEach((y, k) => { const f = Math.max(0, Math.min(1, (1 - left) * rows.length - k)); if (f < 1) px(4 + Math.floor(f * 8), y, 8 - Math.floor(f * 8) + (y > 11 ? 0 : .01), y > 11 ? 2 : 1, "#020914"); });
+      } else if (i === 1 && q < .22) { // the shackle drops shut
+        g.fillStyle = "#020914"; g.fillRect(ox, oy - 3 * u, S, 8 * u); const up = q < .12 ? 2 : 1;
+        shapes[1].filter((p) => p.y < 5 / 16).forEach((p) => { g.fillStyle = rgb(p.c); g.fillRect(ox + p.x * S, oy + p.y * S - up * u, u + .3, u + .3); });
+      } else if (i === 2) { // Lean reads it line by line
+        const y = Math.floor((ms / 90) % 20) - 2; if (q < .8 && y >= 0 && y < 16) { g.globalAlpha = .75; px(-1, y, 18, 1, "#8ec5ff"); g.globalAlpha = 1; }
+      } else if (i === 3) { // the hour goes round
+        const a = Math.floor(q * 12) / 12 * Math.PI * 2 - Math.PI / 2;
+        for (let r = 0; r < 6; r += .5) px(Math.round(7.5 + Math.cos(a) * r), Math.round(7.5 + Math.sin(a) * r));
+        for (let r = 0; r < 4; r += .5) px(Math.round(7.5 + Math.cos(a / 12 - 1.4) * r), Math.round(7.5 + Math.sin(a / 12 - 1.4) * r), 1, 1, "#8ec5ff");
+      } else if (i === 4) { // the coin rings out
+        for (let k = 0; k < 2; k++) { const w = (ms / 1500 + k / 2) % 1; g.globalAlpha = (1 - w) * .7;
+          for (let a = 0; a < 40; a++) { const r = S * (.56 + w * .32), z = Math.max(2, u * .6); g.fillStyle = "#8ec5ff"; g.fillRect(Math.round((xs[4] + Math.cos(a / 40 * 6.2832) * r) / z) * z, Math.round((cy + Math.sin(a / 40 * 6.2832) * r) / z) * z, z, z); } g.globalAlpha = 1; }
+      }
+    };
+    const track = (done) => { // the dotted way between the stops; what has been travelled is lit
+      const z = S < 60 ? 3 : 6, gap = z * 2.4;
+      for (let i = 0; i < N - 1; i++) for (let x = xs[i] + S * .5 + gap * 1.6; x < xs[i + 1] - S * .5 - gap; x += gap) { g.fillStyle = x < done ? "#4a94ff" : "#12315a"; g.fillRect(Math.round(x), cy - z / 2, z, z); }
+    };
+    // the pixels of one shape paired with those of the next: the ones nearest the way out leave first
+    const launch = (i) => {
+      const a = shapes[i], b = shapes[i + 1], n = Math.max(a.length, b.length), pa = [...a].sort((p, q) => q.x - p.x || p.y - q.y), pb = [...b].sort((p, q) => q.x - p.x || p.y - q.y);
+      return Array.from({ length: n }, (_, k) => ({ a: pa[Math.floor(k * pa.length / n)], b: pb[Math.floor(k * pb.length / n)], d: k / n * .42 + Math.random() * .1, w: (Math.random() - .5) * S * .5, f: 1 + Math.random() }));
+    };
+    const ease = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const mark = (i, p) => items.forEach((li, k) => { li.classList.toggle("now", k === i); li.classList.toggle("past", k < i); li.firstElementChild.style.setProperty("--p", k === i ? p.toFixed(3) : 0); });
+    const crisp = () => { if (coin) { g.imageSmoothingEnabled = true; g.drawImage(coin, xs[4] - S * .56, cy - S * .56, S * 1.12, S * 1.12); g.imageSmoothingEnabled = false; } else paint(4, shapes[4], "now"); };
+    const draw = (now) => {
+      const ms = now - t0; g.clearRect(0, 0, W, H);
+      const last = step === N - 1, hold = last ? LAST : HOLD;
+      if (phase === "hold") {
+        track(xs[step]); glow(xs[step], 1);
+        for (let i = 0; i < N; i++) if (i !== step) paint(i, shapes[i], i < step ? "past" : "ahead");
+        if (last) crisp(); else paint(step, shapes[step], "now");
+        const q = pinned ? (ms % hold) / hold : Math.min(1, ms / hold); alive(step, q, ms); mark(step, pinned ? 1 : q);
+        if (!pinned && ms >= hold) { if (last) { step = 0; t0 = now; } else { flight = launch(step); phase = "go"; t0 = now; } no.textContent = `step ${step + 1} of 5`; }
+      } else {
+        const q = Math.min(1, ms / GO), [ax, ay] = at(step), [bx, by] = at(step + 1), z = Math.max(1, S / 48);
+        track(xs[step] + (xs[step + 1] - xs[step]) * ease(q)); glow(xs[step], 1 - q); glow(xs[step + 1], q);
+        for (let i = 0; i < N; i++) paint(i, shapes[i], i <= step ? "past" : "ahead");
+        for (const p of flight) {
+          const k = Math.max(0, Math.min(1, (q - p.d) / .48)), e = ease(k), way = Math.sin(k * Math.PI);
+          const x = ax + p.a.x * S + (bx + p.b.x * S - ax - p.a.x * S) * e;
+          // in the air they gather on the track, then spread out into the next shape
+          const y0 = ay + p.a.y * S + (by + p.b.y * S - ay - p.a.y * S) * e, y = y0 + (cy - y0) * way * .72 + p.w * way * .55;
+          const s = (p.a.s + (p.b.s - p.a.s) * e) * S; g.fillStyle = rgb(mix(p.a.c, p.b.c, e).map((v) => Math.min(255, v + way * 70)));
+          g.fillRect(k < 1 ? Math.round(x / z) * z : x, k < 1 ? Math.round(y / z) * z : y, s + .3, s + .3);
+        }
+        mark(q < .55 ? step : step + 1, q < .55 ? 1 : 0);
+        if (q >= 1) { step++; phase = "hold"; t0 = now; no.textContent = `step ${step + 1} of 5`; }
+      }
+    };
+    const loop = (now) => { raf = 0; if (!seen || document.hidden) return; if (!W && !size()) return; draw(now); raf = requestAnimationFrame(loop); };
+    const wake = () => { if (!raf && seen && !document.hidden && shapes[4] && !reduce) { t0 = performance.now() - (phase === "hold" ? 0 : GO); raf = requestAnimationFrame(loop); } };
+    const still = () => { // no motion wanted: the whole way at once
+      if (!size()) return; box.classList.add("still"); g.clearRect(0, 0, W, H); track(W); for (let i = 0; i < N - 1; i++) paint(i, shapes[i], "now"); hands("#fff"); crisp();
+      items.forEach((li) => { li.className = "now"; }); no.textContent = "five steps";
+    };
+    items.forEach((li, i) => {
+      const to = () => { if (reduce) return; pinned = true; if (step !== i || phase !== "hold") { step = i; phase = "hold"; t0 = performance.now(); no.textContent = `step ${i + 1} of 5`; } };
+      li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") to(); }); li.firstElementChild.addEventListener("focus", (e) => { if (e.target.matches(":focus-visible")) to(); });
+      li.firstElementChild.addEventListener("click", () => { if (W < 620 && !reduce) { const n = (i + 1) % N; step = n; phase = "hold"; t0 = performance.now(); no.textContent = `step ${n + 1} of 5`; } else to(); });
+    });
+    const free = () => { if (pinned) { pinned = false; t0 = performance.now(); } };
+    $("#way ol").addEventListener("pointerleave", free); $("#way ol").addEventListener("focusout", free);
+    const img = new Image();
+    img.onload = () => {
+      const n = 30, o = document.createElement("canvas"); o.width = o.height = n; const x = o.getContext("2d"); x.drawImage(img, 0, 0, n, n); const cells = [];
+      try { const d = x.getImageData(0, 0, n, n).data;
+        for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = (j * n + i) * 4; if (d[k + 3] > 90) { const r = Math.hypot(i - n / 2 + .5, j - n / 2 + .5) / (n / 2); cells.push({ x: i / n * 1.12 - .06, y: j / n * 1.12 - .06, s: 1.12 / n, c: [d[k], d[k + 1], d[k + 2]], line: r > .84 }); } }
+        coin = img;
+      } catch { cells.push(...fromArt(A.clock)); }
+      shapes[4] = cells; if (reduce) still(); else wake();
+    };
+    img.src = "logo.png";
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen && reduce && shapes[4]) still(); else wake(); }, { threshold: .15 }).observe(box);
+    document.addEventListener("visibilitychange", wake);
+    addEventListener("resize", () => { if (size() && reduce && shapes[4]) still(); });
+  })();
+  // open problems
 
   // ---------- the chain: the launchpad server is set in <meta name="eureka-api">; empty until the launchpad opens.
   // ?api= may point at a server on this computer for testing, never at another site.
@@ -794,6 +964,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   let chain = null;                       // the last GET /api/state
   let chainById = new Map();              // problem id → its state on chain (only problems with a commit are on chain)
   const chainLive = () => !!(API && chain && chain.config);
+  // the server reads the network from its genesis block; a test network is always called one
+  const testNet = () => !!chain?.network && chain.network !== "mainnet";
+  const scan = (path) => `https://solscan.io/${path}${chain?.network === "devnet" || chain?.network === "testnet" ? `?cluster=${chain.network}` : ""}`;
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const api = async (path, body) => {
     const r = await fetch(API + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {});
@@ -874,26 +1047,29 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   const pq = $("#mkProblemQ"), pl = $("#mkProblemList");
   let opts = [], hi = -1;
   const drawOpts = () => {
-    pl.innerHTML = opts.length ? opts.map((x, i) => `<li role="option" id="mkOpt${i}" data-i="${i}" aria-selected="${i === hi}">${esc(x.t)}<small>${esc(tag(x.id))}${x.areas[0] ? " · " + esc(x.areas[0]) : ""}</small></li>`).join("")
+    pl.innerHTML = opts.length ? opts.map((x, i) => `<li role="option" id="mkOpt${i}" data-i="${i}" aria-selected="${i === hi}">${esc(x.t)}${x.name ? `<br>${esc(x.name)}` : ""}<small>${esc(tag(x.id))}${x.areas[0] ? " · " + esc(x.areas[0]) : ""}</small></li>`).join("")
       : `<li class="none">${LIST.items.length ? "nothing matches" : "loading the list…"}</li>`;
     pl.hidden = false; pq.setAttribute("aria-expanded", "true");
     if (hi >= 0) { pq.setAttribute("aria-activedescendant", `mkOpt${hi}`); $(`#mkOpt${hi}`)?.scrollIntoView({ block: "nearest" }); } else pq.removeAttribute("aria-activedescendant");
   };
   const closeOpts = () => { pl.hidden = true; pq.setAttribute("aria-expanded", "false"); hi = -1; };
   const mintOf = async (id32) => {
-    const prog = PROGRAM || chain?.programId; if (!prog) return null;
+    if (!chainLive()) return null; // before the program is there, an address would only mislead
+    const prog = PROGRAM || chain.programId;
     try { const W = await web3(); return W.PublicKey.findProgramAddressSync([new TextEncoder().encode("mint"), Uint8Array.from(id32.match(/../g), (h) => parseInt(h, 16))], new W.PublicKey(prog))[0].toBase58(); } catch { return null; }
   };
+  let draft = 0; // goes up when the form is cleared: whatever was still loading for the old draft is dropped
   const pick = async (id) => {
-    await loadList().catch(() => {});
+    const d = draft; await loadList().catch(() => {});
     const it = LIST.byId.get(id); if (!it) return;
-    picked = { id, t: it.t, id32: await sha256hex(id), mint: null };
+    const id32 = await sha256hex(id); if (d !== draft) return;
+    picked = { id, t: it.t, id32, mint: null };
     pq.value = it.t; closeOpts(); preview();
     const m = await mintOf(picked.id32); if (picked?.id === id) { picked.mint = m; preview(); }
   };
   pq.addEventListener("input", async () => {
-    picked = null; preview();
-    await loadList().catch(() => {});
+    const d = draft; picked = null; preview();
+    await loadList().catch(() => {}); if (d !== draft) return;
     opts = pq.value.trim() ? search(pq.value, 8) : LIST.items.slice(0, 8); hi = opts.length ? 0 : -1; drawOpts();
   });
   pq.addEventListener("focus", () => { if (!picked) pq.dispatchEvent(new Event("input")); });
@@ -1015,21 +1191,27 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     ∀ a b c : ℕ, 3 ^ a + 13 ^ b = 2 ^ c ↔
       (a, b, c) = (0, 0, 1) ∨ (a, b, c) = (1, 0, 2) ∨
       (a, b, c) = (1, 1, 4) ∨ (a, b, c) = (5, 1, 8)`;
-  const ex = { proof: EX_STMT + " := by\n  -- your proof goes here\n  sorry", wallet: "", salt: null, hash: "", step: 0, timer: 0, left: 3600, paused: false, done: new Set() };
+  const EX_PROOF = EX_STMT + " := by\n  -- your proof goes here\n  sorry";
+  const ex = { proof: EX_PROOF, wallet: "", salt: null, hash: "", nth: 0, turn: 0, demo: false, step: 0, timer: 0, left: 3600, paused: false, done: new Set() };
   const EX_STEPS = ["The problem", "Write it in Lean", "Commit", "Reveal", "The check", "60 minutes", "Launch"];
-  const exNext = (label = "next step ›") => `<div class="exfoot"><button class="btn o" type="button" data-ex="prev"${ex.step ? "" : " disabled"}>‹ back</button><button class="btn" type="button" data-ex="next">${label}</button></div>`;
+  const exNext = (label = "next step ›", off = false) => `<div class="exfoot"><button class="btn o" type="button" data-ex="prev"${ex.step ? "" : " disabled"}>‹ back</button><button class="btn" type="button" data-ex="next" id="exGo"${off ? " disabled" : ""}>${label}</button></div>`;
+  const exOver = () => ex.left <= 0 && !ex.paused; // the hour is over and no objection stands: only then can the coin launch
   const randomWallet = () => { const A = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"; return Array.from(crypto.getRandomValues(new Uint8Array(44)), (b) => A[b % 58]).join(""); };
   const fmtClock = (s) => `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-  async function exHash() {
+  async function exHash() { // what the checker does: the hash of the proof, the wallet and the salt as they are now
     const enc = new TextEncoder();
-    if (!ex.salt) ex.salt = crypto.getRandomValues(new Uint8Array(32));
-    ex.hash = hex(await crypto.subtle.digest("SHA-256", new Uint8Array([...enc.encode(ex.proof), ...enc.encode(ex.wallet), ...ex.salt])));
-    return ex.hash;
+    return hex(await crypto.subtle.digest("SHA-256", new Uint8Array([...enc.encode(ex.proof), ...enc.encode(ex.wallet), ...ex.salt])));
   }
+  async function exCommit() { // what the author does: keeps that hash as the commit. Nothing to commit without a proof and a wallet.
+    if (!ex.salt) ex.salt = crypto.getRandomValues(new Uint8Array(32));
+    const n = ++ex.nth, h = ex.proof.trim() && B58.test(ex.wallet) ? await exHash() : "";
+    if (n === ex.nth) ex.hash = h;
+  }
+  const exNote = () => (ex.paused ? "paused: two of three mathematicians decide. No launch until they do" : ex.left ? "running: launch opens when it reaches zero" : "no objection stands: ready to launch");
   const EX_PANES = [
     () => `<h3>Every way to write a power of two as 3^a + 13^b</h3>
       <p>Find all natural numbers a, b, c with 3^a + 13^b = 2^c. A quick search finds four: 1 + 1 = 2, 3 + 1 = 4, 3 + 13 = 16, and the surprising 243 + 13 = 256. The task is to prove there are no others.</p>
-      <dl class="kv"><dt>kind</dt><dd>practice, no coin</dd><dt>why practice</dt><dd>equations like this are settled in the literature (R. Scott, 1993; Scott and Styer)</dd><dt>on the open list</dt><dd>only problems nobody has solved, so there is nothing to look up</dd></dl>` + exNext("write it in Lean ›"),
+      <dl class="kv"><dt>kind</dt><dd>practice, no coin</dd><dt>why practice</dt><dd>equations like this are settled in the literature (R. Scott, 1993; Scott and Styer)</dd><dt>on the open list</dt><dd>only problems with no known proof, so there is nothing to look up</dd></dl>` + exNext("write it in Lean ›"),
     () => `<h3>The exact statement, in Lean</h3>
       <p>Every problem comes as two Lean statements: one that it is true, one that it is false. You prove either one, exactly as written. Here is the "true" statement; your proof goes after <code>:= by</code>.</p>
       <div class="code">${esc(EX_STMT)} := by\n  …</div>
@@ -1038,70 +1220,84 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <p>The commit fixes your place in line without showing anything. It is sha256 of your proof, your wallet and a random salt, sent from that wallet. Edit the proof or the wallet and watch the hash change.</p>
       <label>your proof (stays in this browser)<textarea id="exProof" spellcheck="false">${esc(ex.proof)}</textarea></label>
       <label>your wallet<input id="exWallet" value="${esc(ex.wallet)}" spellcheck="false"></label>
-      <dl class="kv"><dt>salt</dt><dd id="exSalt">${ex.salt ? hex(ex.salt) : ""}</dd><dt>commit</dt><dd id="exHashOut" class="ok">${ex.hash}</dd><dt>on chain</dt><dd>a commit record at PDA ["commit", wallet, hash]; anyone who copies the hash gets a different record and cannot use it</dd></dl>` + exNext("reveal ›"),
-    () => `<h3>Reveal within 2 hours</h3>
-      <p>Now you upload the proof and the salt. The checker recomputes the hash; it must match your commit exactly.</p>
-      <dl class="kv"><dt>commit</dt><dd>${ex.hash}</dd><dt>recomputed</dt><dd id="exRe">…</dd><dt>result</dt><dd id="exReOk">checking…</dd><dt>time left</dt><dd>1:59 of 2:00 — miss it and the commit drops out</dd></dl>` + exNext("run the check ›"),
+      <dl class="kv"><dt>salt</dt><dd id="exSalt">${ex.salt ? hex(ex.salt) : ""}</dd><dt>commit</dt><dd id="exHashOut" class="ok">${ex.hash}</dd><dt>on chain</dt><dd>a commit record at PDA ["commit", wallet, hash]; anyone who copies the hash gets a different record and cannot use it</dd></dl>` + exNext("reveal ›", !ex.hash),
+    () => `<h3>Reveal within 30 minutes</h3>
+      <p>Now you upload the proof and the salt. The checker recomputes the hash; it must match your commit exactly.</p>${ex.demo ? `
+      <p class="note">You came here without a commit, so a demo one was made with a random wallet and salt.</p>` : ""}
+      <dl class="kv"><dt>commit</dt><dd id="exCom">${ex.hash}</dd><dt>recomputed</dt><dd id="exRe">…</dd><dt>result</dt><dd id="exReOk">checking…</dd><dt>time left</dt><dd>29:59 of 30:00. Miss it and the commit drops out</dd></dl>` + exNext("run the check ›"),
     () => `<h3>The check</h3>
       <p>On a finished proof the checker runs these steps; three independent checkers do it on their own machines. When two of them sign the same verdict, the program records it.</p>
       <ul class="exsteps"><li>statement matches the list</li><li>one plain Lean file</li><li>no sorry, admit or native_decide</li><li>built in a sandbox, no network</li><li>only the standard axioms</li><li>2 of 3 checkers signed: the problem is yours, the clock starts</li></ul>
       <p>The placeholder proof above would fail at the third line. That is the point: only a real proof passes.</p>` + exNext("start the 60 minutes ›"),
     () => `<h3>60 minutes of objections</h3>
       <p>The proof is now public. For 60 minutes anyone can object: already proved, wrong statement, or not yours. Any objection pauses the clock; two of three mathematicians decide. Here an hour runs in ten seconds.</p>
-      <div class="clock"><b id="exClock">${fmtClock(ex.left)}</b><div class="meter"><i id="exMeter" style="width:${(1 - ex.left / 3600) * 100}%"></i></div><span class="note" id="exClockNote">${ex.left ? "running" : "no objection stands: ready to launch"}</span></div>
-      <div class="btns"><button class="btn o" type="button" id="exObject">${ex.paused ? "reject the objection, resume" : "raise an objection"}</button></div>` + exNext("launch ›"),
+      <div class="clock"><b id="exClock">${fmtClock(ex.left)}</b><div class="meter"><i id="exMeter" style="width:${(1 - ex.left / 3600) * 100}%"></i></div><span class="note" id="exClockNote">${exNote()}</span></div>
+      <div class="btns"><button class="btn o" type="button" id="exObject"${ex.left ? "" : " disabled"}>${ex.paused ? "reject the objection, resume" : "raise an objection"}</button></div>` + exNext("launch ›", !exOver()),
     () => `<h3>Launch</h3>
-      <p>Once the hour has passed with no objection standing, anyone can press launch. The program creates the pool on Meteora, paired with SOL, and hands the creator role to you: you earn 0.96% of every trade.</p>
+      <p>The hour has passed and no objection stands. Three minutes later the launch opens, and anyone can press it. The program creates the pool on Meteora, paired with SOL, and hands the creator role to you: you earn 0.96% of every trade.</p>
       <div class="excoin"><div class="disc2">3·13</div><dl class="kv"><dt>coin</dt><dd>Powers of two, $P313 (example)</dd><dt>problem id</dt><dd id="exId">…</dd><dt>coin address</dt><dd>PDA ["mint", problem id] of the launch program: known before launch, one per problem</dd><dt>this time</dt><dd class="ok">practice problem: no coin is launched</dd></dl></div>` + `<div class="exfoot"><button class="btn o" type="button" data-ex="prev">‹ back</button><button class="btn" type="button" data-ex="again">run it again</button></div>`,
   ];
-  function exShow(i) {
+  async function exShow(i) {
     clearInterval(ex.timer);
-    ex.step = Math.max(0, Math.min(EX_STEPS.length - 1, i));
-    $("#exNav").innerHTML = EX_STEPS.map((t, k) => `<li><button type="button" data-goto="${k}"${k === ex.step ? ' aria-current="step"' : ""} class="${ex.done.has(k) && k !== ex.step ? "done" : ""}">${t}</button></li>`).join("");
+    i = Math.max(0, Math.min(EX_STEPS.length - 1, i));
+    if (i === 6 && !exOver()) i = 5; // no way to the launch around the clock, from the list of steps either
+    ex.step = i; const turn = ++ex.turn;
+    if ((i === 2 || i === 3) && !ex.hash) { // nothing to show or to reveal yet: make the demo commit first
+      ex.demo = i === 3; if (!ex.proof.trim()) ex.proof = EX_PROOF; if (!B58.test(ex.wallet)) ex.wallet = randomWallet();
+      await exCommit(); if (turn !== ex.turn) return;
+    }
+    if (i === 2) ex.demo = false;
+    exNav();
     $("#exFile").textContent = `step_${ex.step + 1}.txt`;
     const pane = $("#exPane"); pane.innerHTML = EX_PANES[ex.step]();
     pane.classList.remove("say-in"); void pane.offsetWidth; pane.classList.add("say-in");
     if (ex.step === 2) {
-      if (!ex.wallet) ex.wallet = randomWallet();
-      const upd = async () => { ex.proof = $("#exProof").value; ex.wallet = $("#exWallet").value.trim(); await exHash(); $("#exHashOut").textContent = ex.hash; $("#exSalt").textContent = hex(ex.salt); };
-      $("#exWallet").value = ex.wallet; upd();
+      const upd = async () => {
+        ex.proof = $("#exProof").value; ex.wallet = $("#exWallet").value.trim(); $("#exGo").disabled = true; await exCommit();
+        if (turn !== ex.turn) return;
+        $("#exHashOut").textContent = ex.hash || (ex.proof.trim() ? "enter a Solana address" : "write a proof first"); $("#exHashOut").className = ex.hash ? "ok" : ""; $("#exGo").disabled = !ex.hash;
+      };
       $("#exProof").addEventListener("input", upd); $("#exWallet").addEventListener("input", upd);
     }
-    if (ex.step === 3) exHash().then(async (h) => { const again = await exHash(); setTimeout(() => { $("#exRe") && ($("#exRe").textContent = again, $("#exReOk").textContent = again === ex.hash ? "match ✓" : "no match"); }, reduce ? 0 : 700); });
+    if (ex.step === 3) {
+      const [again] = await Promise.all([exHash(), new Promise((r) => setTimeout(r, reduce ? 0 : 700))]);
+      if (turn !== ex.turn) return;
+      $("#exRe").textContent = again; $("#exReOk").textContent = ex.hash && again === ex.hash ? "match ✓" : "no match: the commit drops out";
+    }
     if (ex.step === 5) {
-      const tick = () => {
-        if (ex.paused || ex.left <= 0) return;
-        ex.left = Math.max(0, ex.left - 36);
-        $("#exClock").textContent = fmtClock(ex.left); $("#exMeter").style.width = (1 - ex.left / 3600) * 100 + "%";
-        if (!ex.left) { $("#exClockNote").textContent = "no objection stands: ready to launch"; clearInterval(ex.timer); }
+      const draw = () => {
+        $("#exClock").textContent = fmtClock(ex.left); $("#exMeter").style.width = (1 - ex.left / 3600) * 100 + "%"; $("#exClockNote").textContent = exNote();
+        const b = $("#exObject"), label = ex.paused ? "reject the objection, resume" : "raise an objection"; if (b.textContent !== label) b.textContent = label; b.disabled = !ex.left;
+        if ($("#exGo").disabled === exOver()) { $("#exGo").disabled = !exOver(); exNav(); }
       };
-      ex.timer = setInterval(tick, reduce ? 10 : 100);
-      $("#exObject").addEventListener("click", (e) => {
-        if (!ex.left) return;
-        ex.paused = !ex.paused;
-        e.currentTarget.textContent = ex.paused ? "reject the objection, resume" : "raise an objection";
-        $("#exClockNote").textContent = ex.paused ? "paused: two of three mathematicians decide" : "running";
-      });
+      ex.timer = setInterval(() => {
+        if (ex.paused || ex.left <= 0) return;
+        ex.left = Math.max(0, ex.left - 36); draw(); if (!ex.left) clearInterval(ex.timer);
+      }, reduce ? 10 : 100);
+      $("#exObject").addEventListener("click", () => { if (!ex.left) return; ex.paused = !ex.paused; draw(); });
     }
     if (ex.step === 6) crypto.subtle.digest("SHA-256", new TextEncoder().encode("practice-3-13")).then((b) => { $("#exId") && ($("#exId").textContent = hex(b)); });
   }
+  function exNav() {
+    $("#exNav").innerHTML = EX_STEPS.map((t, k) => `<li><button type="button" data-goto="${k}"${k === ex.step ? ' aria-current="step"' : ""}${k === 6 && !exOver() ? ' title="opens when the 60 minutes are over"' : ""} class="${ex.done.has(k) && k !== ex.step ? "done" : ""}${k === 6 && !exOver() ? " shut" : ""}">${t}</button></li>`).join("");
+  }
   $("#exNav").addEventListener("click", (e) => { const b = e.target.closest("[data-goto]"); if (b) exShow(+b.dataset.goto); });
   $("#exPane").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-ex]"); if (!b) return;
-    if (b.dataset.ex === "next") { ex.done.add(ex.step); exShow(ex.step + 1); }
+    const b = e.target.closest("[data-ex]"); if (!b || b.disabled) return;
+    if (b.dataset.ex === "next") { if (ex.step === 5 && !exOver()) return; ex.done.add(ex.step); exShow(ex.step + 1); }
     const top = $("#exPane").getBoundingClientRect().top; if (top < 80) $("#exPane").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     if (b.dataset.ex === "prev") exShow(ex.step - 1);
-    if (b.dataset.ex === "again") { Object.assign(ex, { salt: null, hash: "", left: 3600, paused: false, done: new Set() }); exShow(0); }
+    if (b.dataset.ex === "again") { Object.assign(ex, { salt: null, hash: "", demo: false, left: 3600, paused: false, done: new Set() }); exShow(0); }
   });
   exShow(0);
   const preview = () => {
     const p = picked, onChain = p && chainById.get(p.id);
     $("#pvProblem").textContent = p ? p.t : "—";
-    $("#pvAddr").textContent = p?.mint ?? "derived from the problem when the program is live";
+    $("#pvAddr").textContent = (chainLive() && p?.mint) ? p.mint + (testNet() ? ` (on ${chain.network}, a test network)` : "") : "shown once the launch program is on chain";
     $("#mkProblemNote").textContent = onChain?.status === "launched" ? "This problem already has its coin: pick another one."
       : onChain?.status === "closed" ? "This problem was closed by the mathematicians: pick another one."
       : onChain?.status === "claimed" ? "Someone holds this problem right now. A commit made before theirs still wins, a later one does not."
-      : "Any problem from the open list. Nobody has solved them yet.";
+      : "Any problem from the open list: marked open, no known proof.";
     $("#pvClaim").textContent = $("#mkFalse").checked ? "false (a disproof)" : "true";
     const name = $("#mkName").value.trim(), t = $("#mkTicker").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     $("#pvName").textContent = name || "Your coin";
@@ -1123,7 +1319,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   };
   $("#mkFile").addEventListener("change", async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    const buf = await f.arrayBuffer();
+    const d = draft, buf = await f.arrayBuffer(); if (d !== draft) return;
     let text;
     // the reveal sends the proof as text, so it must be UTF-8 and keep its bytes exactly (BOM included)
     try { text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(buf); }
@@ -1173,7 +1369,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         + (err ? `<p class="err">${esc(err)}</p>` : "") + (k >= 3 ? `<p class="tip">commit ${esc(h)}</p>` : "")
         + (k >= STEPS.length ? '<p class="tip">The checks run now. Follow them in my_commits.db below; if they pass, 60 minutes of objections start.</p>' : "");
     };
-    sending = true; $("#mkGo").disabled = true; $("#pvState").textContent = "sending";
+    sending = true; $("#mkGo").disabled = $("#mkClear").disabled = true; $("#pvState").textContent = "sending";
     let k = 0;
     try {
       show(k);
@@ -1182,19 +1378,21 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       const meta = await api("/api/metadata", { name, symbol, image, problem: p.id32 });
       rec.uri = meta.uri; receipts.save(rec); show(++k);
       const t = await api("/api/tx/commit", { wallet: w, hash: h, problem: p.id32, name, symbol, uri: meta.uri });
-      rec.commit = t.commit; rec.revealBy = t.revealBy;
+      rec.commit = t.commit;
       rec.signature = await signSend(t.transaction); receipts.save(rec); drawMine(); show(++k);
       await landed(rec.signature); show(++k);
       await reveal(rec); show(++k);
       $("#pvState").textContent = "committed";
     } catch (err) {
-      show(k, (err?.message || String(err)) + (k >= 1 ? " Your receipt is saved: you can retry from my_commits.db." : ""));
+      show(k, (err?.message || String(err)) + (k >= 3 ? " Your receipt is saved: reveal the proof from my_commits.db." : k >= 1 ? " Nothing was sent. You can press commit again." : ""));
       $("#pvState").textContent = "stopped";
-    } finally { sending = false; $("#mkGo").disabled = false; drawMine(); refreshChain(); }
+    } finally { sending = false; $("#mkGo").disabled = $("#mkClear").disabled = false; drawMine(); refreshChain(true); }
   });
-  mk.addEventListener("reset", () => {
+  mk.addEventListener("reset", (e) => {
+    if (sending) { e.preventDefault(); return; } // a commit is on its way: its receipt and progress stay in sight
+    draft++; picked = null; opts = []; closeOpts();
     proof = proofText = salt = imgFile = null; proofName = ""; if (imgUrl) URL.revokeObjectURL(imgUrl); imgUrl = null;
-    $("#mkFileName").textContent = "No file yet. The file stays in your browser."; $("#mkImgName").textContent = "PNG, JPEG or WebP, square looks best.";
+    $("#mkFileName").textContent = "No file yet. The file stays in your browser."; $("#mkImgName").textContent = "PNG, JPEG or WebP up to 400 KB, square looks best.";
     $("#mkDrop").className = $("#mkImgDrop").className = "drop"; $("#mkChecks").innerHTML = "";
     $("#mkOut").innerHTML = "<b>waiting</b>Add a proof file and your wallet: the commit hash appears here."; $("#pvState").textContent = "draft";
     setTimeout(() => { if (wallet.key) $("#mkWallet").value = wallet.key; preview(); });
@@ -1220,6 +1418,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   };
   // the clock is done, but launch opens a little later (3 minutes): an objection sent in the last second must reach the chain first
   const opensIn = (p) => (!p.clock || p.clock.paused ? 0 : Math.max(0, (p.clock.launchIn ?? 0) - Math.floor((Date.now() - fetchedAt) / 1000)));
+  const behind = (p) => (p.clock?.earlier ?? 0) > 0; // an earlier commit is still being checked: it would take the problem
+  const canObject = (p) => p.status === "claimed" && (p.clock.paused || clock(p) > 0);
   const held = (p) => !p.clock?.paused && (p.clock?.objections ?? 0) > 0;
   const mmss = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
   const coinList = () => {
@@ -1228,29 +1428,31 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       .map((q) => ({ state: "check", key: q.commit, name: q.name, symbol: q.symbol, uri: q.uri, problem: q.problem, author: q.wallet }));
     for (const p of chain.problems) {
       if (p.status !== "claimed" && p.status !== "launched") continue;
-      out.push({ state: p.status === "launched" ? "live" : "48h", key: p.id32, p, name: p.claim.name, symbol: p.claim.symbol, uri: p.claim.uri, problem: p.id32, author: p.claim.author, mint: p.mint });
+      out.push({ state: p.status === "launched" ? "live" : "review", key: p.id32, p, name: p.claim.name, symbol: p.claim.symbol, uri: p.claim.uri, problem: p.id32, author: p.claim.author, mint: p.mint });
     }
     return out;
   };
   const coinCard = (c, i) => {
     let st = "checking", body = "", act = "";
-    if (c.state === "48h") {
+    if (c.state === "review") {
       const left = clock(c.p);
-      st = c.p.clock.paused ? "objection: clock paused" : held(c.p) ? "objection: being decided" : left > 0 ? "60 minutes of objections" : opensIn(c.p) ? "launch opens in a moment" : "ready to launch";
-      body = `<dt>clock</dt><dd data-clock="${c.p.id32}">${c.p.clock.paused ? mmss(left) + " left, paused" : left > 0 ? mmss(left) + " left" : opensIn(c.p) ? "launch in " + mmss(opensIn(c.p)) : "done"}</dd>`;
+      st = c.p.clock.paused ? "objection: clock paused" : held(c.p) ? "objection: being decided" : behind(c.p) && !left ? "waiting for an earlier commit" : left > 0 ? "60 minutes of objections" : opensIn(c.p) ? "launch opens in a moment" : "ready to launch";
+      body = `<dt>clock</dt><dd data-clock="${c.p.id32}">${c.p.clock.paused ? mmss(left) + " left, paused" : left > 0 ? mmss(left) + " left" + "" : opensIn(c.p) ? "launch in " + mmss(opensIn(c.p)) : "done"}</dd>`
+        + `<dt>proof</dt><dd><button class="lk" type="button" data-object="${c.p.id32}">read it${canObject(c.p) ? ", or object" : ""}${c.p.clock.objections ? ` · ${c.p.clock.objections} open` : ""}</button></dd>`;
       const l = launching.get(c.p.id32);
-      act = !c.p.clock.paused && !held(c.p) && left === 0 && !opensIn(c.p) ? `<button class="btn" type="button" data-launch="${c.p.id32}"${l?.busy ? " disabled" : ""}>launch the coin ›</button><small data-lmsg="${c.p.id32}">${esc(l?.msg ?? "Anyone can send the launch; the coin always goes to the author.")}</small>` : "";
+      act = !c.p.clock.paused && !held(c.p) && !behind(c.p) && left === 0 && !opensIn(c.p) ? `<button class="btn" type="button" data-launch="${c.p.id32}"${l?.busy ? " disabled" : ""}>launch the coin ›</button><small data-lmsg="${c.p.id32}">${esc(l?.msg ?? "Anyone can send the launch; the coin always goes to the author.")}</small>` : "";
     } else if (c.state === "live") {
       st = "live";
       const v = coins.get(c.p.id32), l = launching.get("fee:" + c.p.id32);
-      body = `<dt>coin</dt><dd><a href="https://solscan.io/token/${c.mint}" target="_blank" rel="noopener">${short(c.mint)}</a></dd>`
+      body = `<dt>coin</dt><dd><a href="${scan("token/" + c.mint)}" target="_blank" rel="noopener">${short(c.mint)}</a></dd>`
+        + `<dt>proof</dt><dd><button class="lk" type="button" data-object="${c.p.id32}">read it</button></dd>`
         + (v ? `<dt>curve</dt><dd>${v.migrated ? "migrated to Meteora DAMM v2" : `${sol(v.solInCurve)} SOL in, ${v.migrationProgress ? "migrating" : "bonding"}`}</dd>` : "");
       if (v && wallet.key && wallet.key === v.creator) {
         const has = v.creatorFees.lamports !== "0" || v.creatorFees.tokens !== "0";
         body += `<dt>your fees</dt><dd>${sol(v.creatorFees.lamports)} SOL</dd>`;
         act = `${has ? `<button class="btn" type="button" data-fee="${c.p.id32}"${l?.busy ? " disabled" : ""}>claim fees ›</button>` : ""}<small data-fmsg="${c.p.id32}">${esc(l?.msg ?? (has ? "The creator share of every trade on the curve, paid to your wallet in SOL." : "Nothing to claim yet."))}</small>`;
       }
-    } else body = `<dt>proof</dt><dd><a href="${API}/api/reveals/${c.key}" target="_blank" rel="noopener">revealed, under check</a></dd>`;
+    } else body = `<dt>proof</dt><dd><button class="lk" type="button" data-proof="${c.key}">revealed, under check</button></dd>`;
     picture(c.uri, c.key);
     return `<article class="cc" style="--i:${i}"><div class="top"><div class="pic" data-pic="${c.key}">${esc((c.symbol || "?").slice(0, 4))}</div><div><h4>${esc(c.name || "Unnamed coin")}</h4><div class="tk">$${esc(c.symbol || "—")}</div></div></div>
       <span class="st ${st === "ready to launch" ? "ready" : c.state === "live" ? "live" : ""}">${st}</span>
@@ -1271,7 +1473,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     let flip = false;
     $$("[data-clock]").forEach((el) => {
       const p = chain.problems.find((x) => x.id32 === el.dataset.clock); if (!p || p.clock?.paused) return;
-      const left = clock(p); const wait = opensIn(p); el.textContent = left > 0 ? mmss(left) + " left" : wait ? "launch in " + mmss(wait) : "done"; if (!left && !wait && !held(p) && !$(`[data-launch="${p.id32}"]`)) flip = true;
+      const left = clock(p); const wait = opensIn(p); el.textContent = left > 0 ? mmss(left) + " left" : wait ? "launch in " + mmss(wait) : "done"; if (!left && !wait && !held(p) && !behind(p) && !$(`[data-launch="${p.id32}"]`)) flip = true;
     });
     if (flip) drawCoins();
   }, 1000);
@@ -1307,24 +1509,35 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   });
 
   // ---------- my_commits.db: receipts from this browser, with their state on chain
+  // The chain is asked about every receipt: a receipt file is saved before the wallet signs, so by itself it knows neither
+  // whether the commit landed nor when. The 30 minutes to reveal run from the commit's own time on chain.
+  const onChain = new Map(); // commit hash → GET /api/commits
+  async function askMine() {
+    if (!chainLive()) return;
+    const mine = receipts.all().filter((r) => r.program === chain.programId).slice(0, 12);
+    await Promise.all(mine.map(async (r) => { try { onChain.set(r.hash, await api(`/api/commits/${r.wallet}/${r.hash}`)); } catch { /* keep what we knew */ } }));
+    drawMine();
+  }
   const drawMine = () => {
     const box = $("#mine"); box.hidden = !chainLive(); if (box.hidden) return;
     const now = chain.now + Math.floor((Date.now() - fetchedAt) / 1000);
     const list = receipts.all().filter((r) => r.program === chain.programId);
     $("#mineEmpty").hidden = !!list.length;
     $("#mineRows").innerHTML = list.map((r) => {
-      const p = chain.problems.find((x) => x.id32 === r.problem);
-      const mine = p?.claim?.commit === r.hash; // the problem stores the winning commit hash
-      const inQueue = queue.some((q) => q.commit === r.commit);
-      const late = r.revealBy && now > r.revealBy;
-      const [head, sub] = mine ? (p.status === "launched" ? ["launched", "your coin is live"] : ["you hold the problem", p.clock?.paused ? "an objection paused the clock" : "60 minutes of objections run"])
-        : p?.status === "launched" || p?.status === "closed" ? [`problem ${p.status}`, "another commit got it"]
-        : r.revealed ? [inQueue ? "under check" : "checked", inQueue ? "the checkers are running Lean on it" : "no claim from this commit"]
-        : !r.signature ? ["not sent", "the commit never reached the chain"]
-        : late ? ["reveal window passed", "the commit has dropped out"] : ["not revealed", "reveal it within 2 hours of the commit"];
-      const canReveal = !r.revealed && r.signature && !late;
+      const p = chain.problems.find((x) => x.id32 === r.problem), c = onChain.get(r.hash); // c: this commit as the chain holds it
+      const sent = c ? c.onChain : !!r.signature, revealed = c?.onChain ? c.revealed : r.revealed;
+      const by = c?.revealBy ?? r.revealBy, late = !revealed && by && now > by;
+      const [head, sub] = !sent ? (r.signature ? ["on its way", "the chain does not show it yet"] : ["not sent", "the commit never reached the chain"])
+        : c?.withdrawn ? ["withdrawn", "two mathematicians upheld an objection" + (c.decisions[0] ? ": " + c.decisions[0].reason : "")]
+        : c?.holds ? (p?.status === "launched" ? ["launched", "your coin is live"] : ["you hold the problem", p?.clock?.paused ? "an objection paused the clock" : "60 minutes of objections run"])
+        : c?.rejections >= 2 ? ["not accepted", "two checkers ran it and it did not pass"]
+        : p?.status === "launched" ? ["problem launched", "another commit got it"] : p?.status === "closed" ? ["problem closed", "the mathematicians closed it"]
+        : c?.inQueue ? ["under check", c.passed ? "next in line: the problem comes back to you" : "the checkers are running Lean on it"]
+        : revealed ? ["next in line", "an earlier commit holds the problem; yours counts if that one drops out"]
+        : late ? ["reveal window passed", "the commit has dropped out"] : ["not revealed", by ? `reveal it within ${Math.max(1, Math.ceil((by - now) / 60))} min` : "reveal it within 30 minutes of the commit"];
+      const canReveal = !revealed && sent && !late;
       return `<div class="mrow"><div><h4>${esc(r.name || "Unnamed")} · $${esc(r.symbol || "—")}</h4><div class="h">${esc(r.problemLabel || label(r.problem))} · ${esc(r.hash)}</div></div>
-        <div class="s"><b>${head}</b>${sub}</div>
+        <div class="s"><b>${head}</b>${esc(sub)}${c?.log ? `<details class="whole"><summary>what the checker said</summary><pre>${esc(c.log)}</pre></details>` : ""}</div>
         <div class="acts">${canReveal ? `<button class="btn" type="button" data-rv="${r.hash}">reveal</button>` : ""}<button class="btn o" type="button" data-rd="${r.hash}">receipt</button><button class="btn o" type="button" data-rx="${r.hash}">forget</button></div></div>`;
     }).join("");
   };
@@ -1341,7 +1554,11 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     try {
       const r = JSON.parse(await f.text());
       if (r.kind !== "eureka-commit-receipt" || !/^[0-9a-f]{64}$/.test(r.hash) || !/^[0-9a-f]{64}$/.test(r.salt) || typeof r.proof !== "string" || !B58.test(r.wallet)) throw new Error();
-      receipts.save(r); drawMine();
+      const enc = new TextEncoder(), own = hex(await crypto.subtle.digest("SHA-256", new Uint8Array([...enc.encode(r.proof), ...enc.encode(r.wallet), ...Uint8Array.from(r.salt.match(/../g), (h) => parseInt(h, 16))])));
+      if (own !== r.hash) { alert("This receipt is damaged: its proof, wallet and salt do not give its commit."); return; }
+      // the file was saved before the wallet signed; whatever this browser has learned about the commit since then stays
+      const had = receipts.all().find((x) => x.hash === r.hash) ?? {};
+      receipts.save({ ...r, ...Object.fromEntries(Object.entries(had).filter(([, v]) => v !== undefined && v !== null)) }); drawMine(); await askMine();
     } catch { alert("This is not a Eureka receipt file."); }
   });
 
@@ -1413,11 +1630,11 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       if (!chainLive()) { box.textContent = "The launchpad server is up, but the program is not set up on chain yet. You can prepare a commit here and keep the salt."; box.classList.remove("live"); }
       else {
         const live = s.problems.filter((p) => p.status === "launched").length;
-        box.textContent = `Live on Solana. ${s.listCount.toLocaleString("en-US")} open problems, ${s.problems.length} with commits on chain, ${live} ${live === 1 ? "coin" : "coins"} live. Commits are sent from your wallet; the proof is revealed once the commit lands.`
+        box.textContent = (testNet() ? `Test run on Solana ${s.network}: coins here are not real and worth nothing. Set your wallet to ${s.network} too. ` : s.network ? "Live on Solana. " : "") + `${s.listCount.toLocaleString("en-US")} open problems, ${s.problems.length} with commits on chain, ${live} ${live === 1 ? "coin" : "coins"} live. Commits are sent from your wallet; the proof is revealed once the commit lands.`
           + (s.config.listSynced ? "" : " The list is being updated on chain right now: a problem nobody has committed to yet can be picked again in a few minutes.");
         box.classList.add("live");
         if (picked && !picked.mint) mintOf(picked.id32).then((m) => { if (picked && m) { picked.mint = m; preview(); } });
-        $("#mkOutNote").textContent = "sha256(proof file ‖ wallet ‖ salt). Only this hash goes on chain first; the proof is revealed after the commit lands. A receipt with the salt and the proof is saved for you.";
+        $("#mkOutNote").textContent = "sha256(proof file ‖ wallet ‖ salt). Only this hash goes on chain first; the proof is revealed after the commit lands, within 30 minutes. A receipt with the salt and the proof is saved for you.";
         $(".soon")?.remove();
       }
     } catch (e) {
@@ -1425,10 +1642,78 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       box.textContent = "The launchpad server is not answering right now. You can still prepare a commit; nothing is sent.";
       box.classList.remove("live");
     }
-    onWallet(); preview(); drawRows();
+    onWallet(); preview(); drawRows(); drawReview(); askMine();
+    const live = chainLive() && !testNet() ? chain.problems.filter((p) => p.status === "launched").length : 0;
+    $("#footState").textContent = live ? "live on Solana" : testNet() && chainLive() ? `pre-launch, test run on ${chain.network}` : "pre-launch";
+    if (live !== tickLive) { tickLive = live; drawTick([live ? `<b>${live} theorem ${live === 1 ? "coin" : "coins"} live</b>` : "pre-launch", ...(live ? [] : ["<b>nothing has been launched yet</b>"])]); }
   }
+  let tickLive = 0;
+  // ---------- under review: the claims whose hour runs now, their objections, and the form to object
+  const drawReview = () => {
+    const now = chainLive() ? chain.problems.filter((p) => p.status === "claimed") : [];
+    $("#rvCount").textContent = String(now.length); $("#rvEmpty").hidden = now.length > 0;
+    $("#rvRows").innerHTML = now.map((p) => `<div class="mrow"><div><h4>${esc(label(p.id32))}</h4><div class="h">${esc(p.claim.name)} · $${esc(p.claim.symbol)} · by ${short(p.claim.author)}</div></div>
+      <div class="s"><b data-clock="${p.id32}">${p.clock.paused ? mmss(clock(p)) + " left, paused" : clock(p) > 0 ? mmss(clock(p)) + " left" : opensIn(p) ? "launch in " + mmss(opensIn(p)) : "done"}</b>${p.clock.objections ? `${p.clock.objections} open ${p.clock.objections === 1 ? "objection" : "objections"}` : "no open objections"}</div>
+      <div class="acts"><button class="btn" type="button" data-object="${p.id32}">${canObject(p) ? "read the proof, object ›" : "read the proof ›"}</button></div></div>`).join("");
+  };
+  const od = $("#od"); document.body.append(od);
+  let odId = null;
+  const HINTS = { already_proved: "Where and when it was proved. Put the link below.", wrong_statement: "Where the Lean statement differs from the problem.", not_authors: "Where the proof was taken from. Put the link below." };
+  const WHY = { already_proved: "already proved", wrong_statement: "wrong statement", not_authors: "not the author's" };
+  const VOTED = { reject: "rejected", reopen: "upheld, the problem opens again", close: "upheld, the problem closes" };
+  const STATE = { open: "waiting for an answer", rejected: "rejected", upheld: "upheld", over: "the claim is gone" };
+  const day = (t) => new Date(t * 1000).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const readProof = async (address, box) => {
+    box.innerHTML = '<span class="note">loading the proof…</span>';
+    try {
+      const r = await api(`/api/reveals/${encodeURIComponent(address)}`);
+      box.innerHTML = `<details class="whole"${r.proof.length < 6000 ? " open" : ""}><summary>the proof, ${r.proof.split("\n").length} lines, revealed ${day(r.revealedAt)}</summary><pre id="odPre">${esc(r.proof)}</pre></details>`;
+    } catch (e) { box.innerHTML = `<span class="note">The proof could not be loaded right now (${esc(e.message)}).</span>`; }
+  };
+  async function drawObjections(id) {
+    try {
+      const { objections } = await api(`/api/objections?problem=${id}`); if (odId !== id) return;
+      $("#odList").innerHTML = objections.length ? `<p class="lh2">objections</p>` + objections.map((o) => `<div class="obj"><p><b>${esc(WHY[o.reason] ?? o.reason)}</b> · ${day(o.at)} · ${STATE[o.status] ?? o.status}</p><p>${esc(o.text)}</p>`
+        + (o.links.length ? `<p>${o.links.map((l) => `<a href="${esc(l)}" target="_blank" rel="noopener noreferrer nofollow">${esc(l)}</a>`).join("<br>")}</p>` : "")
+        + (o.decision ? o.decision.votes.map((v) => `<p class="ans">mathematician ${short(v.by)}: ${VOTED[v.vote]}. ${esc(v.reason)}</p>`).join("") : "") + "</div>").join("") : "";
+    } catch { /* the form still works */ }
+  }
+  function openObjection(id) {
+    const p = chain?.problems.find((x) => x.id32 === id); if (!p?.claim) return;
+    odId = id; const can = canObject(p);
+    $("#odTitle").textContent = label(id); $("#odMeta").textContent = `${p.claim.name} · $${p.claim.symbol} · by ${p.claim.author} · proved ${p.claim.side === "true" ? "true" : "false"}`;
+    $("#odForm").hidden = !can; $("#odMsg").textContent = can ? "" : "The time for objections to this claim is over."; $("#odList").innerHTML = "";
+    $("#odHint").textContent = HINTS[$("#odReason").value];
+    readProof(p.claim.address, $("#odProof")); drawObjections(id);
+    if (!od.open) od.showModal();
+  }
+  $("#odReason").addEventListener("change", () => { $("#odHint").textContent = HINTS[$("#odReason").value]; });
+  $("#odClose").addEventListener("click", () => od.close());
+  od.addEventListener("click", (e) => { if (e.target === od) od.close(); });
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-object]"); if (o) return openObjection(o.dataset.object);
+    const q = e.target.closest("[data-proof]"); if (!q) return;
+    const c = queue.find((x) => x.commit === q.dataset.proof); odId = null;
+    $("#odTitle").textContent = c ? label(c.problem) : "Proof"; $("#odMeta").textContent = c ? `${c.name} · $${c.symbol} · by ${c.wallet}` : ""; $("#odList").innerHTML = ""; $("#odForm").hidden = true;
+    $("#odMsg").textContent = "Under check. Objections open when it passes."; readProof(q.dataset.proof, $("#odProof")); if (!od.open) od.showModal();
+  });
+  $("#odForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const id = odId, links = $("#odLinks").value.split(/[\s,]+/).filter(Boolean), say = (t) => { $("#odMsg").textContent = t; };
+    if ($("#odText").value.trim().length < 20) return say("Say a little more: 20 characters at least.");
+    if (links.length > 5 || links.some((l) => !/^https:\/\/\S{3,300}$/.test(l))) return say("Links: up to 5, each starting with https://");
+    $("#odSend").disabled = true; say("Sending…");
+    try {
+      await api("/api/objections", { problem: id, reason: $("#odReason").value, text: $("#odText").value.trim(), links, contact: $("#odContact").value.trim() });
+      $("#odForm").reset(); $("#odHint").textContent = HINTS[$("#odReason").value];
+      const p = chain.problems.find((x) => x.id32 === id);
+      say(!p?.clock?.paused && (p?.clock?.rejectedRounds ?? 0) >= 3 ? "Taken. Three objections to this claim were rejected already, so a mathematician pauses the clock by hand." : "Taken. The clock stops on chain within seconds, until two of the three mathematicians answer it.");
+      drawObjections(id); refreshChain(true);
+    } catch (err) { say(err.message); }
+    finally { $("#odSend").disabled = false; }
+  });
   refreshChain();
-  setInterval(() => { if (API && !document.hidden && ($('[data-view="launch"]').classList.contains("on") || $('[data-view="problems"]').classList.contains("on"))) refreshChain(); }, 10000);
+  setInterval(() => { if (API && !document.hidden && ($('[data-view="launch"]').classList.contains("on") || $('[data-view="steps"]').classList.contains("on") || $('[data-view="problems"]').classList.contains("on"))) refreshChain(); }, 10000);
 
   // ---------- problems: search, filters, one problem at a time in a window
   const plQ = $("#plQ"), plArea = $("#plArea"), plSrc = $("#plSrc"), plStatus = $("#plStatus");
@@ -1441,7 +1726,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     const hits = search(plQ.value, Infinity, (x) => (!area || x.areas.includes(area)) && (!src || srcOf(x.id) === src)
       && (!st || (st === "taken") === chainById.has(x.id)));
     $("#plRows").innerHTML = hits.slice(0, plShown).map((x) => `<div class="prow" tabindex="0" role="button" data-open="${esc(x.id)}" aria-label="${esc(x.t)}">
-      <h4>${esc(x.t)}</h4>${x.q ? `<p>${esc(x.q)}</p>` : ""}
+      <h4>${esc(x.t)}${x.name ? `<span class="aka">${esc(x.name)}</span>` : ""}</h4>${x.q ? `<p>${esc(x.q)}</p>` : ""}
       <div class="tags"><span class="tag">${esc(tag(x.id))}</span>${x.areas.slice(0, 2).map((a) => `<span class="tag">${esc(a)}</span>`).join("")}${statusTag(chainById.get(x.id)?.status)}</div>
       <span class="btn o go" aria-hidden="true">statement ›</span></div>`).join("") || '<p class="empty">Nothing matches. Try fewer words, or another area.</p>';
     $("#plShown").textContent = `${Math.min(plShown, hits.length).toLocaleString("en-US")} of ${hits.length.toLocaleString("en-US")} shown`;
@@ -1465,7 +1750,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     pdId = id;
     const fc = it.src && LIST.commit ? `https://github.com/google-deepmind/formal-conjectures/blob/${LIST.commit}/FormalConjectures/${it.src}` : "";
     $("#pdFile").textContent = `${id}.lean`;
-    $("#pdTitle").textContent = it.t;
+    $("#pdTitle").innerHTML = esc(it.t) + (it.name ? `<span class="aka">${esc(it.name)}</span>` : "");
     $("#pdMeta").textContent = [tag(id), ...it.areas].join(" · ");
     $("#pdQ").textContent = it.q || "";
     const st = chainById.get(id)?.status;
@@ -1527,7 +1812,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
         <div class="bar"><i data-w="${Math.round((year - p.yrs) / oldest * 100)}"></i></div></div>
       <div class="foot"><span>${esc(p.who)}</span><span>${p.yrs}</span></div></a>`).join("");
     watch($('[data-view="problems"]'));
-    $("#listState").textContent = `${LIST.count.toLocaleString("en-US")} open problems, each with two exact Lean statements: one says it is true, one says it is false. Prove either.`;
+    $("#listState").textContent = `${LIST.count.toLocaleString("en-US")} open problems, each with two exact Lean statements: one says it is true, one says it is false. Prove either.${LIST.checked ? ` Compared with Formal Conjectures every day, last on ${new Date(LIST.checked).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.` : ""}`;
     drawHome(); drawRows();
   }).catch(() => { $("#listState").textContent = "The list could not be loaded right now. Try again in a minute."; });
 

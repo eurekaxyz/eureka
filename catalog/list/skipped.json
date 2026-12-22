@@ -180,16 +180,6 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
-  "file": "FormalConjectures/ErdosProblems/1017.lean",
-  "theorem": "erdos_1017.lower_bound",
-  "why": "the statement needs a value to find (another `sorry`), not yes or no"
- },
- {
-  "file": "FormalConjectures/ErdosProblems/1017.lean",
-  "theorem": "erdos_1017.upper_bound",
-  "why": "the statement needs a value to find (another `sorry`), not yes or no"
- },
- {
   "file": "FormalConjectures/ErdosProblems/1038.lean",
   "theorem": "erdos_1038.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -267,6 +257,11 @@
  {
   "file": "FormalConjectures/ErdosProblems/1120.lean",
   "theorem": "erdos_1120",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1131.lean",
+  "theorem": "erdos_1131.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
@@ -1630,6 +1625,11 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/OEIS/5282.lean",
+  "theorem": "*",
+  "why": "imports other Formal Conjectures files"
+ },
+ {
   "file": "FormalConjectures/OEIS/53067.lean",
   "theorem": "conjecture",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -2156,11 +2156,6 @@
  },
  {
   "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean",
-  "theorem": "*",
-  "why": "uses `variable`"
- },
- {
-  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture169.lean",
   "theorem": "*",
   "why": "uses `variable`"
  },

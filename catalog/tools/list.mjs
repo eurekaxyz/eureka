@@ -69,7 +69,7 @@ export const INDEX_FIELDS = ["id", "title", "areas", "question", "source"];
 export function indexOf(list) {
   const cut = (t, n) => (t.length > n ? t.slice(0, n).replace(/\s+\S*$/, "") + "…" : t);
   return JSON.stringify({
-    root: list.root, count: list.count, built: list.built, sourceCommit: list.formal_conjectures_commit, fields: INDEX_FIELDS,
+    root: list.root, count: list.count, built: list.built, checked: list.checked, sourceCommit: list.formal_conjectures_commit, fields: INDEX_FIELDS,
     problems: list.problems.map((q) => [q.id, q.title_text ?? q.title, q.areas, cut(q.question_text ?? "", 280), q.source.split("/blob/")[1]?.split("/").slice(1).join("/") ?? ""]),
   });
 }
@@ -82,20 +82,30 @@ export function build({ all = false, dir = LIST_DIR, out = path.join(dir, "list.
   // problems that fell to an automatic tactic (backend/checker/sweep.py): the statement is not the open problem
   const weakFile = path.join(dir, "weak.json");
   const weak = fs.existsSync(weakFile) ? JSON.parse(fs.readFileSync(weakFile, "utf8")) : {};
+  // left out by hand (exclude.json): a claimed solution, or the same problem in other words. One with a commit on chain stays.
+  const left = JSON.parse(fs.readFileSync(path.join(ROOT, "exclude.json"), "utf8")).problems;
+  let onChain = [];
+  try { onChain = JSON.parse(fs.readFileSync(path.join(dir, "sync.json"), "utf8")).kept_on_chain.map((x) => x.id); } catch { /* not compared yet */ }
+  // every problem somebody has committed to (publish.sh asks the chain): its checkers need the statement, whatever the sweep or a person says later
+  try { onChain = [...new Set([...onChain, ...JSON.parse(fs.readFileSync(path.join(dir, "onchain.json"), "utf8"))])]; } catch { /* nothing on chain yet */ }
   const picked = [];
   let dropped = 0;
   for (const p of src.problems) {
     const errs = [...checkStatement(path.join(dir, p.lean.true)), ...checkStatement(path.join(dir, p.lean.false))];
     if (errs.length) { console.error(`✗ ${p.id}: ${[...new Set(errs)].join("; ")}`); dropped++; continue; }
     if (!all && !compiled[p.id]?.ok) { dropped++; continue; }
-    if (weak[p.id]?.weak) { dropped++; continue; }
+    if (weak[p.id]?.weak && !onChain.includes(p.id)) { dropped++; continue; }
+    if (left[p.id] && !onChain.includes(p.id)) { dropped++; continue; }
     picked.push(p);
   }
   picked.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }));
   const items = picked.map((p) => ({ p, ...leafOf(p, dir) }));
   const tree = merkle(items.map((x) => x.leaf));
+  // when the list was last compared with Formal Conjectures (tools/sync-fc.py); absent in a list that never was
+  let checked = null;
+  try { checked = JSON.parse(fs.readFileSync(path.join(dir, "sync.json"), "utf8")).at; } catch { /* not compared yet */ }
   const list = {
-    test_only: all, built: new Date().toISOString(), root: tree.root.toString("hex"), count: picked.length,
+    test_only: all, built: new Date().toISOString(), checked, root: tree.root.toString("hex"), count: picked.length,
     formal_conjectures_commit: src.formal_conjectures_commit, library_sha256: src.library_sha256 ?? null, swept: Object.keys(weak).length > 0,
     hashing: "leaf = sha256(0x00|id|true|false|0), node = sha256(0x01|lower|higher), id = sha256(utf8 id), statement = sha256(file bytes)",
     problems: items.map((x, i) => ({
