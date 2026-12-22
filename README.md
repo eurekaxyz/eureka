@@ -15,8 +15,8 @@ A Solana launchpad where a coin can only be launched by proving something nobody
 1. **Prove.** Pick a problem and prove one of its two Lean statements: that it is true, or that it is false.
 2. **Commit.** Your wallet sends `sha256(proof ‖ wallet ‖ salt)` to Solana. That fixes your place in line without showing the proof. You then have 2 hours to reveal it.
 3. **Check.** The proof runs in a sandbox with no network. Lean's `comparator` matches it against the listed statement, lists its axioms and replays it in the kernel. A verdict needs two of three checkers.
-4. **Review.** For 60 minutes the proof is public and anyone can object: already proved, wrong statement, not the author's. An objection stops the clock until three mathematicians from outside the team decide by majority.
-5. **Launch.** Anyone can press the button. The program creates the coin and its SOL pool on Meteora, and the author holds the creator's fees.
+4. **Review.** For 60 minutes the proof is public and anyone can object: already proved, wrong statement, not the author's. An objection stops the clock on chain by itself, until three mathematicians from outside the team decide by majority.
+5. **Launch.** It opens 3 minutes after the hour, so the last objection still counts. Anyone can press the button. The program creates the coin and its SOL pool on Meteora, and the author holds the creator's fees.
 
 One problem gets one coin, once. The mint address is derived from the program and the problem's id, so it is known before launch and nobody else can create it.
 
@@ -80,6 +80,12 @@ The starter project has the same Lean, Mathlib and definitions as the checkers. 
 
 ```bash
 node catalog/tools/list.mjs verify
+```
+
+**The site.** Run it with its API on your own machine at http://localhost:8080 (Node 22):
+
+```bash
+cd backend && npm ci && npm run dev
 ```
 
 **The program.** Build it and run the backend against it on a local validator (needs Rust, the Solana CLI and Node 22):

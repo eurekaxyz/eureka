@@ -8,6 +8,7 @@
 <meta name="eureka-program" content="">
 <meta name="eureka-x" content="https://x.com/eurekadotfun">
 <title>Eureka</title>
+<!--share--><meta name="description" content="A Solana launchpad where a coin can only be launched by proving an open math problem in Lean."><meta property="og:type" content="website"><meta property="og:site_name" content="Eureka"><meta property="og:title" content="Eureka: no proof, no coin"><meta property="og:description" content="A Solana launchpad where a coin can only be launched by proving an open math problem in Lean."><meta property="og:image" content="https://eurekadotfun.xyz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@eurekadotfun"><!--/share-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
@@ -92,19 +93,23 @@ nav.tabs svg{width:15px;height:15px;flex:none}
 .ticker div{display:inline-block;padding:7px 0;animation:marquee 38s linear infinite}
 .ticker span{padding:0 22px}.ticker b{color:var(--badge)}
 @keyframes marquee{to{transform:translateX(-50%)}}
-.wallet{position:relative;align-self:center;padding-top:6px}
-.xbtn{align-self:center;margin:6px 0 0 12px;min-height:38px;width:42px;padding:0;justify-content:center;position:relative;text-decoration:none}
-.xbtn b{font:800 15px/1 'Unbounded',sans-serif;letter-spacing:0}
+.acts{display:flex;align-items:center;gap:8px;align-self:center;flex:none;padding-top:4px}
+.wallet{position:relative}
+/* GitHub, X and the wallet: one group, one height, one type size */
+.ghbtn,.xbtn,#wBtn{min-height:34px;padding:0 13px;font-size:10.5px;letter-spacing:.08em;--notch:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.xbtn{width:34px;padding:0;letter-spacing:0}.xbtn b{font:800 12.5px/1 'Unbounded',sans-serif}
 .xbtn.soonx{cursor:default;opacity:.75}
-#wBtn{min-height:38px;padding:10px 16px;font-size:11px;letter-spacing:.1em}
-#wBtn .dot{width:8px;height:8px;background:var(--mute);flex:none}
+#wBtn .dot{width:7px;height:7px;background:var(--mute);flex:none}
 #wBtn.on .dot{background:var(--badge);box-shadow:0 0 8px var(--badge)}
 .wmenu{position:absolute;right:0;top:calc(100% + 8px);width:min(300px,calc(100vw - 32px));background:var(--win);border:2px solid var(--edge);box-shadow:5px 5px 0 #01060d;padding:12px;display:grid;gap:8px;z-index:40}
 [hidden]{display:none!important}
 .wmenu p{font-size:12.5px;color:var(--dim);line-height:1.6}
 .wmenu p b{display:block;color:var(--ink);word-break:break-all;font-weight:700;margin-top:2px}
 .wmenu .btn{width:100%;min-height:38px;padding:10px 14px;font-size:11px}
-@media(max-width:760px){header{gap:0}.xbtn{order:2;margin:0 8px 10px auto}.wallet{order:2;margin-inline-start:0;padding:0 0 10px}nav.tabs{order:3}nav.tabs{margin-inline-start:0;width:100%}nav.tabs a{font-size:13px;padding:8px 12px 6px}.logo .px{font-size:20.4px}}
+/* between a phone and a wide screen: smaller tabs, then the tabs on a row of their own */
+@media(max-width:1420px){header{column-gap:16px}nav.tabs{gap:4px}nav.tabs a{font-size:13px;padding:9px 11px 7px;gap:6px}nav.tabs svg{width:13px;height:13px}}
+@media(max-width:1180px){.acts{margin-inline-start:auto}nav.tabs{order:3;width:100%;margin-inline-start:0}}
+@media(max-width:760px){header{gap:0}.acts{width:100%;padding:0 0 4px}.wallet{order:-1;flex:1}#wBtn{width:100%}.wmenu{right:auto;left:0}nav.tabs{margin-inline-start:0;width:100%}nav.tabs a{font-size:13px;padding:8px 12px 6px}.logo .px{font-size:20.4px}}
 </style>
 <header>
   <a class="logo" href="#" aria-label="Eureka home">
@@ -118,10 +123,13 @@ nav.tabs svg{width:15px;height:15px;flex:none}
     <a href="#example"><svg data-icon="flag"></svg>EXAMPLE</a>
     <a href="docs.html"><svg data-icon="book"></svg>DOCS</a>
   </nav>
-  <a class="btn o xbtn" href="#" aria-label="Eureka on X"><b aria-hidden="true">X</b></a>
-  <div class="wallet">
-    <button class="btn o" id="wBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="wMenu"><i class="dot" aria-hidden="true"></i><span id="wLabel">connect wallet</span></button>
-    <div class="wmenu" id="wMenu" hidden></div>
+  <div class="acts">
+    <a class="btn o ghbtn" href="https://github.com/eurekaxyz/eureka" target="_blank" rel="noopener" aria-label="Eureka's code on GitHub" title="Code on GitHub">GitHub</a>
+    <a class="btn o xbtn" href="#" aria-label="Eureka on X"><b aria-hidden="true">X</b></a>
+    <div class="wallet">
+      <button class="btn o" id="wBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="wMenu"><i class="dot" aria-hidden="true"></i><span id="wLabel">connect wallet</span></button>
+      <div class="wmenu" id="wMenu" hidden></div>
+    </div>
   </div>
 </header>
 <div class="ticker" aria-label="Pre-launch: nothing has been launched yet"><div id="tick"></div></div>
@@ -454,7 +462,7 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
     <p class="pdmeta" id="pdMeta"></p>
     <p class="pdq" id="pdQ"></p>
     <div id="pdLean"></div>
-    <div class="btns"><button class="btn" type="button" id="pdProve">prove it ›</button><span id="pdLinks" class="pdlinks"></span></div>
+    <div class="btns"><button class="btn" type="button" id="pdProve">prove it ›</button><button class="btn o" type="button" id="pdCopy" hidden>copy link</button><a class="btn o" id="pdPost" target="_blank" rel="noopener" hidden>post on X</a><span id="pdLinks" class="pdlinks"></span></div>
   </div>
 </dialog>
 </section>
@@ -508,7 +516,7 @@ a.card{text-decoration:none;color:inherit;transition:transform .35s var(--ease)}
   <div class="win" style="--i:1"><div class="tb"><span>reason_2</span></div><div class="body"><h3>Wrong statement</h3>The Lean statement does not say what the problem says.</div></div>
   <div class="win" style="--i:2"><div class="tb"><span>reason_3</span></div><div class="body"><h3>Not the author's</h3>The proof was taken from someone else.</div></div>
 </div>
-<div class="win"><div class="tb"><span>under_review</span><span>0</span></div><p class="txt">Any objection pauses the clock until it is answered. Three mathematicians decide by majority; the decision and its reason are public. If they uphold it, the claim is withdrawn and there is no coin; if the statement itself is wrong, the problem is closed for good. Nothing is under review: no proof has been submitted yet.</p></div>
+<div class="win"><div class="tb"><span>under_review</span><span>0</span></div><p class="txt">Any objection pauses the clock on chain by itself, until it is answered. Three mathematicians decide by majority; the decision and its reason are public. If they uphold it, the claim is withdrawn and there is no coin; if the statement itself is wrong, the problem is closed for good. Nothing is under review: no proof has been submitted yet.</p></div>
 <div class="win head" id="part-verify"><div class="lab">step_3 · verify.txt</div><h2 class="px enter">3. Verify it yourself</h2><p>Two things never need to be taken on trust: whether the proof is right, and which coin is the real one.</p></div>
 <div class="two rise">
   <div class="win" style="--i:0"><div class="tb"><span>the_proof</span></div><div class="body">
@@ -755,7 +763,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     for (let i = rest.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [rest[i], rest[k]] = [rest[k], rest[i]]; }
     const tiles = [...fam.map((f) => ({ id: f.id, cls: "fam", t: f.t, cap: `<b>${year - f.yrs} years open</b>${esc(tag(f.id))}` })),
       ...rest.slice(0, 12 - fam.length).map((x) => ({ id: x.id, cls: "", t: x.t, cap: `<b>${esc(x.areas[0] || "open")}</b>${esc(tag(x.id))}` }))];
-    $("#smap").innerHTML = tiles.map((t, i) => `<a class="tile ${t.cls}" href="${CLEAN ? "/" : "#"}problems" data-open="${esc(t.id)}" style="--d:${(i * .35).toFixed(2)}s"><span class="no">${esc(tag(t.id))}</span><span class="t">${esc(t.t)}</span><span class="cap">${t.cap}</span></a>`).join("");
+    $("#smap").innerHTML = tiles.map((t, i) => `<a class="tile ${t.cls}" href="${CLEAN ? "/problems/" + esc(t.id) : "#problems"}" data-open="${esc(t.id)}" style="--d:${(i * .35).toFixed(2)}s"><span class="no">${esc(tag(t.id))}</span><span class="t">${esc(t.t)}</span><span class="cap">${t.cap}</span></a>`).join("");
     $("#homeCount").textContent = `${LIST.count.toLocaleString("en-US")} unsolved`;
   };
   // pixel icons for the three rule windows, 12 x 12
@@ -1210,6 +1218,9 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     if (!p.clock) return 0;
     return p.clock.paused ? p.clock.secondsLeft : Math.max(0, p.clock.secondsLeft - Math.floor((Date.now() - fetchedAt) / 1000));
   };
+  // the clock is done, but launch opens a little later (3 minutes): an objection sent in the last second must reach the chain first
+  const opensIn = (p) => (!p.clock || p.clock.paused ? 0 : Math.max(0, (p.clock.launchIn ?? 0) - Math.floor((Date.now() - fetchedAt) / 1000)));
+  const held = (p) => !p.clock?.paused && (p.clock?.objections ?? 0) > 0;
   const mmss = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
   const coinList = () => {
     if (!chainLive()) return [];
@@ -1225,10 +1236,10 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     let st = "checking", body = "", act = "";
     if (c.state === "48h") {
       const left = clock(c.p);
-      st = c.p.clock.paused ? "objection: clock paused" : left > 0 ? "60 minutes of objections" : "ready to launch";
-      body = `<dt>clock</dt><dd data-clock="${c.p.id32}">${c.p.clock.paused ? mmss(left) + " left, paused" : left > 0 ? mmss(left) + " left" : "done"}</dd>`;
+      st = c.p.clock.paused ? "objection: clock paused" : held(c.p) ? "objection: being decided" : left > 0 ? "60 minutes of objections" : opensIn(c.p) ? "launch opens in a moment" : "ready to launch";
+      body = `<dt>clock</dt><dd data-clock="${c.p.id32}">${c.p.clock.paused ? mmss(left) + " left, paused" : left > 0 ? mmss(left) + " left" : opensIn(c.p) ? "launch in " + mmss(opensIn(c.p)) : "done"}</dd>`;
       const l = launching.get(c.p.id32);
-      act = !c.p.clock.paused && left === 0 ? `<button class="btn" type="button" data-launch="${c.p.id32}"${l?.busy ? " disabled" : ""}>launch the coin ›</button><small data-lmsg="${c.p.id32}">${esc(l?.msg ?? "Anyone can send the launch; the coin always goes to the author.")}</small>` : "";
+      act = !c.p.clock.paused && !held(c.p) && left === 0 && !opensIn(c.p) ? `<button class="btn" type="button" data-launch="${c.p.id32}"${l?.busy ? " disabled" : ""}>launch the coin ›</button><small data-lmsg="${c.p.id32}">${esc(l?.msg ?? "Anyone can send the launch; the coin always goes to the author.")}</small>` : "";
     } else if (c.state === "live") {
       st = "live";
       const v = coins.get(c.p.id32), l = launching.get("fee:" + c.p.id32);
@@ -1260,7 +1271,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     let flip = false;
     $$("[data-clock]").forEach((el) => {
       const p = chain.problems.find((x) => x.id32 === el.dataset.clock); if (!p || p.clock?.paused) return;
-      const left = clock(p); el.textContent = left > 0 ? mmss(left) + " left" : "done"; if (!left && !$(`[data-launch="${p.id32}"]`)) flip = true;
+      const left = clock(p); const wait = opensIn(p); el.textContent = left > 0 ? mmss(left) + " left" : wait ? "launch in " + mmss(wait) : "done"; if (!left && !wait && !held(p) && !$(`[data-launch="${p.id32}"]`)) flip = true;
     });
     if (flip) drawCoins();
   }, 1000);
@@ -1461,6 +1472,13 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     $("#pdLean").innerHTML = (st ? `<p>${statusTag(st)}</p>` : "") + (API ? '<p class="note">loading the Lean statements…</p>'
       : `<p class="note">The exact Lean files (true and false) come from the launchpad server once it is live.${fc ? " The original statement is in Formal Conjectures, linked below." : ""}</p>`);
     $("#pdLinks").innerHTML = fc ? `<a href="${esc(fc)}" target="_blank" rel="noopener">original in Formal Conjectures ↗</a>` : "";
+    if (CLEAN) {
+      // the problem's own address: opening adds it, closing goes back to where it was opened from
+      if (location.pathname !== "/problems/" + id) { history.pushState({ over: true }, "", "/problems/" + id); }
+      const link = location.origin + "/problems/" + id;
+      $("#pdCopy").hidden = $("#pdPost").hidden = false; $("#pdCopy").textContent = "copy link"; $("#pdCopy").dataset.link = link;
+      $("#pdPost").href = "https://x.com/intent/post?" + new URLSearchParams({ text: `${it.t}\n\nStill open. Prove it in Lean and its coin can launch.`, url: link });
+    }
     if (!pd.open) pd.showModal();
     if (!API) return;
     try {
@@ -1475,9 +1493,23 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   }
   $("#pdClose").addEventListener("click", () => pd.close());
   pd.addEventListener("click", (e) => { if (e.target === pd) pd.close(); });
-  $("#pdProve").addEventListener("click", () => { const id = pdId; pd.close(); go("launch"); pick(id); });
+  let under = false; // going back to the page under the window: it is already on screen, keep its place
+  let leaving = false; // the window closes because the page moves on, so the address is already taken care of
+  pd.addEventListener("close", () => {
+    if (!CLEAN || leaving || !/^\/problems\/./.test(location.pathname)) { leaving = false; return; }
+    if (history.state?.over) { under = true; history.back(); }
+    else { history.replaceState(null, "", "/problems"); }
+  });
+  $("#pdCopy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(e.target.dataset.link); e.target.textContent = "copied"; } catch { e.target.textContent = "copy it from the address bar"; }
+  });
+  $("#pdProve").addEventListener("click", () => { const id = pdId; leaving = true; pd.close(); go("launch"); pick(id); });
   document.addEventListener("click", (e) => {
     const o = e.target.closest("[data-open]"); if (!o) return;
+    if (o.tagName === "A" && CLEAN) {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab gets the problem's own page
+      e.preventDefault(); openProblem(o.dataset.open); return;
+    }
     if (o.tagName === "A") { setTimeout(() => openProblem(o.dataset.open), 0); return; }
     openProblem(o.dataset.open);
   });
@@ -1488,7 +1520,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     const srcs = [...new Set(LIST.items.map((x) => srcOf(x.id)))].sort((a, b) => (SOURCES[a] ?? a).localeCompare(SOURCES[b] ?? b));
     plSrc.insertAdjacentHTML("beforeend", srcs.map((k) => `<option value="${esc(k)}">${esc(SOURCES[k] ?? k)}</option>`).join(""));
     const fam = FAMOUS.filter((f) => LIST.byId.has(f.id)), oldest = Math.max(1, ...fam.map((f) => year - f.yrs));
-    $("#cards").innerHTML = fam.map((p, i) => `<a class="win card" href="${CLEAN ? "/" : "#"}problems" data-open="${esc(p.id)}" style="--i:${i}">
+    $("#cards").innerHTML = fam.map((p, i) => `<a class="win card" href="${CLEAN ? "/problems/" + esc(p.id) : "#problems"}" data-open="${esc(p.id)}" style="--i:${i}">
       <div class="tb"><span>${esc(p.file)}</span><span>on the list</span></div>
       <div class="body"><h3>${esc(p.t)}</h3><p class="q">${esc(p.q)}</p>
         <div class="yrs"><b data-roll="${year - p.yrs}">${year - p.yrs}</b><span class="lab">years open</span></div>
@@ -1539,6 +1571,17 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   }
   const show = () => {
     let name = here();
+    // /problems/<id>: the list with that problem's window over it. Going back from the window leaves the page under it as it was.
+    const one = CLEAN && /^problems\/([a-z0-9-]+)$/.exec(name)?.[1];
+    const same = under && views.some((x) => x.classList.contains("on") && x.dataset.view === (name || "home")); under = false;
+    if (same) return;
+    if (one) name = "problems";
+    else if (CLEAN && pd.open) { leaving = true; pd.close(); if (views.some((x) => x.classList.contains("on") && x.dataset.view === (name || "home"))) return; }
+    if (one) {
+      if (!views.some((x) => x.classList.contains("on"))) scrollTo(0, 0);
+      loadList().then(() => { if (LIST.byId.has(one)) openProblem(one); else history.replaceState(null, "", "/problems"); }).catch(() => {});
+      if (views.some((x) => x.classList.contains("on"))) return;
+    }
     if (name === "fees") { location.replace(CLEAN ? "/docs/fees" : "docs.html#fees"); return; }
     if (name === "how") name = "steps";
     const part = { prove: 1, objections: 1, verify: 1 }[name] ? name : "";

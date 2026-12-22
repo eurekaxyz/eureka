@@ -4,7 +4,8 @@
 //
 //   node ops.mjs objections --key ~/eureka-math.json [--problem <slug|id32>]   objections with contacts (signed request)
 //   node ops.mjs watch      --key ~/eureka-math.json                           prints new objections as they come in
-//   node ops.mjs pause      --key ~/eureka-math.json --problem <slug|id32>     stops the clock (any one mathematician)
+//   node ops.mjs pause      --key ~/eureka-math.json --problem <slug|id32>     stops the clock (any one mathematician;
+//                                                    the checkers' agents do it by themselves for the first objections)
 //   node ops.mjs rule       --key ~/eureka-math.json --problem <slug|id32> --vote reject|reopen|close
 //                                                    2 of 3 decide: reject = the clock resumes with the time left,
 //                                                    reopen = the claim is withdrawn, close = withdrawn and the problem closes
@@ -38,7 +39,7 @@ export function ops({ connection, programId, backend, keypair }) {
       const { objections } = await post("/api/objections/private", { mathematician: keypair.publicKey.toBase58(), ts, signature: signMessage(keypair, `eureka-objections:${ts}`) });
       return objections.filter((o) => !id32 || o.problem === id32);
     },
-    async pause(id32) { return send(I.pause({ mathematician: keypair.publicKey, id32 })); },
+    async pause(id32) { return send(I.pause({ signer: keypair.publicKey, id32 })); },
     async rule(id32, vote) {
       const p = await problem(id32);
       if (!p) throw new Error("no such problem on chain");

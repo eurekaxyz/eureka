@@ -9,5 +9,5 @@ They run the whole path (list, commit, verdict, objections, launch, trading, fee
 
 | File | Covers |
 |---|---|
-| `eureka_flow.tests.ts` | roles, the list, commits, 2-of-3 verdicts, earlier commit wins, pausing and rulings, launch, the author's fees |
+| `eureka_flow.tests.ts` | roles, the list, commits, 2-of-3 verdicts, earlier commit wins, automatic pausing, rulings, the 3 minutes before launch, launch, the author's fees |
 | `eureka_catalog.tests.ts` | every problem of the built list registers with its proof; a changed statement is refused |

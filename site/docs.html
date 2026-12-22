@@ -6,6 +6,7 @@
 <meta name="eureka-x" content="https://x.com/eurekadotfun">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Docs · Eureka</title>
+<meta name="description" content="A Solana launchpad where a coin can only be launched by proving an open math problem in Lean."><meta property="og:type" content="website"><meta property="og:site_name" content="Eureka"><meta property="og:title" content="Eureka docs"><meta property="og:description" content="A Solana launchpad where a coin can only be launched by proving an open math problem in Lean."><meta property="og:image" content="https://eurekadotfun.xyz/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@eurekadotfun">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400..800&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
@@ -30,8 +31,9 @@ a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-
 .top nav a{font-weight:700;flex:none;display:inline-flex;align-items:center;min-height:44px;padding:9px 16px 7px;border:3px solid var(--edge);border-bottom:0;border-radius:12px 12px 0 0;color:#fff;text-decoration:none;font-family:'Unbounded',sans-serif;font-size:15px;line-height:1;letter-spacing:-.01em;background:var(--tab);transform:translateY(5px);transition:transform .45s cubic-bezier(.1,.9,.2,1)}
 .top nav a:hover{transform:none}
 .top nav a[aria-current]{background:var(--scr);transform:none}
-.xbtn{align-self:center;margin:0 0 6px 4px;flex:none;position:relative;display:inline-grid;place-items:center;width:42px;height:38px;color:var(--ink);text-decoration:none;border:2px solid var(--badge);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .2s,color .2s}
-.xbtn b{font:800 15px/1 'Unbounded',sans-serif}
+.acts{display:flex;gap:8px;align-self:center;flex:none;margin:0 0 6px 12px}
+.xbtn{flex:none;position:relative;display:inline-grid;place-items:center;width:34px;height:34px;font:700 10.5px/1 'Martian Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:2px solid var(--badge);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));transition:background .2s,color .2s}.xbtn.ghbtn{width:auto;padding:0 13px}
+@media(max-width:760px){header.top>.brand{margin-right:auto}header.top>nav{order:3;width:100%}.acts{margin:0 0 6px 8px}}.xbtn b{font:800 12.5px/1 'Unbounded',sans-serif}
 .xbtn:not(.soonx):hover{background:var(--badge);color:#06101f}
 .xbtn:focus-visible{outline:3px solid var(--badge);outline-offset:3px}
 .xbtn.soonx{cursor:default;opacity:.75}
@@ -40,7 +42,10 @@ a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-
 <header class="top">
   <a class="brand" href="index.html"><img src="logo.png" alt="" width="42" height="42">Eureka</a>
   <nav aria-label="Pages"><a href="index.html#launch">Launchpad</a><a href="index.html#problems">Problems</a><a href="docs.html" aria-current="page">Docs</a><span class="pill">pre-launch</span></nav>
-  <a class="xbtn" href="#" aria-label="Eureka on X"><b aria-hidden="true">X</b></a>
+  <div class="acts">
+    <a class="xbtn ghbtn" href="https://github.com/eurekaxyz/eureka" target="_blank" rel="noopener" aria-label="Eureka's code on GitHub" title="Code on GitHub">GitHub</a>
+    <a class="xbtn" href="#" aria-label="Eureka on X"><b aria-hidden="true">X</b></a>
+  </div>
 </header>
 
 <style>
@@ -108,6 +113,7 @@ a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-
         <div><dt>Objections</dt><dd>60 minutes after the check</dd></div>
         <div><dt>Pair</dt><dd>SOL, on Meteora</dd></div>
         <div><dt>Trading fee</dt><dd>2%: 0.96% to the author</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/eurekaxyz/eureka" target="_blank" rel="noopener">github.com/eurekaxyz/eureka</a></dd></div>
         <div><dt>Launch program</dt><dd>published at launch</dd></div>
       </dl>
     </section>
@@ -221,7 +227,7 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
         </tbody>
       </table>
       <ul>
-        <li>Any objection pauses the clock until it is answered.</li>
+        <li>Any objection pauses the clock until it is answered. The checkers' machines do it on chain by themselves, within seconds. If someone keeps sending junk about the same claim, from the fourth decided objection on a mathematician pauses it by hand.</li>
         <li>Three mathematicians from outside the team decide by majority. The decision and its reason are public.</li>
         <li>If an objection is upheld, the claim is withdrawn and there is no coin; the problem is open again. If the statement itself is wrong, two mathematicians close the problem for good.</li>
       </ul>
@@ -229,7 +235,7 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
 
     <section id="launch">
       <h2>The launch</h2>
-      <p>When the 60 minutes pass with no objection standing, the launch button opens for everyone: the author, a fan, a bot. Whoever presses it pays the network fees; the coin and its fees still belong to the author.</p>
+      <p>When the 60 minutes pass with no objection standing, the launch button opens 3 minutes later, so that an objection sent in the last second still counts. It opens for everyone: the author, a fan, a bot. Whoever presses it pays the network fees; the coin and its fees still belong to the author.</p>
       <ul>
         <li>The launch program creates the coin and its pool on Meteora's dynamic bonding curve, paired with SOL.</li>
         <li>The coin's address is derived from the program and the problem, so only this program can create it, and only once. A second launch of the same theorem fails.</li>
@@ -287,7 +293,7 @@ td{padding:7px 10px;border-top:1.5px dashed var(--line);vertical-align:top}
       <table>
         <thead><tr><th>Key</th><th>What it can do</th><th>What it cannot do</th></tr></thead>
         <tbody>
-          <tr><td>Checkers (3)</td><td>sign a verdict; two of three are needed</td><td>launch a coin or move funds</td></tr>
+          <tr><td>Checkers (3)</td><td>sign a verdict, two of three are needed; pause the clock when someone objects</td><td>end a pause, launch a coin or move funds</td></tr>
           <tr><td>Mathematicians (3)</td><td>pause the clock on an objection; withdraw the claim or let the clock run on, two of three; close a problem whose statement is wrong</td><td>change a proof or a verdict</td></tr>
           <tr><td>Eureka admin</td><td>put a new hash of the open list on chain when problems join or leave</td><td>change a problem once it has a commit, launch before the 60 minutes are up, launch twice, take the author's fees</td></tr>
           <tr><td>The author</td><td>claim the creator's fees, forever</td><td>change the coin's name or picture</td></tr>
@@ -364,7 +370,7 @@ if (document.querySelector("base")) {
 (() => {
   const v = (document.querySelector('meta[name="eureka-x"]')?.content || "").trim();
   const url = /^@?[A-Za-z0-9_]{1,15}$/.test(v) ? "https://x.com/" + v.replace(/^@/, "") : /^https:\/\/(x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/?$/.test(v) ? v : "";
-  for (const a of document.querySelectorAll(".xbtn")) {
+  for (const a of document.querySelectorAll(".xbtn:not(.ghbtn)")) {
     if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Eureka on X"); a.title = "Eureka on X"; }
     else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.setAttribute("aria-label", "Eureka on X: coming soon"); a.title = "X account coming soon"; a.classList.add("soonx"); }
   }

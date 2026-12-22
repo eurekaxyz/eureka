@@ -6,9 +6,11 @@ The chain is the source of truth. The server holds no keys: it takes reveals, ch
 |---|---|
 | `server.mjs` | the HTTP API |
 | `chain.mjs` | addresses, instructions and account layouts, the same as in `program/src/lib.rs` |
-| `checker-agent.mjs` | runs on a checker's own machine: takes the queue, checks the hash and the proof, signs the vote with that checker's key |
+| `checker-agent.mjs` | runs on a checker's own machine: takes the queue, checks the hash and the proof, signs the vote with that checker's key; stops the clock when someone objects. A step that fails is tried again |
+| `dev.mjs` | the site and the API together on your own machine |
 | `ops.mjs` | the mathematicians' tool: see objections, pause, rule |
 | `admin.mjs` | set up the program and put a new list root on chain |
+| `card/` | the picture shown when a problem's link is posted; fonts under their own licenses beside them |
 | `checker/check-lean.py` | the proof check itself |
 | `checker/selftest/` | proofs the checker must accept and proofs it must refuse, including one that attacks the machine |
 | `test/e2e.mjs` | the program, the API and two checker agents on a local validator |
@@ -23,6 +25,8 @@ The chain is the source of truth. The server holds no keys: it takes reveals, ch
 | `GET /api/problems/:id` | one problem: statements, commits, votes, rulings, objections |
 | `POST /api/reveal` | a proof and its salt for a commit already on chain |
 | `GET /api/reveals/:commit` | the revealed proof and the checkers' signed reports |
+| `GET /problems/:id` | the site's page with that problem's title and picture, for link previews |
+| `GET /og/:id.png` | that picture |
 | `GET /api/queue` | what waits for a check |
 
 ## The checker
@@ -35,7 +39,10 @@ Inside it, `lake comparator` (Lean 4.35 or newer) builds and exports the proof, 
 
 ```bash
 npm ci
+npm run dev     # the site and the API at http://localhost:8080
 npm test        # needs solana-test-validator in PATH and ../program/build/eureka_launch.so
 ```
+
+The site reads two files that are made at deployment and are not in this repository: `list.json` (a copy of `catalog/list/index.json`) and `eureka-lean.zip`, the authors' starter project, packed by `deploy/make-kit.py` on the Lean machine. The published ones are at [eurekadotfun.xyz/list.json](https://eurekadotfun.xyz/list.json) and [eurekadotfun.xyz/eureka-lean.zip](https://eurekadotfun.xyz/eureka-lean.zip); `npm run dev` takes care of both.
 
 `deploy/` has a Dockerfile, a compose file and example settings. Real keys never belong in this folder.

@@ -8,6 +8,7 @@
 //
 // env: RPC_URL, PROGRAM_ID, PORT (8787), DATA_DIR (./data), LIST_FILE (catalog/list/list.json, statements beside it),
 //      ALLOW_ORIGIN (*), REVEAL_SECONDS (7200), MAX_PROOF_BYTES (524288),
+//      SITE_DIR (the folder with the site's index.html, for /problems/<id>), SITE_URL (its address; default PUBLIC_URL),
 //      PUBLIC_URL (this server's public https address: coin metadata links point to it),
 //      TRUST_PROXY (1 behind Caddy/nginx: take the client address from X-Forwarded-For)
 import fs from "node:fs";
@@ -15,7 +16,7 @@ import http from "node:http";
 import path from "node:path";
 import crypto from "node:crypto";
 import { ComputeBudgetProgram, Connection, PublicKey, Transaction } from "@solana/web3.js";
-import { addresses, claimCreatorFeeInstructions, commitHash, dbcPoolAddress, decode, decodePool, instructions, readAll, TOKEN_PROGRAM } from "./chain.mjs";
+import { graceSeconds, addresses, claimCreatorFeeInstructions, commitHash, dbcPoolAddress, decode, decodePool, instructions, readAll, TOKEN_PROGRAM } from "./chain.mjs";
 
 const env = (k, d) => process.env[k] ?? d;
 export function createServer(opts = {}) {
@@ -27,6 +28,8 @@ export function createServer(opts = {}) {
   const ORIGIN = env("ALLOW_ORIGIN", "*");
   const LIST_FILE = path.resolve(opts.listFile ?? env("LIST_FILE", path.join(path.dirname(new URL(import.meta.url).pathname), "../catalog/list/list.json")));
   const PUBLIC_URL = (opts.publicUrl ?? env("PUBLIC_URL", "")).replace(/\/$/, "");
+  const SITE_DIR = opts.siteDir ?? env("SITE_DIR", path.join(path.dirname(new URL(import.meta.url).pathname), "../site"));
+  const SITE_URL = (env("SITE_URL", "") || PUBLIC_URL || "https://eurekadotfun.xyz").replace(/\/$/, "");
   const TRUST_PROXY = (opts.trustProxy ?? env("TRUST_PROXY", "0")) === "1" || opts.trustProxy === true;
   const conn = new Connection(RPC_URL, "confirmed");
   const A = addresses(PROGRAM_ID), I = instructions(PROGRAM_ID);
@@ -78,6 +81,10 @@ export function createServer(opts = {}) {
   const statement = (q, side) => { try { return fs.readFileSync(path.join(path.dirname(LIST_FILE), q.lean[side]), "utf8"); } catch { return null; } };
   const findProblem = (key) => (isHex(key, 32) ? openList().by32.get(key) : openList().byId.get(key)) ?? null;
 
+  // ---------- problem pages and their pictures
+  const cards = new Map(), drawing = new Map();
+  const cutTo = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+
   // ---------- small helpers
   const hits = new Map();
   const limited = (ip, key, max, perMs) => {
@@ -94,13 +101,19 @@ export function createServer(opts = {}) {
       return crypto.verify(null, Buffer.from(msg), crypto.createPublicKey({ key: der, format: "der", type: "spki" }), Buffer.from(sigB64, "base64"));
     } catch { return false; }
   };
+  // the objector's contact is for the three mathematicians only (/api/objections/private): every public answer goes through here
+  const publicObjection = ({ id, problem, round, commit, reason, text, links, at, status, marks }) => ({ id, problem, round, commit, reason, text, links, at, status, ...(marks ? { marks } : {}) });
+  const objectionsOf = (id32) => list("objections").filter((o) => !id32 || o.problem === id32).sort((a, b) => a.at - b.at).map(publicObjection);
+  // objections to the claim as it stands now; a decision on chain starts a new round
+  const standing = (p) => (p.status === "claimed" ? list("objections").filter((o) => o.problem === p.id && o.round === p.round && o.commit === p.commit && o.status !== "rejected") : []);
   const problemView = (p, s) => {
+    const grace = graceSeconds(s.config?.objectionSeconds ?? 0);
     const left = p.status === "claimed" ? Math.max(0, (p.pausedAt ? p.readyAt - p.pausedAt : p.readyAt - s.now)) : null;
     return {
       id32: p.id, id: openList().by32.get(p.id)?.id ?? null, title: openList().by32.get(p.id)?.title_text ?? null,
       registered: true, status: p.status, statementTrue: p.statementTrue, statementFalse: p.statementFalse,
       claim: p.status === "claimed" || p.status === "launched" ? { author: p.author.toBase58(), commit: p.commit, commitTime: p.commitTime, side: p.side, name: p.name, symbol: p.symbol, uri: p.uri } : null,
-      clock: p.status === "claimed" ? { readyAt: p.readyAt, paused: !!p.pausedAt, pausedAt: p.pausedAt || null, secondsLeft: left, round: p.round } : null,
+      clock: p.status === "claimed" ? { readyAt: p.readyAt, paused: !!p.pausedAt, pausedAt: p.pausedAt || null, secondsLeft: left, launchAt: p.readyAt + grace, launchIn: Math.max(0, p.readyAt + grace - (p.pausedAt || s.now)), round: p.round, objections: standing(p).length } : null,
       mint: A.mint(Buffer.from(p.id, "hex")).toBase58(),
     };
   };
@@ -115,6 +128,36 @@ export function createServer(opts = {}) {
       const type = { json: "application/json", png: "image/png", jpg: "image/jpeg", webp: "image/webp" }[parts[1].split(".")[1]];
       res.writeHead(200, { "content-type": type, "cache-control": "public, max-age=31536000, immutable" });
       res.end(fs.readFileSync(f)); return null;
+    }
+    // /problems/<id>: the site's page with this problem's title and picture in it, for people and for link previews
+    if (req.method === "GET" && parts[0] === "problems") {
+      const q = parts.length === 2 ? openList().byId.get(parts[1]) : null;
+      let html = null; try { html = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8"); } catch { /* no site here */ }
+      if (!q || !html) { res.writeHead(302, { location: "/problems", "cache-control": "no-store" }); res.end(); return null; }
+      const attr = (x) => String(x).replace(/\s+/g, " ").trim().replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+      const title = q.title_text ?? q.title, text = (q.question_text ?? q.question ?? "").replace(/\s+/g, " ").trim();
+      const about = "Open problem, stated in Lean. Prove it or prove it false, and its coin can launch." + (text ? " " + text : "");
+      const link = `${SITE_URL}/problems/${q.id}`;
+      const tags = `<!--share--><link rel="canonical" href="${link}"><meta name="description" content="${attr(cutTo(about, 300))}"><meta property="og:type" content="website"><meta property="og:site_name" content="Eureka"><meta property="og:url" content="${link}"><meta property="og:title" content="${attr(title)}"><meta property="og:description" content="${attr(cutTo(about, 200))}"><meta property="og:image" content="${SITE_URL}/og/${q.id}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@eurekadotfun"><!--/share-->`;
+      const page = html.replace(/<!--share-->[\s\S]*?<!--\/share-->/, () => tags);
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=60" });
+      res.end(page); return null;
+    }
+    // /og/<id>.png: the picture for that preview, drawn when first asked for
+    if (req.method === "GET" && parts[0] === "og" && parts.length === 2 && parts[1].endsWith(".png")) {
+      const q = openList().byId.get(parts[1].slice(0, -4));
+      if (!q) return [404, { error: "not found" }];
+      const title = q.title_text ?? q.title, key = q.id + "|" + title;
+      let png = cards.get(key);
+      if (!png) {
+        if (limited(ip, "og", 60, 60_000)) return [429, { error: "too many pictures, wait a minute" }];
+        const job = drawing.get(key) ?? (await import("./card/card.mjs")).cardPng({ title }).finally(() => drawing.delete(key));
+        drawing.set(key, job);
+        try { png = await job; } catch (e) { console.error(new Date().toISOString(), "card:", e.message); res.writeHead(302, { location: "/og.png", "cache-control": "no-store" }); res.end(); return null; }
+        cards.set(key, png); if (cards.size > 120) cards.delete(cards.keys().next().value);
+      }
+      res.writeHead(200, { "content-type": "image/png", "cache-control": "public, max-age=86400", "content-length": png.length });
+      res.end(png); return null;
     }
     if (parts[0] !== "api") return [404, { error: "not found" }];
     const [, r1, r2, r3] = parts;
@@ -149,10 +192,11 @@ export function createServer(opts = {}) {
       const q = findProblem(r2);
       const id32 = q?.id32 ?? (isHex(r2, 32) ? r2 : null);
       if (!id32) return [404, { error: "no such problem in the list" }];
-      const s = await state();
-      const p = s.problems.find((x) => x.id === id32);
+      // the text and the Lean files do not need the chain: with no Solana node they are still served, without what is on chain
+      const s = await state().catch((e) => { if (!q) throw e; return null; });
+      const p = s?.problems.find((x) => x.id === id32);
       if (!q && !p) return [404, { error: "no such problem" }];
-      const commits = s.commits.filter((c) => c.problem === id32).map((c) => {
+      const commits = (s?.commits ?? []).filter((c) => c.problem === id32).map((c) => {
         const v = s.verdicts.find((x) => x.address === A.verdict(c.address).toBase58());
         return { address: c.address, author: c.author.toBase58(), hash: c.hash, time: c.time, name: c.name, symbol: c.symbol,
           revealed: !!get("reveals", c.address), verdict: v ? { side: v.side, votes: v.votes.length, applied: v.applied } : null };
@@ -160,10 +204,10 @@ export function createServer(opts = {}) {
       const text = q && { id: q.id, id32, title: q.title_text ?? q.title, question: q.question_text ?? q.question, questionTex: q.question, areas: q.areas, reference: q.reference, source: q.source,
         theoremTrue: q.theorem_true, theoremFalse: q.theorem_false, statementTrue: statement(q, "true"), statementFalse: statement(q, "false"),
         hashTrue: q.statement_true, hashFalse: q.statement_false };
-      return [200, { now: s.now, listed: !!q, ...text, mint: A.mint(Buffer.from(id32, "hex")).toBase58(),
-        problem: p ? problemView(p, s) : { id32, id: q.id, title: q.title_text ?? q.title, registered: false, status: "open", claim: null, clock: null, mint: A.mint(Buffer.from(id32, "hex")).toBase58() },
-        commits, rulings: s.rulings.filter((x) => x.problem === id32),
-        objections: list("objections").filter((o) => o.problem === id32).sort((a, b) => a.at - b.at) }];
+      return [200, { now: s?.now ?? Math.floor(Date.now() / 1000), listed: !!q, chain: !!s, ...text, mint: A.mint(Buffer.from(id32, "hex")).toBase58(),
+        problem: !s ? null : p ? problemView(p, s) : { id32, id: q.id, title: q.title_text ?? q.title, registered: false, status: "open", claim: null, clock: null, mint: A.mint(Buffer.from(id32, "hex")).toBase58() },
+        commits, rulings: (s?.rulings ?? []).filter((x) => x.problem === id32),
+        objections: objectionsOf(id32) }];
     }
 
     // reveal: the proof and the salt must reproduce an on-chain commit, within 2 hours of it
@@ -227,7 +271,7 @@ export function createServer(opts = {}) {
       const ext = { png: "png", jpeg: "jpg", webp: "webp" }[m[1]];
       const imgName = crypto.createHash("sha256").update(bytes).digest("hex").slice(0, 32) + "." + ext;
       fs.writeFileSync(path.join(DATA, "meta", imgName), bytes);
-      const meta = { name: name.trim(), symbol: symbol.toUpperCase(), description: "A theorem coin on Eureka: launched only after a new proof passed the checks.", image: `${PUBLIC_URL}/meta/${imgName}`, external_url: `${PUBLIC_URL}/api/problems/${problem}`, attributes: [{ trait_type: "problem", value: problem }] };
+      const meta = { name: name.trim(), symbol: symbol.toUpperCase(), description: "A theorem coin on Eureka: launched only after a new proof passed the checks.", image: `${PUBLIC_URL}/meta/${imgName}`, external_url: findProblem(problem) ? `${SITE_URL}/problems/${findProblem(problem).id}` : SITE_URL, attributes: [{ trait_type: "problem", value: problem }] };
       const json = Buffer.from(JSON.stringify(meta));
       const jsonName = crypto.createHash("sha256").update(json).digest("hex").slice(0, 32) + ".json";
       fs.writeFileSync(path.join(DATA, "meta", jsonName), json);
@@ -278,7 +322,9 @@ export function createServer(opts = {}) {
       if (!p) return [404, { error: "no such problem on chain" }];
       if (p.status !== "claimed") return [409, { error: `the problem is ${p.status}: nothing to launch` }];
       if (p.pausedAt) return [409, { error: "an objection has paused the clock" }];
-      if (s.now < p.readyAt) return [409, { error: `${p.readyAt - s.now} seconds of objections left` }];
+      const opens = p.readyAt + graceSeconds(s.config.objectionSeconds);
+      if (s.now < opens) return [409, { error: s.now < p.readyAt ? `${p.readyAt - s.now} seconds of objections left` : `launch opens in ${opens - s.now} seconds` }];
+      if (standing(p).length) return [409, { error: "an objection to this claim has not been decided yet" }];
       return [200, { transaction: await unsigned(payer, I.launch({ id32: problem, author: p.author, payer, dbcConfig: s.config.dbcConfig })), mint: A.mint(Buffer.from(problem, "hex")).toBase58(), author: p.author.toBase58() }];
     }
 
@@ -343,8 +389,7 @@ export function createServer(opts = {}) {
       if (!p.pausedAt && s.now >= p.readyAt) return [409, { error: "the 60 minutes are over" }];
       const o = { id: crypto.randomUUID(), problem, round: p.round, commit: p.commit, reason, text: text.trim(), links, contact: String(contact).slice(0, 200), at: s.now, status: "open" };
       put("objections", o.id, o);
-      const { contact: _hidden, ...pub } = o;
-      return [201, pub];
+      return [201, publicObjection(o)];
     }
 
     // the three mathematicians see objections with the objector's contact, and mark how they handled them.
@@ -369,21 +414,29 @@ export function createServer(opts = {}) {
       if (!o) return [404, { error: "no such objection" }];
       o.status = status; o.marks = [...(o.marks ?? []), { by: mathematician, status, at: Math.floor(Date.now() / 1000) }];
       put("objections", o.id, o);
-      const { contact, ...pub } = o;
-      return [200, pub];
+      return [200, publicObjection(o)];
     }
     if (req.method === "GET" && r1 === "objections") {
       const pid = url.searchParams.get("problem");
-      return [200, { objections: list("objections").filter((o) => !pid || o.problem === pid).map(({ contact, ...o }) => o).sort((a, b) => a.at - b.at) }];
+      return [200, { objections: objectionsOf(pid) }];
     }
     return [404, { error: "not found" }];
   }
 
-  return http.createServer(async (req, res) => {
+  // nothing a visitor sends may stop the process: whatever is thrown ends as an answer to that one request
+  return http.createServer((req, res) => {
+    handle(req, res).catch((e) => {
+      console.error(new Date().toISOString(), "request:", String(e?.message ?? e).replace(/api-key=[^&\s"]+/g, "api-key=…"));
+      if (!res.headersSent) res.writeHead(400, { "content-type": "application/json; charset=utf-8" });
+      res.end(res.writableEnded ? undefined : '{"error":"bad request"}');
+    });
+  });
+  async function handle(req, res) {
     res.setHeader("access-control-allow-origin", ORIGIN);
     res.setHeader("access-control-allow-headers", "content-type");
     res.setHeader("access-control-allow-methods", "GET,POST,OPTIONS");
     if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
+    if (req.method === "HEAD") req.method = "GET"; // Node leaves the body out by itself
     const url = new URL(req.url, "http://x");
     let body = null;
     if (req.method === "POST") {
@@ -400,7 +453,7 @@ export function createServer(opts = {}) {
     }
     res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
     res.end(JSON.stringify(out));
-  });
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {

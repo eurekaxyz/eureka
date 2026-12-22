@@ -2,6 +2,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
+import net from "node:net";
 import path from "node:path";
 import crypto from "node:crypto";
 import assert from "node:assert/strict";
@@ -10,7 +11,7 @@ import { decode } from "../chain.mjs";
 import { ops, signMessage } from "../ops.mjs";
 import { instructions, commitHash, addresses } from "../chain.mjs";
 import { createServer } from "../server.mjs";
-import { runOnce } from "../checker-agent.mjs";
+import { pauseObjections, runOnce } from "../checker-agent.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const SO = path.resolve(HERE, "../../program/build/eureka_launch.so");
@@ -64,6 +65,25 @@ try {
   assert.ok(s.statementTrue.includes(`theorem _root_.${R.theorem_true}`) && s.statementFalse.includes(`theorem _root_.${R.theorem_false}`));
   assert.equal(crypto.createHash("sha256").update(s.statementTrue).digest("hex"), R.statement_true);
   ok("GET /api/problems/<id>: both Lean statements, hashes as in the list; an untouched problem is open and not on chain yet");
+  {
+    const page = await fetch(`${API}/problems/${R.id}`), html = await page.text();
+    assert.equal(page.status, 200); assert.ok(html.includes(`<meta property="og:image" content="https://eureka.test/og/${R.id}.png">`) && html.includes(`https://eureka.test/problems/${R.id}`));
+    assert.equal((html.match(/og:title/g) ?? []).length, 1);
+    const png = await fetch(`${API}/og/${R.id}.png`), b = Buffer.from(await png.arrayBuffer());
+    assert.equal(png.headers.get("content-type"), "image/png"); assert.equal(b.readUInt32BE(16), 1200); assert.equal(b.readUInt32BE(20), 630);
+    const gone = await fetch(`${API}/problems/not-on-the-list`, { redirect: "manual" }); assert.equal(gone.status, 302); assert.equal(gone.headers.get("location"), "/problems");
+    const other = createServer({ rpcUrl: "http://127.0.0.1:1", programId: programKp.publicKey.toBase58(), dataDir: path.join(tmp, "data2"), listFile: LIST });
+    await new Promise((r) => other.listen(0, r));
+    const d = await (await fetch(`http://127.0.0.1:${other.address().port}/api/problems/${R.id}`)).json(); other.close();
+    assert.equal(d.chain, false); assert.equal(d.problem, null); assert.ok(d.statementTrue);
+  }
+  for (const bad of ["//", "//[/api/health", "/api/%zz", "/problems/%E0%A4%A", "/api/problems/__proto__"]) {
+    const line = await new Promise((r) => { let d = ""; const c = net.connect(PORT, "127.0.0.1", () => c.write(`GET ${bad} HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n`)); c.on("data", (x) => (d += x)); c.on("close", () => r(d.split("\r\n")[0])); });
+    assert.match(line, /^HTTP\/1\.1 (302|4\d\d)/, `${bad}: ${line}`);
+  }
+  assert.equal((await api("GET", "/api/health"))[0], 200);
+  ok("malformed addresses get an error answer and do not stop the server");
+  ok("/problems/<id>: the site's page with the problem's title and a 1200x630 picture; one that is not listed leads to the list; the text is served with no Solana node");
   const meta = { name: "Fifth powers", symbol: "FIVE", uri: "https://eureka.example/five.json" };
   const proofA = "theorem eureka_erdos_10 : ... := by\n  -- eureka-test-pass\n  nlinarith [...]\n";
   const saltA = crypto.randomBytes(32);
@@ -137,9 +157,23 @@ try {
   // ---- checkers
   [st, res] = await api("GET", "/api/queue"); assert.equal(res.queue.length, 2);
   const agent = (k) => runOnce({ keypair: k, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), checkCmd: path.join(HERE, "fake-check.sh"), seenFile: path.join(tmp, `seen-${k.publicKey.toBase58()}.json`), log: (...a) => console.log('     agent:', ...a.slice(1).map(String)) });
+  // the Solana node is down when checker 1 has its result: the vote must not be lost, and the proof is not checked again
+  let ran = 0, sends = 0;
+  const counted = path.join(tmp, "counted.sh"), counter = path.join(tmp, "ran");
+  fs.writeFileSync(counted, `#!/bin/bash\necho x >> "${counter}"\nexec "${path.join(HERE, "fake-check.sh")}" "$@"\n`, { mode: 0o755 });
+  const broken = new Proxy(conn, { get: (o, k) => (k === "sendTransaction" || k === "sendRawTransaction" ? async () => { sends++; throw new Error("failed to send transaction: fetch failed"); } : typeof o[k] === "function" ? o[k].bind(o) : o[k]) });
+  const first = { keypair: checkers[0], backend: API, programId: programKp.publicKey.toBase58(), checkCmd: counted, seenFile: path.join(tmp, `seen-${checkers[0].publicKey.toBase58()}.json`), log: () => {} };
+  fs.writeFileSync(first.seenFile, JSON.stringify([commitA])); // the old format, with a commit wrongly marked as handled
+  assert.deepEqual((await runOnce({ ...first, connection: broken })).map((d) => d.passed), [false]); // only the rejected one is finished
+  ran = fs.readFileSync(counter, "utf8").length; assert.ok(sends >= 1);
   let done = await agent(checkers[0]);
+  assert.deepEqual(done.map((d) => d.passed), [true]); assert.equal(fs.readFileSync(counter, "utf8").length, ran);
+  assert.deepEqual(await agent(checkers[0]), []);
+  // a vote that did land although the answer got lost: the next try finds it on chain and moves on
+  fs.writeFileSync(first.seenFile, "{}");
+  assert.equal((await agent(checkers[0])).length, 2);
+  ok("a checker's vote survives a dead Solana node: sent on the next pass, the proof is not checked twice, a vote already on chain counts");
   await sleep(2500);
-  assert.deepEqual(done.map((d) => d.passed).sort(), [false, true]);
   [st, s] = await api("GET", `/api/problems/${P.id32}`);
   assert.equal(s.problem.status, "open"); assert.equal(s.commits.find((c) => c.author === alice.publicKey.toBase58()).verdict.votes, 1);
   ok("checker 1 passes Alice's proof and rejects Carol's; one vote is not enough");
@@ -164,7 +198,12 @@ try {
   [st, res] = await api("POST", "/api/objections", { problem: P.id32, reason: "already_proved", text: "This exact inequality appears in a 2019 olympiad shortlist with a full proof.", links: ["https://example.org/shortlist-2019.pdf"], contact: "me@example.org" });
   assert.equal(st, 201); assert.equal(res.contact, undefined);
   [st, res] = await api("GET", `/api/objections?problem=${P.id32}`); assert.equal(res.objections.length, 1); assert.equal(res.objections[0].contact, undefined);
-  ok("an objection is taken and listed in public, without the objector's contact");
+  // the contact must not be in any public answer
+  for (const p of [`/api/problems/${P.id32}`, `/api/problems/${P.id}`, "/api/objections", `/api/objections?problem=${P.id32}`, "/api/state", "/api/queue", `/api/reveals/${commitA}`]) {
+    const raw = await (await fetch(API + p)).text(); assert.ok(!raw.includes("me@example.org") && !raw.includes('"contact"'), `${p} shows the contact`);
+  }
+  assert.equal((await api("GET", `/api/problems/${P.id32}`))[1].objections.length, 1);
+  ok("an objection is taken and listed in public, without the objector's contact in any public answer");
   const M = maths.map((k) => ops({ connection: conn, programId: programKp.publicKey.toBase58(), backend: API, keypair: k }));
   const objId = res.objections[0].id;
   const mine = await M[0].objections(P.id32);
@@ -177,21 +216,28 @@ try {
   ok("ops.mjs: a mathematician sees the objection with its contact; anyone else is refused, a forged signature too");
   await assert.rejects(M[1].rule(P.id32, "reject"), /pause it first/);
   let pr = (await api("GET", `/api/problems/${P.id32}`))[1].problem;
-  await M[0].pause(P.id32);
+  assert.equal(pr.clock.objections, 1);
+  const guard = (k) => pauseObjections({ keypair: k, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), log: () => {} });
+  assert.deepEqual(await pauseObjections({ keypair: checkers[0], backend: API, connection: conn, programId: programKp.publicKey.toBase58(), autoPauses: 0, log: () => {} }), []); // past the limit it is left to the mathematicians
+  const both = (await Promise.all([guard(checkers[1]), guard(checkers[2])])).flat();
+  assert.ok(both.length >= 1 && both.every((x) => x === P.id32));
+  await assert.rejects(M[0].pause(P.id32)); // already stopped
   assert.equal((await M[0].mark(objId, "paused")).status, "paused");
   await sleep(2500);
   [st, s] = await api("GET", `/api/problems/${P.id32}`);
   assert.equal(s.problem.clock.paused, true);
   await sleep(4000);
   const leftPaused = (await api("GET", `/api/problems/${P.id32}`))[1].problem.clock.secondsLeft;
-  assert.equal(leftPaused, s.problem.clock.secondsLeft); ok("a mathematician pauses the clock on chain; the backend shows it stopped");
+  assert.equal(leftPaused, s.problem.clock.secondsLeft); ok("a checker's agent stops the clock on chain for an objection by itself; the backend shows it stopped");
+  assert.deepEqual(await guard(checkers[1]), []);
   await M[1].rule(P.id32, "reject");
   await M[2].rule(P.id32, "reject");
   await M[2].mark(objId, "rejected");
   assert.equal((await api("GET", `/api/objections?problem=${P.id32}`))[1].objections[0].status, "rejected");
   await sleep(2500);
   [st, s] = await api("GET", `/api/problems/${P.id32}`);
-  assert.equal(s.problem.clock.paused, false); assert.equal(s.rulings.length, 1);
+  assert.equal(s.problem.clock.paused, false); assert.equal(s.rulings.length, 1); assert.equal(s.problem.clock.objections, 0);
+  assert.deepEqual(await guard(checkers[1]), []); // a decided objection does not stop it again
   ok("two mathematicians reject the objection through ops.mjs; the clock runs on and the objection shows as rejected");
   [st] = await api("GET", `/api/coins/${P.id32}`); assert.equal(st, 409);
   [st] = await api("POST", "/api/tx/claim", { wallet: alice.publicKey.toBase58(), problem: P.id32 }); assert.equal(st, 409);
@@ -199,7 +245,7 @@ try {
   [st, res] = await api("POST", "/api/objections", { problem: P.id32, reason: "not_authors", text: "Too late, but trying anyway to object here." });
   assert.equal(st, 409); ok("after the 60 minutes (20 s here) objections are closed");
   [st, s] = await api("GET", "/api/state");
-  assert.equal(s.problems.find((p) => p.id32 === P.id32).clock.secondsLeft, 0);
+  assert.equal(s.problems.find((p) => p.id32 === P.id32).clock.secondsLeft, 0); assert.equal(s.problems.find((p) => p.id32 === P.id32).clock.launchIn, 0);
   ok("GET /api/state: the claim is ready to launch (launch itself is covered by the LiteSVM tests on Meteora)");
 
   [st, res] = await api("POST", "/api/tx/launch", { payer: dave.publicKey.toBase58(), problem: P.id32 });

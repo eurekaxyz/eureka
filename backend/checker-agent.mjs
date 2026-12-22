@@ -2,6 +2,7 @@
 // Eureka checker agent. Each of the three checkers runs one on their own machine with their own key.
 // It pulls revealed proofs from the backend, runs the check command, and if the proof passes signs the
 // verdict on chain (eu:apprv) with this checker's key. The program applies a verdict at two matching votes.
+// It also stops the clock on chain (eu:pause) as soon as someone objects to a claim.
 //
 //   CHECKER_KEY=~/eureka/checker.json BACKEND=https://api.example RPC_URL=… PROGRAM_ID=… \
 //   CHECK_CMD="./check-lean.sh" node checker-agent.mjs [--once]
@@ -21,56 +22,113 @@ import { instructions } from "./chain.mjs";
 const env = (k, d) => process.env[k] ?? d;
 const expand = (p) => p.replace(/^~(?=$|\/)/, os.homedir());
 
-export async function runOnce(opts = {}) {
-  const key = opts.keypair ?? Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(expand(env("CHECKER_KEY")), "utf8"))));
-  const backend = (opts.backend ?? env("BACKEND", "http://127.0.0.1:8787")).replace(/\/$/, "");
-  const conn = opts.connection ?? new Connection(env("RPC_URL", "http://127.0.0.1:8899"), "confirmed");
-  const I = instructions(opts.programId ?? env("PROGRAM_ID"));
-  const cmd = opts.checkCmd ?? env("CHECK_CMD");
-  const seenFile = opts.seenFile ?? path.resolve(env("SEEN_FILE", `./checker-${key.publicKey.toBase58().slice(0, 8)}.seen.json`));
-  const seen = new Set(fs.existsSync(seenFile) ? JSON.parse(fs.readFileSync(seenFile, "utf8")) : []);
-  const log = opts.log ?? ((...a) => console.log(new Date().toISOString(), ...a));
-  if (!cmd) throw new Error("CHECK_CMD is not set");
+const programError = (e) => { const m = /custom program error: 0x([0-9a-f]+)/i.exec([e.message, ...(e.logs ?? e.transactionLogs ?? [])].join("\n")); return m ? parseInt(m[1], 16) : null; };
+const E = { AlreadyVoted: 15, SideMismatch: 16, Paused: 24 };
 
-  const { queue } = await (await fetch(`${backend}/api/queue`)).json();
+function setup(opts) {
+  const key = opts.keypair ?? Keypair.fromSecretKey(Uint8Array.from(JSON.parse(fs.readFileSync(expand(env("CHECKER_KEY")), "utf8"))));
+  return {
+    key, backend: (opts.backend ?? env("BACKEND", "http://127.0.0.1:8787")).replace(/\/$/, ""),
+    conn: opts.connection ?? new Connection(env("RPC_URL", "http://127.0.0.1:8899"), "confirmed"),
+    I: instructions(opts.programId ?? env("PROGRAM_ID")),
+    log: opts.log ?? ((...a) => console.log(new Date().toISOString(), ...a.map((x) => String(x).replace(/api-key=[^&\s"]+/g, "api-key=…")))),
+  };
+}
+const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${new URL(url).pathname}: HTTP ${r.status}`); return r.json(); };
+
+// One pass over the queue. What is done for each commit is kept in SEEN_FILE step by step: checked → vote on chain → report
+// sent. A step that fails (an RPC or network error) is tried again on the next pass; the proof is not checked twice.
+export async function runOnce(opts = {}) {
+  const { key, backend, conn, I, log } = setup(opts);
+  const cmd = opts.checkCmd ?? env("CHECK_CMD");
+  if (!cmd) throw new Error("CHECK_CMD is not set");
+  const seenFile = opts.seenFile ?? path.resolve(env("SEEN_FILE", `./checker-${key.publicKey.toBase58().slice(0, 8)}.seen.json`));
+  let seen = {};
+  try { seen = JSON.parse(fs.readFileSync(seenFile, "utf8")); } catch { /* first run */ }
+  // older versions kept a plain list that could hold commits whose vote never got through: check those again
+  if (Array.isArray(seen) || !seen || typeof seen !== "object") seen = {};
+  const save = () => { fs.writeFileSync(seenFile + ".tmp", JSON.stringify(seen)); fs.renameSync(seenFile + ".tmp", seenFile); };
+
+  const { queue } = await getJson(`${backend}/api/queue`);
   const done = [];
   for (const item of queue) {
-    if (seen.has(item.commit)) continue;
-    const rec = await (await fetch(`${backend}/api/reveals/${item.commit}`)).json();
-    // never trust the backend: the proof must still reproduce the on-chain hash
-    const again = crypto.createHash("sha256").update(Buffer.concat([Buffer.from(rec.proof, "utf8"), Buffer.from(rec.wallet, "utf8"), Buffer.from(rec.salt, "hex")])).digest("hex");
-    if (again !== rec.hash) { log("skip", item.commit, "hash mismatch"); seen.add(item.commit); continue; }
-    const tmp = path.join(os.tmpdir(), `eureka-proof-${item.commit}.lean`);
-    fs.writeFileSync(tmp, rec.proof);
-    let result;
+    const st = (seen[item.commit] ??= {});
+    if (st.done || Date.now() < (st.notBefore ?? 0)) continue;
     try {
-      result = await new Promise((resolve, reject) => execFile(cmd, [tmp, rec.problem], { timeout: Number(env("CHECK_TIMEOUT_MS", 30 * 60_000)), maxBuffer: 8 << 20 }, (err, stdout) => {
-        if (err && !stdout) return reject(err);
-        try { resolve(JSON.parse(String(stdout).trim().split("\n").pop())); } catch (e) { reject(new Error("check command did not print JSON")); }
-      }));
-    } catch (e) { log("check failed to run", item.commit, e.message); continue; } // retried next round
-    finally { fs.rmSync(tmp, { force: true }); }
+      const rec = await getJson(`${backend}/api/reveals/${item.commit}`);
+      // never trust the backend: the proof must still reproduce the on-chain hash
+      const again = crypto.createHash("sha256").update(Buffer.concat([Buffer.from(rec.proof, "utf8"), Buffer.from(rec.wallet, "utf8"), Buffer.from(rec.salt, "hex")])).digest("hex");
+      if (again !== rec.hash) { log("skip", item.commit, "hash mismatch"); seen[item.commit] = { done: true }; save(); continue; }
 
-    const side = result.side === "false" ? "false" : "true";
-    if (result.passed) {
-      try {
-        const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 }), I.approve({ checker: key.publicKey, author: rec.wallet, hash: rec.hash, id32: rec.problem, side }));
-        const sig = await sendAndConfirmTransaction(conn, tx, [key], { commitment: "confirmed" });
-        log("verdict signed", item.commit, side, sig);
-      } catch (e) { log("verdict not accepted", item.commit, (e.logs ?? [e.message]).join(" | ").slice(0, 300)); }
-    } else log("proof rejected", item.commit, String(result.log ?? "").slice(0, 200));
+      if (!st.result) {
+        const tmp = path.join(os.tmpdir(), `eureka-proof-${item.commit}-${process.pid}.lean`);
+        fs.writeFileSync(tmp, rec.proof);
+        try {
+          const r = await new Promise((resolve, reject) => execFile(cmd, [tmp, rec.problem], { timeout: Number(env("CHECK_TIMEOUT_MS", 30 * 60_000)), maxBuffer: 8 << 20 }, (err, stdout) => {
+            if (err && !stdout) return reject(err);
+            try { resolve(JSON.parse(String(stdout).trim().split("\n").pop())); } catch { reject(new Error("check command did not print JSON")); }
+          }));
+          st.result = { passed: !!r.passed, side: r.side === "false" ? "false" : "true", log: String(r.log ?? "").slice(0, 20000) };
+        } catch (e) { // the check itself did not run: again later, less and less often
+          st.failed = (st.failed ?? 0) + 1; st.notBefore = Date.now() + Math.min(60, 2 ** (st.failed - 1)) * 60_000 - 60_000;
+          log("check failed to run", item.commit, e.message); save(); continue;
+        } finally { fs.rmSync(tmp, { force: true }); }
+        save();
+        if (!st.result.passed) log("proof rejected", item.commit, st.result.log.slice(0, 200));
+      }
 
-    const msg = `eureka-report:${item.commit}:${side}:${result.passed ? 1 : 0}`;
-    const signature = Buffer.from(crypto.sign(null, Buffer.from(msg), crypto.createPrivateKey({ key: Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), Buffer.from(key.secretKey.slice(0, 32))]), format: "der", type: "pkcs8" }))).toString("base64");
-    await fetch(`${backend}/api/reports`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ commit: item.commit, checker: key.publicKey.toBase58(), side, passed: !!result.passed, log: result.log ?? "", signature }) });
-    seen.add(item.commit); done.push({ commit: item.commit, passed: !!result.passed, side });
+      const { passed, side } = st.result;
+      if (passed && !st.voted) {
+        try {
+          const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 }), I.approve({ checker: key.publicKey, author: rec.wallet, hash: rec.hash, id32: rec.problem, side }));
+          const sig = await sendAndConfirmTransaction(conn, tx, [key], { commitment: "confirmed" });
+          log("verdict signed", item.commit, side, sig);
+          st.voted = true;
+        } catch (e) {
+          const code = programError(e);
+          if (code === E.AlreadyVoted) { log("verdict was already on chain", item.commit); st.voted = true; } // an earlier try did land
+          else if (code === E.SideMismatch) { log("another checker signed the other side", item.commit); st.voted = true; }
+          else { log("verdict not sent, will try again", item.commit, e.message.slice(0, 300)); save(); continue; }
+        }
+        save();
+      }
+
+      const msg = `eureka-report:${item.commit}:${side}:${passed ? 1 : 0}`;
+      const signature = Buffer.from(crypto.sign(null, Buffer.from(msg), crypto.createPrivateKey({ key: Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), Buffer.from(key.secretKey.slice(0, 32))]), format: "der", type: "pkcs8" }))).toString("base64");
+      const r = await fetch(`${backend}/api/reports`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ commit: item.commit, checker: key.publicKey.toBase58(), side, passed, log: st.result.log, signature }) });
+      if (!r.ok) throw new Error(`report not taken: HTTP ${r.status}`);
+      seen[item.commit] = { done: true }; save();
+      done.push({ commit: item.commit, passed, side });
+    } catch (e) { log("will try again", item.commit, e.message); save(); } // one commit's trouble does not stop the others
   }
-  fs.writeFileSync(seenFile, JSON.stringify([...seen]));
   return done;
+}
+
+// Every objection stops the clock on chain, without waiting for a mathematician: this checker's key signs the pause.
+// It decides nothing: only two of the three mathematicians can end a pause. After AUTO_PAUSES decided rounds on one
+// claim (someone sending junk again and again) further pauses are left to the mathematicians.
+export async function pauseObjections(opts = {}) {
+  const { key, backend, conn, I, log } = setup(opts);
+  const most = Number(opts.autoPauses ?? env("AUTO_PAUSES", 3));
+  const [{ objections }, state] = await Promise.all([getJson(`${backend}/api/objections`), getJson(`${backend}/api/state`)]);
+  const paused = [];
+  for (const p of state.problems) {
+    if (p.status !== "claimed" || !p.clock || p.clock.paused || state.now >= p.clock.launchAt) continue;
+    const mine = objections.filter((o) => o.problem === p.id32 && o.commit === p.claim.commit);
+    if (!mine.some((o) => o.round === p.clock.round)) continue;
+    if (new Set(mine.filter((o) => o.round < p.clock.round).map((o) => o.round)).size >= most) { log("objection left to the mathematicians", p.id32.slice(0, 12)); continue; }
+    try {
+      const sig = await sendAndConfirmTransaction(conn, new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 100_000 }), I.pause({ signer: key.publicKey, id32: p.id32 })), [key], { commitment: "confirmed" });
+      log("objection: clock paused", p.id32.slice(0, 12), sig); paused.push(p.id32);
+    } catch (e) { if (programError(e) !== E.Paused) log("pause not sent, will try again", p.id32.slice(0, 12), e.message.slice(0, 200)); } // Paused: another checker was faster
+  }
+  return paused;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const once = process.argv.includes("--once");
-  const loop = async () => { try { await runOnce(); } catch (e) { console.error(e.message); } if (!once) setTimeout(loop, Number(env("POLL_MS", 20_000))); };
-  loop();
+  // two loops side by side: a check can take half an hour, an objection must not wait for it
+  const every = (what, ms) => { const go = async () => { try { await what(); } catch (e) { console.error(new Date().toISOString(), String(e.message).replace(/api-key=[^&\s"]+/g, "api-key=…")); } if (!once) setTimeout(go, ms); }; return go(); };
+  every(pauseObjections, Number(env("PAUSE_POLL_MS", 15_000)));
+  every(runOnce, Number(env("POLL_MS", 20_000)));
 }

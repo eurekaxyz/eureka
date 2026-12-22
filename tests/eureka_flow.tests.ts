@@ -154,6 +154,7 @@ const tx = (...ixs: TransactionInstruction[]) => new Transaction().add(ComputeBu
 const err = (n: number) => `custom program error: 0x${n.toString(16)}`;
 const E = { NotAdmin: 2, AlreadyRegistered: 7, AlreadyLaunched: 8, TooEarly: 9, WrongAuthor: 10, NotChecker: 13, NotMathematician: 14, AlreadyVoted: 15, SideMismatch: 16, LaterCommit: 17, NotClaimed: 18, NotPaused: 19, ListUnchanged: 20, ListNotSet: 21, NotInList: 22, WrongProblem: 23, Paused: 24, WindowOver: 25, Closed: 26, BadInput: 4 };
 const WINDOW = 3600n; // the objection window: 60 minutes
+const GRACE = WINDOW / 20n; // launch opens 3 minutes later
 
 // problem record fields (see the layout in lib.rs)
 function problemState(svm: LiteSVM, id: Buffer) {
@@ -299,14 +300,14 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     expect(problemState(svm, ID).author.equals(bob.publicKey)).to.be.true;
   });
 
-  it("objection: only a mathematician pauses; a paused claim cannot launch; 2 of 3 rejections resume the clock with the time left", () => {
+  it("objection: a checker's machine or a mathematician pauses, nobody else; only mathematicians rule; a paused claim cannot launch; 2 of 3 rejections resume the clock with the time left", () => {
     warp(600n); // 10 minutes into the window
     const before = problemState(svm, ID).readyAt;
     fails(E.NotMathematician, [stranger], pauseIx(stranger.publicKey, ID));
-    fails(E.NotMathematician, [checkers[0]], pauseIx(checkers[0].publicKey, ID));
     fails(E.NotPaused, [maths[0]], ruleIx(maths[0].publicKey, ID, problemState(svm, ID).round, 0));
-    send([maths[0]], pauseIx(maths[0].publicKey, ID));
+    send([checkers[0]], pauseIx(checkers[0].publicKey, ID)); // its agent does this by itself for every objection
     fails(E.Paused, [maths[1]], pauseIx(maths[1].publicKey, ID));
+    fails(E.NotMathematician, [checkers[0]], ruleIx(checkers[0].publicKey, ID, problemState(svm, ID).round, 0)); // but it cannot end the pause
     warp(WINDOW); // the paused clock does not run out
     fails(E.Paused, [launcher], launchIx(ID, bob.publicKey, launcher.publicKey, dbcConfig));
     const round = problemState(svm, ID).round;
@@ -332,12 +333,14 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     fails(E.AlreadyVoted, [checkers[1]], approveIx(checkers[1].publicKey, hB(), ID, 1));
   });
 
-  it("Carol's commit gets its second vote now and holds the problem; after 60 untouched minutes anyone launches", () => {
+  it("Carol's commit gets its second vote now and holds the problem; after 60 untouched minutes and the 3 for a last objection anyone launches", () => {
     send([checkers[2]], approveIx(checkers[2].publicKey, hC(), ID, 1));
     expect(problemState(svm, ID).author.equals(carol.publicKey)).to.be.true;
     warp(WINDOW - 5n);
     fails(E.TooEarly, [launcher], launchIx(ID, carol.publicKey, launcher.publicKey, dbcConfig));
-    warp(10n);
+    warp(10n); // the objections are over, the last one may still be on its way to the chain
+    fails(E.TooEarly, [launcher], launchIx(ID, carol.publicKey, launcher.publicKey, dbcConfig));
+    warp(GRACE);
     fails(E.WindowOver, [maths[0]], pauseIx(maths[0].publicKey, ID));
     fails(E.WrongAuthor, [launcher], launchIx(ID, alice.publicKey, launcher.publicKey, dbcConfig));
     send([launcher], launchIx(ID, carol.publicKey, launcher.publicKey, dbcConfig));
@@ -364,7 +367,11 @@ describe("eureka stage 3: open list, commit, 2-of-3 verdict, 60 minutes of objec
     send([bob], commitIx(bob.publicKey, h2, id, "Weeks 002", "WK002", "https://eureka.example/wk002.json"));
     send([checkers[1]], approveIx(checkers[1].publicKey, h2, id, 0));
     send([checkers[2]], approveIx(checkers[2].publicKey, h2, id, 0));
-    send([maths[2]], pauseIx(maths[2].publicKey, id));
+    warp(WINDOW + GRACE - 1n); // the very last second: the pause still gets in before a launch can
+    fails(E.TooEarly, [launcher], launchIx(id, bob.publicKey, launcher.publicKey, dbcConfig));
+    send([checkers[2]], pauseIx(checkers[2].publicKey, id));
+    warp(WINDOW);
+    fails(E.Paused, [launcher], launchIx(id, bob.publicKey, launcher.publicKey, dbcConfig));
     const r2 = problemState(svm, id).round;
     send([maths[0]], ruleIx(maths[0].publicKey, id, r2, 2));
     send([maths[2]], ruleIx(maths[2].publicKey, id, r2, 2));

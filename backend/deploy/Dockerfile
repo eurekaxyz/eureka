@@ -4,6 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY chain.mjs server.mjs ./
+COPY card ./card
 # files may arrive readable by their owner only (copied from a Mac): let the node user read them
 RUN chmod -R a+rX /app && mkdir -p /data && chown node:node /data
 USER node

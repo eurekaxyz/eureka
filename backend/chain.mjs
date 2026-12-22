@@ -37,6 +37,9 @@ export const SIZES = { config: 305, problem: 443, commit: 358, verdict: 44, ruli
 const pk = (d, o) => new PublicKey(d.subarray(o, o + 32));
 const str = (d, o, cap) => { const n = Math.min(d[o], cap); return d.subarray(o + 1, o + 1 + n).toString("utf8"); };
 const i64 = (d, o) => Number(d.readBigInt64LE(o));
+// launch opens this long after the objections end, so that the last objection can still stop the clock (Config::grace in lib.rs)
+export const graceSeconds = (objectionSeconds) => Math.floor(objectionSeconds / 20);
+
 const tagOf = (d) => d.subarray(0, 8).toString("latin1");
 const bits = (b) => [0, 1, 2].filter((i) => b & (1 << i));
 
@@ -94,7 +97,8 @@ export function instructions(programId) {
       const c = A.commit(author, Buffer.from(hash, "hex"));
       return ix("eu:apprv", [acc(A.config), acc(checker, true, true), acc(A.verdict(c), true), acc(c), acc(A.problem(Buffer.from(id32, "hex")), true), acc(sys)], Buffer.from([side === "true" || side === 1 ? 1 : 0]));
     },
-    pause: ({ mathematician, id32 }) => ix("eu:pause", [acc(A.config), acc(mathematician, false, true), acc(A.problem(Buffer.from(id32, "hex")), true)]),
+    // a mathematician or a checker
+    pause: ({ signer, id32 }) => ix("eu:pause", [acc(A.config), acc(signer, false, true), acc(A.problem(Buffer.from(id32, "hex")), true)]),
     rule: ({ mathematician, id32, round, vote }) => {
       const id = Buffer.from(id32, "hex");
       return ix("eu:rule_", [acc(A.config), acc(mathematician, true, true), acc(A.ruling(id, round), true), acc(A.problem(id), true), acc(sys)],

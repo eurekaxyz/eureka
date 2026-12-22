@@ -7,9 +7,11 @@
 //! - an author commits a hash of the proof (tied to his wallet) from his own wallet;
 //! - a claim stands once 2 of 3 independent checkers sign the same verdict on that commit;
 //!   an earlier commit with its own 2-of-3 verdict replaces a later one;
-//! - then the objection window (set at init; Eureka uses 60 minutes): any of the 3 mathematicians pauses the clock,
-//!   2 of 3 decide to withdraw the claim or let the clock run on;
-//! - after that anyone may launch: the coin's mint is a PDA of this program (seeds "mint", id), the
+//! - then the objection window (set at init; Eureka uses 60 minutes): any checker (their agents do it by themselves
+//!   for every objection) or mathematician pauses the clock, 2 of 3 mathematicians decide to withdraw the claim or
+//!   let the clock run on;
+//! - launch opens a twentieth of the window later (3 minutes for 60), so an objection sent in the last second can
+//!   still stop the clock; then anyone may launch: the coin's mint is a PDA of this program (seeds "mint", id), the
 //!   Meteora DBC pool (paired with SOL) is created by a CPI and the creator role goes to the author.
 
 use solana_account_info::{next_account_info, AccountInfo};
@@ -248,6 +250,10 @@ struct Config {
     maths: [Pubkey; 3],
     root: [u8; 32],
     window: i64,
+}
+impl Config {
+    /// between the end of the objections and the launch: time for the last objection to reach the chain
+    fn grace(&self) -> i64 { self.window / 20 }
 }
 
 fn load_config(program_id: &Pubkey, config: &AccountInfo) -> Result<Config, ProgramError> {
@@ -535,10 +541,11 @@ fn approve(program_id: &Pubkey, accounts: &[AccountInfo], data: &[u8]) -> Progra
 fn pause(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
     let it = &mut accounts.iter();
     let config = next_account_info(it)?;
-    let math = next_account_info(it)?;
+    let who = next_account_info(it)?;
     let problem = next_account_info(it)?;
     let cfg = load_config(program_id, config)?;
-    member(&cfg.maths, math).ok_or(EurekaError::NotMathematician)?;
+    // stopping the clock only delays a launch, so the checkers' machines may do it too; what follows is for the mathematicians
+    member(&cfg.maths, who).or(member(&cfg.checkers, who)).ok_or(EurekaError::NotMathematician)?;
     check_problem(program_id, problem)?;
     let t = now()?;
     let mut d = problem.try_borrow_mut_data()?;
@@ -548,8 +555,8 @@ fn pause(program_id: &Pubkey, accounts: &[AccountInfo]) -> ProgramResult {
     if rd_i64(&d, P_PAUSED)? != 0 {
         return Err(EurekaError::Paused.into());
     }
-    if t >= rd_i64(&d, P_READY)? {
-        return Err(EurekaError::WindowOver.into()); // the window is over: nothing to pause
+    if t >= rd_i64(&d, P_READY)?.checked_add(cfg.grace()).ok_or(EurekaError::BadInput)? {
+        return Err(EurekaError::WindowOver.into()); // launch is open: nothing to pause
     }
     wr(&mut d, P_PAUSED, &t.to_le_bytes())?;
     msg!("eureka: objection, clock paused");
@@ -661,7 +668,7 @@ fn launch(program_id: &Pubkey, accounts: &[AccountInfo], id: &[u8; 32]) -> Progr
         if rd32(&d, P_AUTHOR)? != *author.key {
             return Err(EurekaError::WrongAuthor.into());
         }
-        if now()? < rd_i64(&d, P_READY)? {
+        if now()? < rd_i64(&d, P_READY)?.checked_add(cfg.grace()).ok_or(EurekaError::BadInput)? {
             return Err(EurekaError::TooEarly.into());
         }
         (rd_str(&d, P_NAME, 32)?.to_vec(), rd_str(&d, P_SYMBOL, 10)?.to_vec(), rd_str(&d, P_URI, 200)?.to_vec())
