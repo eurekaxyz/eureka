@@ -1,0 +1,32 @@
+# Brings this repository up to date with what runs at eurekadotfun.xyz. Started by hand with the archive's sha256, so only
+# the exact archive that was checked beforehand gets in. The workflows themselves are never touched.
+name: update
+on:
+  workflow_dispatch:
+    inputs:
+      sha256: { description: "sha256 of https://eurekadotfun.xyz/source.zip", required: true }
+      message: { description: "What changed", required: true }
+permissions: { contents: write }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { SHA: "${{ inputs.sha256 }}", MESSAGE: "${{ inputs.message }}" }
+        run: |
+          set -eu
+          curl -fsSL -o "$RUNNER_TEMP/source.zip" https://eurekadotfun.xyz/source.zip
+          echo "$SHA  $RUNNER_TEMP/source.zip" | sha256sum -c
+          unzip -q "$RUNNER_TEMP/source.zip" -d "$RUNNER_TEMP/source"
+          rm -rf "$RUNNER_TEMP/source/eureka/.github/workflows"
+          rsync -a --delete --exclude .git --exclude .github/workflows "$RUNNER_TEMP/source/eureka/" ./
+          node catalog/tools/list.mjs verify
+          git config user.name "Eureka"
+          git config user.email "372043418+eurekaxyz@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "nothing changed"; exit 0; }
+          git commit -q -m "$MESSAGE"
+          git push -q
+          git show --stat --oneline HEAD | tail -40
