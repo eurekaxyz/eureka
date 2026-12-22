@@ -102,12 +102,20 @@ cd program && cargo-build-sbf --tools-version v1.57 --arch v3 --sbf-out-dir buil
 cd ../backend && npm ci && npm test
 ```
 
+**The proofs.** Turn a clean Linux machine into a checker, with a seat or without one ([more](checker)):
+
+```bash
+curl -fsSLO https://eurekadotfun.xyz/checker.sh
+sudo bash checker.sh
+```
+
 ## What is in here
 
 | Path | What |
 |---|---|
 | [`program/`](program) | The launch program, in Rust, no framework |
 | [`catalog/`](catalog) | The open list, both Lean statements of every problem, and the tools that build it |
+| [`checker/`](checker) | One script that sets up a checker on your own machine |
 | [`backend/checker/`](backend/checker) | The proof checker, its sandbox and its self-test |
 | [`backend/`](backend) | The API, the checker agent and the mathematicians' tool |
 | [`agent/`](agent) | A command-line tool and MCP server for AI agents and people, one file |

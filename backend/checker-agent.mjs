@@ -13,8 +13,13 @@
 //   {"passed": true|false, "side": "true"|"false", "log": "..."}      the proof was judged
 //   {"error": "setup", "log": "..."}       something is wrong with this machine: no verdict, tried again until it works
 //   {"error": "resources", "log": "..."}   out of time or memory: tried HEAVY_TRIES times, then the proof counts as not passed
-// The real command (Lean + Comparator against the catalog statements) is stage 1A and runs in a sandbox
-// without network. The key file never leaves this machine and is never printed.
+// The real command (checker/check-lean.py: Lean's comparator against the listed statement) runs in a sandbox without
+// network. The key file never leaves this machine and is never printed.
+//
+// EUREKA_LIST names the problem list on this machine. Without it (the kit in ../checker) the agent asks the backend for the
+// two statements, takes them only if their hashes are the ones on chain, and hands CHECK_CMD a list of that one problem.
+//
+// A key that is not one of the three checkers on chain observes: it checks every proof and logs the result, and signs nothing.
 import { execFile } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -41,7 +46,27 @@ function setup(opts) {
 }
 const seenFileOf = (opts, key) => opts.seenFile ?? path.resolve(env("SEEN_FILE", `./checker-${key.publicKey.toBase58().slice(0, 8)}.seen.json`));
 const readSeen = (f) => { try { const s = JSON.parse(fs.readFileSync(f, "utf8")); return s && typeof s === "object" && !Array.isArray(s) ? s : {}; } catch { return {}; } }; // first run, or the old format (a plain list): check again
+const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const getJson = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${new URL(url).pathname}: HTTP ${r.status}`); return r.json(); };
+
+// is this key one of the three on chain? (it can only change with the program's config, so a yes is kept)
+const members = new Map();
+async function isChecker({ conn, I, key }) {
+  const id = `${I.A.config.toBase58()} ${key.publicKey.toBase58()}`;
+  if (!members.get(id)) { const c = await conn.getAccountInfo(I.A.config, "confirmed"); members.set(id, !!c && !!decode(c.data)?.checkers?.some((k) => k.equals(key.publicKey))); }
+  return members.get(id);
+}
+
+// The two statements of one problem, from the backend, as a list of one for CHECK_CMD. The backend is not trusted with
+// them: only text with exactly the hashes given here (the chain's, or the public list's) is used.
+export async function oneProblemList(backend, id32, hashes, dir) {
+  const p = await getJson(`${backend}/api/problems/${id32}`), files = { true: p.statementTrue, false: p.statementFalse };
+  for (const side of ["true", "false"]) if (typeof files[side] !== "string" || sha(files[side]) !== hashes[side]) throw new Error(`the backend's ${side} statement is not the one on chain`);
+  fs.mkdirSync(dir, { recursive: true });
+  for (const side of ["true", "false"]) fs.writeFileSync(path.join(dir, `${side}.lean`), files[side]);
+  fs.writeFileSync(path.join(dir, "list.json"), JSON.stringify({ problems: [{ id: p.id ?? id32, id32, lean: { true: "true.lean", false: "false.lean" }, statement_true: hashes.true, statement_false: hashes.false }] }));
+  return path.join(dir, "list.json");
+}
 
 // One pass over the queue. What is done for each commit is kept in SEEN_FILE step by step: checked → vote on chain → report
 // sent. A step that fails (an RPC or network error) is tried again on the next pass; the proof is not checked twice.
@@ -54,8 +79,11 @@ export async function runOnce(opts = {}) {
 
   const { queue } = await getJson(`${backend}/api/queue`);
   const done = [];
+  if (!queue.length) return done;
+  const observer = !(await isChecker({ conn, I, key }));
   for (const item of queue) {
     const st = (seen[item.commit] ??= {});
+    if (observer && st.observed) continue;
     // it has two votes and is next in line again (the earlier commit was withdrawn): this checker's vote, sent once more, gives it the problem
     if (st.done && item.passed && st.voted) {
       try {
@@ -79,10 +107,11 @@ export async function runOnce(opts = {}) {
         if (st.running) { st.heavy = (st.heavy ?? 0) + 1; log("the last run of this check never ended", item.commit); }
         const tooHeavy = (why) => { st.result = { passed: false, side: "true", log: `Not passed: ${st.heavy} runs ended without a result.\n${why}`.slice(0, 20000) }; };
         if ((st.heavy ?? 0) >= HEAVY_TRIES) tooHeavy("The checker stopped while running it.");
-        const tmp = path.join(os.tmpdir(), `eureka-proof-${item.commit}-${process.pid}.lean`);
+        const tmp = path.join(os.tmpdir(), `eureka-proof-${item.commit}-${process.pid}.lean`), listDir = `${tmp}.list`;
         if (!st.result) try {
+          const list = env("EUREKA_LIST") || await oneProblemList(backend, rec.problem, { true: prob.statementTrue, false: prob.statementFalse }, listDir);
           fs.writeFileSync(tmp, rec.proof); st.running = true; save();
-          const r = await new Promise((resolve, reject) => execFile(cmd, [tmp, rec.problem, prob.statementTrue, prob.statementFalse], { timeout: Number(env("CHECK_TIMEOUT_MS", 6 * 3600_000)), maxBuffer: 8 << 20 }, (err, stdout) => {
+          const r = await new Promise((resolve, reject) => execFile(cmd, [tmp, rec.problem, prob.statementTrue, prob.statementFalse], { timeout: Number(env("CHECK_TIMEOUT_MS", 6 * 3600_000)), maxBuffer: 8 << 20, env: { ...process.env, EUREKA_LIST: list } }, (err, stdout) => {
             if (err && !stdout) return reject(err);
             try { resolve(JSON.parse(String(stdout).trim().split("\n").pop())); } catch { reject(new Error("check command did not print JSON")); }
           }));
@@ -95,13 +124,17 @@ export async function runOnce(opts = {}) {
         } catch (e) { // the check itself did not run: again later, less and less often
           st.failed = (st.failed ?? 0) + 1; st.notBefore = Date.now() + Math.min(60, 2 ** (st.failed - 1)) * 60_000 - 60_000;
           st.running = false; log("check gave no result", item.commit, e.message); save(); continue;
-        } finally { fs.rmSync(tmp, { force: true }); }
+        } finally { fs.rmSync(tmp, { force: true }); fs.rmSync(listDir, { recursive: true, force: true }); }
         st.running = false;
         save();
         if (!st.result.passed) log("proof rejected", item.commit, st.result.log.slice(0, 200));
       }
 
       const { passed, side } = st.result;
+      if (observer) { // the result stays in the file: if this key is given a seat while the proof still waits, it votes then
+        st.observed = true; save(); log("observed, nothing signed:", item.commit, passed ? `passes, side ${side}` : "does not pass");
+        done.push({ commit: item.commit, passed, side, observed: true }); continue;
+      }
       if (passed && !st.voted) {
         try {
           const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 200_000 }), I.approve({ checker: key.publicKey, author: rec.wallet, hash: rec.hash, id32: rec.problem, side }));
@@ -136,6 +169,7 @@ export async function pauseObjections(opts = {}) {
   const most = Number(opts.autoPauses ?? env("AUTO_PAUSES", 3));
   const [{ objections }, state] = await Promise.all([getJson(`${backend}/api/objections`), getJson(`${backend}/api/state`)]);
   const paused = [];
+  if (!state.config?.checkers.includes(key.publicKey.toBase58())) return paused; // an observer
   for (const p of state.problems) {
     if (p.status !== "claimed" || !p.clock || p.clock.paused || state.now >= p.clock.launchAt) continue;
     // also one that came in while the clock was already stopped for another: it stays open until two mathematicians answer it
@@ -156,6 +190,7 @@ export async function holdLaunches(opts = {}) {
   const { key, backend, conn, I, log } = setup(opts);
   const [{ queue }, state] = await Promise.all([getJson(`${backend}/api/queue`), getJson(`${backend}/api/state`)]);
   const seen = readSeen(seenFileOf(opts, key)), ahead = opts.ahead ?? (state.config?.objectionSeconds ?? 3600) / 12, held = [];
+  if (!state.config?.checkers.includes(key.publicKey.toBase58())) return held; // an observer
   for (const p of state.problems) {
     if (p.status !== "claimed" || !p.clock || p.clock.paused || state.now >= p.clock.launchAt || p.clock.launchAt - state.now > ahead) continue;
     const e = queue.find((q) => q.problem === p.id32 && q.commitTime < p.claim.commitTime && (seen[q.commit]?.result ?? seen[q.commit])?.passed !== false);
@@ -168,6 +203,18 @@ export async function holdLaunches(opts = {}) {
   return held;
 }
 
+// What the person who runs this machine should know: is this key a checker, can it pay, is it set to the program that is live.
+export async function health(opts = {}) {
+  const { key, backend, conn, I } = setup(opts), [live, lamports, member] = await Promise.all([getJson(`${backend}/api/health`), conn.getBalance(key.publicKey), isChecker({ conn, I, key })]);
+  return { address: key.publicKey.toBase58(), checker: member, sol: lamports / 1e9, low: lamports < 10_000_000, programId: I.A.programId.toBase58(), liveProgramId: live.programId };
+}
+const report = async (opts = {}) => {
+  const h = await health(opts), { log } = setup(opts);
+  log(h.checker ? "checker" : "observer (this key has no seat on chain)", h.address, `${h.sol} SOL`);
+  if (h.checker && h.low) log("LOW BALANCE: a vote costs about 0.0012 SOL, send some to", h.address);
+  if (h.programId !== h.liveProgramId) log(`ATTENTION: the site runs program ${h.liveProgramId}, this machine is set to ${h.programId}. Find out why before you change PROGRAM_ID`);
+};
+
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
   const once = process.argv.includes("--once");
   // two loops side by side: a check can take half an hour, an objection must not wait for it
@@ -175,4 +222,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   every(pauseObjections, Number(env("PAUSE_POLL_MS", 15_000)));
   every(holdLaunches, Number(env("PAUSE_POLL_MS", 15_000)));
   every(runOnce, Number(env("POLL_MS", 20_000)));
+  if (!once) every(report, 3600_000);
 }

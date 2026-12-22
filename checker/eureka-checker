@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# The command of an installed checker (install.sh puts it in /usr/local/bin).
+set -uo pipefail
+E=/opt/eureka-checker; S=$E/src; U=eureka-checker
+usage() { cat <<END
+eureka-checker address              this checker's public address
+eureka-checker status               is it running, has it a seat, can it pay for its votes, what waits for a check
+eureka-checker logs                 what it does, live (Ctrl-C to leave)
+eureka-checker check <file> <id>    run the check on a proof file for a problem, e.g. check Proof.lean erdos-242
+eureka-checker check <commit>       run the check again on a proof that was revealed, by its commit address
+eureka-checker test                 the self-test
+eureka-checker update [commit]      show what changed in the code since, ask, then install it
+eureka-checker remove               take everything off this machine; asks first
+END
+}
+[ "${1:-}" ] || { usage; exit 0; }
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+# everything runs the way the service does: same user, same settings, same limits
+inside() { systemd-run --quiet --wait --pipe --collect --uid=$U -p WorkingDirectory=$S/backend -p EnvironmentFile=$E/checker.env -p MemoryMax=85% -p TasksMax=1024 -p NoNewPrivileges=yes -p PrivateTmp=yes "$@"; }
+tool() { inside $E/node/bin/node $S/backend/checker-tool.mjs "$@"; }
+case "$1" in
+  address) tool address ;;
+  status) echo "service:   $(systemctl is-active eureka-checker)"; echo "code:      $(git -C $S log -1 --format='%h, %cs, %s')"; tool status ;;
+  logs) exec journalctl -u eureka-checker -n 100 -f -o cat ;;
+  test) inside python3 $S/backend/checker/selftest/selftest.py ;;
+  check)
+    if [ $# = 3 ]; then [ -f "$2" ] || { echo "no such file: $2"; exit 2; }; tool check "$3" < "$2"
+    elif [ $# = 2 ]; then tool commit "$2"; else usage; exit 2; fi ;;
+  update)
+    git -C $S fetch -q origin || exit 1
+    to=${2:-origin/main}; now=$(git -C $S rev-parse HEAD); new=$(git -C $S rev-parse -q --verify "$to^{commit}") || { echo "no such commit: $to"; exit 2; }
+    [ "$now" = "$new" ] && { echo "already at ${now:0:7}"; exit 0; }
+    echo "Changes from ${now:0:7} to ${new:0:7}:"; git -C $S log --format='  %h %cs %s' $now..$new
+    git -C $S diff --stat $now $new -- backend checker catalog/lib
+    echo; echo "Read them: https://github.com/eurekaxyz/eureka/compare/${now:0:12}...${new:0:12}"
+    read -r -p "Install this version? [y/N] " a; [ "$a" = y ] || [ "$a" = Y ] || { echo "nothing changed"; exit 0; }
+    T=$(mktemp); git -C $S show $new:checker/install.sh > $T && bash $T --ref $new; code=$?; rm -f $T; exit $code ;;
+  remove)
+    echo "This stops the checker and deletes $E, except your key, which moves to /root/eureka-checker-key.json."
+    read -r -p "Type remove to go on: " a; [ "$a" = remove ] || { echo "nothing changed"; exit 0; }
+    systemctl disable -q --now eureka-checker; rm -f /etc/systemd/system/eureka-checker.service; systemctl daemon-reload
+    if [ -f $E/keys/checker.json ]; then
+      K=/root/eureka-checker-key.json; [ -e $K ] && K=/root/eureka-checker-key.$(date +%s).json
+      install -m 400 -o root -g root $E/keys/checker.json $K || { echo "the key could not be saved: nothing deleted"; exit 1; }; echo "key: $K"
+    fi
+    [ -f /etc/apparmor.d/bwrap-eureka-checker ] && { apparmor_parser -R /etc/apparmor.d/bwrap-eureka-checker 2>/dev/null; rm -f /etc/apparmor.d/bwrap-eureka-checker; }
+    rm -rf $E; userdel $U 2>/dev/null; rm -f /usr/local/bin/eureka-checker; echo "removed" ;;
+  *) usage; exit 2 ;;
+esac

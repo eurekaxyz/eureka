@@ -6,7 +6,8 @@ The chain is the source of truth. The server holds no keys: it takes reveals, ch
 |---|---|
 | `server.mjs` | the HTTP API |
 | `chain.mjs` | addresses, instructions and account layouts, the same as in `program/src/lib.rs` |
-| `checker-agent.mjs` | runs on a checker's own machine: takes the queue, checks the hash and the proof, signs the vote with that checker's key; stops the clock when someone objects, and holds a launch back while an earlier commit is being checked. A step that fails is tried again |
+| `checker-agent.mjs` | runs on a checker's own machine: takes the queue, checks the hash and the proof, signs the vote with that checker's key; stops the clock when someone objects, and holds a launch back while an earlier commit is being checked. A step that fails is tried again. With a key that has no seat it only observes. [`../checker`](../checker) sets it up on a machine |
+| `checker-tool.mjs` | behind the `eureka-checker` command: status, and the check by hand |
 | `dev.mjs` | the site and the API together on your own machine |
 | `ops.mjs` | the mathematicians' tool: see objections, pause, vote and say why |
 | `admin.mjs` | set up the program and put a new list root on chain |

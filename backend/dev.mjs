@@ -32,6 +32,7 @@ http.createServer((req, res) => {
   // the starter project is packed on the Lean machine (deploy/make-kit.py), so here the published one is used
   if (p === "/eureka-lean.zip") { res.writeHead(302, { location: "https://eurekadotfun.xyz/eureka-lean.zip" }); return res.end(); }
   if (p === "/eureka.mjs") return send("js", fs.readFileSync(path.join(HERE, "../agent/eureka.mjs"))); // the tool for agents
+  if (p === "/checker.sh") return send("sh", fs.readFileSync(path.join(HERE, "../checker/install.sh"))); // sets up a checker
   const file = path.join(SITE, path.normalize(p)), type = path.extname(file).slice(1);
   if (file.startsWith(SITE + path.sep) && TYPES[type] && fs.existsSync(file)) return send(type, fs.readFileSync(file));
   res.writeHead(404); res.end("not found");

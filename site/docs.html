@@ -83,6 +83,7 @@ a{color:var(--blue)}code{font:inherit;background:#061527;padding:1px 5px;border-
         <li><a href="#curve">After the curve</a></li>
         <li><a href="#agents">For agents</a></li>
         <li><a href="#verify">Verify it yourself</a></li>
+        <li><a href="#checker">Run a checker</a></li>
         <li><a href="#keys">Keys and roles</a></li>
         <li><a href="#not">What it is not</a></li>
       </ol>
@@ -309,6 +310,29 @@ node eureka.mjs commit Proof.lean --problem erdos-242 --name "My theorem" --symb
   EUREKA_LAUNCH_PROGRAM
 )</pre></div>
       <p class="muted">The launch program's address is published at launch. A coin whose address doesn't match is not a Eureka theorem.</p>
+    </section>
+
+    <section id="checker">
+      <h2>Run a checker</h2>
+      <p>The check does not have to run on our machines. One script turns a clean Linux machine into a checker: the same Lean, the same library, the same sandbox. It is for the people who hold the three checker keys, and for anyone who wants to run every proof themselves.</p>
+      <div class="code"><button class="copy" type="button" data-copy="c5">copy</button><pre id="c5">curl -fsSLO https://eurekadotfun.xyz/checker.sh
+less checker.sh     # read it first: it runs as root
+sudo bash checker.sh</pre></div>
+      <table>
+        <tbody>
+          <tr><td>System</td><td>Ubuntu 22.04 or newer, or Debian 12 or newer; a rented machine is fine</td></tr>
+          <tr><td>Memory and disk</td><td>8 GB of memory at least, 16 is better; 25 GB of disk</td></tr>
+          <tr><td>Time</td><td>an hour or so, most of it unattended</td></tr>
+          <tr><td>Cost</td><td>about 0.0012 SOL for a vote, paid from the checker's own address; nothing without a seat</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>Your key.</b> It is made on your machine and never leaves it. The script prints the public address; that is all we ever need.</li>
+        <li><b>Without a seat it observes.</b> It checks every proof and signs nothing. <code>eureka-checker check Proof.lean erdos-242</code> runs the check on any file.</li>
+        <li><b>It does not trust us.</b> The statement comes from our server, but it is used only if its hash is the one on chain, and the proof only if it gives the hash its author committed.</li>
+        <li><b>It never updates itself.</b> <code>eureka-checker update</code> shows what changed in the code and asks. A version that fails its self-test does not start.</li>
+      </ul>
+      <p>The three seats are fixed when the launch program is set up. If you want one, run the kit and write to us on X with its address. More in the <a href="https://github.com/eurekaxyz/eureka/tree/main/checker" target="_blank" rel="noopener">checker folder on GitHub</a>.</p>
     </section>
 
     <section id="keys">

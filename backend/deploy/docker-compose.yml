@@ -1,5 +1,5 @@
 # One small server: Caddy (https, the static site) + the launchpad API. Checkers and mathematicians run elsewhere,
-# each on their own machine with their own key (see checker.env.example and ops.mjs).
+# each on their own machine with their own key (see ../../checker and ../ops.mjs).
 #   cp deploy/.env.example deploy/.env && edit it, then: docker compose -f deploy/docker-compose.yml up -d --build
 services:
   api:

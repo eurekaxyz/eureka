@@ -11,7 +11,7 @@ import { decode } from "../chain.mjs";
 import { ops, signMessage } from "../ops.mjs";
 import { instructions, commitHash, addresses } from "../chain.mjs";
 import { createServer } from "../server.mjs";
-import { holdLaunches, pauseObjections, runOnce } from "../checker-agent.mjs";
+import { health, holdLaunches, oneProblemList, pauseObjections, runOnce } from "../checker-agent.mjs";
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
 const SO = path.resolve(HERE, "../../program/build/eureka_launch.so");
@@ -157,6 +157,21 @@ try {
   // ---- checkers
   [st, res] = await api("GET", "/api/queue"); assert.equal(res.queue.length, 2);
   const agent = (k) => runOnce({ keypair: k, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), checkCmd: path.join(HERE, "fake-check.sh"), seenFile: path.join(tmp, `seen-${k.publicKey.toBase58()}.json`), log: (...a) => console.log('     agent:', ...a.slice(1).map(String)) });
+  // a machine without a seat observes: it checks, gets the statements that are on chain, and signs nothing
+  {
+    const bystander = Keypair.generate(), saw = path.join(tmp, "saw.json"), look = path.join(tmp, "look.sh"), log = [];
+    fs.writeFileSync(look, `#!/bin/bash\n[ -f "${saw}" ] || { cat "$EUREKA_LIST"; cat "$(dirname "$EUREKA_LIST")/true.lean"; } > "${saw}"\nexec "${path.join(HERE, "fake-check.sh")}" "$@"\n`, { mode: 0o755 });
+    const o = { keypair: bystander, backend: API, connection: conn, programId: programKp.publicKey.toBase58(), checkCmd: look, seenFile: path.join(tmp, "bystander.json"), log: (...a) => log.push(a.join(" ")) };
+    assert.deepEqual((await runOnce(o)).map((d) => [d.passed, d.observed]).sort(), [[false, true], [true, true]]);
+    assert.deepEqual(await runOnce(o), []); assert.deepEqual(await pauseObjections(o), []); assert.deepEqual(await holdLaunches(o), []);
+    const [l1, ...rest] = fs.readFileSync(saw, "utf8").split("}]}"); assert.equal(JSON.parse(l1 + "}]}").problems[0].statement_true, P.statement_true);
+    assert.equal(crypto.createHash("sha256").update(rest.join("}]}")).digest("hex"), P.statement_true);
+    assert.equal(fs.readdirSync(os.tmpdir()).filter((x) => x.startsWith(`eureka-proof-`) && x.includes(`-${process.pid}.`)).length, 0);
+    [st, res] = await api("GET", `/api/reveals/${commitA}`); assert.equal(res.reports.length, 0); assert.equal(await conn.getAccountInfo(A.verdict(A.commit(alice.publicKey, Buffer.from(hashA, "hex")))), null);
+    const h = await health(o), c = await health({ ...o, keypair: checkers[0] }); assert.deepEqual([h.checker, h.sol, c.checker, c.low, c.programId === c.liveProgramId], [false, 0, true, false, true]);
+    await assert.rejects(oneProblemList(API, P.id32, { true: P.statement_true, false: "0".repeat(64) }, path.join(tmp, "no")), /not the one on chain/); assert.equal(fs.existsSync(path.join(tmp, "no")), false);
+    ok("a machine without a seat observes: it checks against the statements that are on chain and signs nothing; a statement with another hash is refused");
+  }
   // the Solana node is down when checker 1 has its result: the vote must not be lost, and the proof is not checked again
   let ran = 0, sends = 0;
   const counted = path.join(tmp, "counted.sh"), counter = path.join(tmp, "ran");
