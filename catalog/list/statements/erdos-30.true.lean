@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-30`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/30.lean` at 5f895c05f41b, theorem `erdos_30`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/30.lean` at e1e1fae55a4e, theorem `erdos_30`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -65,5 +65,5 @@ open scoped Asymptotics Pointwise
 Is it true that, for every $\varepsilon > 0$, $h(N) = \sqrt N + O_{\varepsilon}(N^\varepsilon)$
 -/
 theorem _root_.eureka_erdos_30 :
-    ∀ᵉ (ε > 0), (fun N => h N - (N : Real).sqrt) =O[atTop] fun N => (N : ℝ)^(ε : ℝ) := by
+    ∀ ε > 0, (fun N => h N - (N : Real).sqrt) =O[atTop] fun N => (N : ℝ)^(ε : ℝ) := by
   sorry

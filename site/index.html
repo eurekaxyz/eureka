@@ -870,16 +870,14 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
     };
     const hands = (color) => { const [ox, oy] = at(3), u = S / 16; g.fillStyle = color; for (let r = 0; r < 6; r++) g.fillRect(ox + 8 * u, oy + (8 - r) * u, u + .3, u + .3); for (let r = 0; r < 4; r++) g.fillRect(ox + (8 + r) * u, oy + 8 * u, u + .3, u + .3); };
     const glow = (x, k) => { const r = g.createRadialGradient(x, cy, S * .1, x, cy, S * 1.15); r.addColorStop(0, `rgba(74,148,255,${.42 * k})`); r.addColorStop(1, "rgba(74,148,255,0)"); g.fillStyle = r; g.fillRect(x - S * 1.2, 0, S * 2.4, H); };
+    // the object as it stands at a moment: the proof is written line by line, the shackle drops shut. Pixels that are not there
+    // yet are left out, never painted over: there is a glow behind them
+    const cells = (i, q) => i === 0 ? shapes[0].filter((p) => { const x = Math.round(p.x * 16), k = Math.floor((Math.round(p.y * 16) - 3) / 2), f = Math.max(0, Math.min(1, Math.min(1, q * 1.5) * 6 - k)); return !p.text || f === 1 || x < 4 + Math.floor(f * 8); })
+      : i === 1 && q < .22 ? shapes[1].map((p) => (p.y < 5 / 16 ? { ...p, y: p.y - (q < .12 ? 2 : 1) / 16 } : p)) : shapes[i];
     // each stop does its own small thing while the object stands there
     const alive = (i, q, ms) => {
       const [ox, oy] = at(i), u = S / 16, px = (x, y, w = 1, h = 1, c = "#fff") => { g.fillStyle = c; g.fillRect(ox + x * u, oy + y * u, w * u + .3, h * u + .3); };
-      if (i === 0) { // the proof is being written
-        const left = 1 - Math.min(1, q * 1.5); const rows = [3, 5, 7, 9, 11, 13];
-        rows.forEach((y, k) => { const f = Math.max(0, Math.min(1, (1 - left) * rows.length - k)); if (f < 1) px(4 + Math.floor(f * 8), y, 8 - Math.floor(f * 8) + (y > 11 ? 0 : .01), y > 11 ? 2 : 1, "#020914"); });
-      } else if (i === 1 && q < .22) { // the shackle drops shut
-        g.fillStyle = "#020914"; g.fillRect(ox, oy - 3 * u, S, 8 * u); const up = q < .12 ? 2 : 1;
-        shapes[1].filter((p) => p.y < 5 / 16).forEach((p) => { g.fillStyle = rgb(p.c); g.fillRect(ox + p.x * S, oy + p.y * S - up * u, u + .3, u + .3); });
-      } else if (i === 2) { // Lean reads it line by line
+      if (i === 2) { // Lean reads it line by line
         const y = Math.floor((ms / 90) % 20) - 2; if (q < .8 && y >= 0 && y < 16) { g.globalAlpha = .75; px(-1, y, 18, 1, "#8ec5ff"); g.globalAlpha = 1; }
       } else if (i === 3) { // the hour goes round
         const a = Math.floor(q * 12) / 12 * Math.PI * 2 - Math.PI / 2;
@@ -908,8 +906,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       if (phase === "hold") {
         track(xs[step]); glow(xs[step], 1);
         for (let i = 0; i < N; i++) if (i !== step) paint(i, shapes[i], i < step ? "past" : "ahead");
-        if (last) crisp(); else paint(step, shapes[step], "now");
-        const q = pinned ? (ms % hold) / hold : Math.min(1, ms / hold); alive(step, q, ms); mark(step, pinned ? 1 : q);
+        const q = pinned ? (ms % hold) / hold : Math.min(1, ms / hold); if (last) crisp(); else paint(step, cells(step, q), "now");
+        alive(step, q, ms); mark(step, pinned ? 1 : q);
         if (!pinned && ms >= hold) { if (last) { step = 0; t0 = now; } else { flight = launch(step); phase = "go"; t0 = now; } no.textContent = `step ${step + 1} of 5`; }
       } else {
         const q = Math.min(1, ms / GO), [ax, ay] = at(step), [bx, by] = at(step + 1), z = Math.max(1, S / 48);

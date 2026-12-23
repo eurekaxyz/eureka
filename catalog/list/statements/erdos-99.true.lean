@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-99`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/99.lean` at 5f895c05f41b, theorem `erdos_99`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/99.lean` at e1e1fae55a4e, theorem `erdos_99`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -44,8 +44,8 @@ namespace Erdos99
 /-- A set has minimum distance $1$ if all pairwise distances are at least $1$,
 and the minimum is achieved. -/
 def HasMinDist1 (A : Finset ℝ²) : Prop :=
-  (∀ᵉ (p ∈ A) (q ∈ A), p ≠ q → dist p q ≥ 1) ∧
-  (∃ᵉ (p ∈ A) (q ∈ A), dist p q = 1)
+  (∀ p ∈ A, ∀ q ∈ A, p ≠ q → dist p q ≥ 1) ∧
+  (∃ p ∈ A, ∃ q ∈ A, dist p q = 1)
 
 /-- Three points form an equilateral triangle of side length 1. -/
 def FormsEquilateralTriangle (p q r : ℝ²) : Prop :=
@@ -57,5 +57,5 @@ theorem _root_.eureka_erdos_99 :
     ∀ᶠ n in Filter.atTop, ∀ A : Finset ℝ²,
       A.card = n → HasMinDist1 A →
       (IsMinOn (fun B: Finset ℝ² => diam (B : Set ℝ²)) {B : Finset ℝ² | B.card = n ∧ HasMinDist1 B} A) →
-      ∃ᵉ (p ∈ A) (q ∈ A) (r ∈ A), FormsEquilateralTriangle p q r := by
+      ∃ p ∈ A, ∃ q ∈ A, ∃ r ∈ A, FormsEquilateralTriangle p q r := by
   sorry

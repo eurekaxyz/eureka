@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-686`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/686.lean` at 5f895c05f41b, theorem `erdos_686`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/686.lean` at e1e1fae55a4e, theorem `erdos_686`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -38,6 +38,6 @@ namespace Erdos686
 
 /-- The negation of `eureka_erdos_686`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_686_false :
-    ¬ (∀ N ≥ (2 : ℕ), ∃ᵉ (k ≥ 2) (n : ℕ) (m ≥ n + k),
+    ¬ (∀ N ≥ (2 : ℕ), ∃ k ≥ 2, ∃ n : ℕ, ∃ m ≥ n + k,
       (N : ℚ) = (∏ i ∈ Finset.Icc 1 k, (m + i)) / (∏ i ∈ Finset.Icc 1 k, (n + i))) := by
   sorry

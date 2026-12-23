@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-536`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/536.lean` at 5f895c05f41b, theorem `erdos_536`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/536.lean` at e1e1fae55a4e, theorem `erdos_536`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -42,8 +42,8 @@ $$[a, b]=[b, c]=[a, c],$$
 where $[\cdot, \cdot]$ denotes the least common multiple?
 -/
 theorem _root_.eureka_erdos_536 :
-    ∀ᵉ (ε > (0: ℝ)), ∀ᶠ N in atTop,
+    ∀ ε > (0: ℝ), ∀ᶠ N in atTop,
     ∀ (A : Finset ℕ), A ⊆ Icc 1 N → (ε * (N : ℝ)) ≤ (A.card : ℝ) →
-    ∃ᵉ  (a ∈ A) (b ∈ A) (c ∈ A),
+    ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A,
     # {a, b, c} = 3 ∧ a.lcm b = b.lcm c ∧ b.lcm c = a.lcm c := by
   sorry

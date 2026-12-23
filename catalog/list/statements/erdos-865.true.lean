@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-865`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/865.lean` at 5f895c05f41b, theorem `erdos_865.variants.sos`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/865.lean` at e1e1fae55a4e, theorem `erdos_865.variants.sos`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -52,7 +52,7 @@ where $f_k(N)$ is the minimal size of a subset of $\{1, \dots, N\}$ guaranteeing
 have all pairwise sums in the set.
 -/
 theorem _root_.eureka_erdos_865 :
-    ∀ᵉ (k : ℕ) (hk : 2 ≤ k),
+    ∀ k : ℕ, ∀ hk : 2 ≤ k,
     (fun N ↦ (f N k : ℝ)) ~[atTop] (fun N ↦ (1 / 2 : ℝ) * (1 + ∑ r ∈ Icc 1 (k - 2),
       (1 / 4 : ℝ) ^ r) * N) := by
   sorry

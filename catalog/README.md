@@ -2,7 +2,7 @@
 
 Every problem here is marked open in Formal Conjectures, with no known proof, and already written in Lean. The first accepted proof, of either side, may launch the problem's coin.
 
-The source is [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0), theorems marked `research open`, at commit [`d4399c9`](https://github.com/google-deepmind/formal-conjectures/tree/d4399c9755950c03b62b547218037120d8d73865).
+The source is [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) (Apache-2.0), theorems marked `research open`, at commit [`e1e1fae`](https://github.com/google-deepmind/formal-conjectures/tree/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88).
 
 | File | What |
 |---|---|
@@ -28,7 +28,7 @@ The source is [Formal Conjectures](https://github.com/google-deepmind/formal-con
 [`tools/sync-fc.py`](tools/sync-fc.py) compares the list with Formal Conjectures once a day, on our server:
 
 - solved there, removed, or a solution is claimed: the problem leaves the list;
-- new there: it joins once both sides build and it survived the automatic tactics. If its text speaks of a solution, or it stands in the same file as a problem we already have, a person reads it first;
+- new there: it joins once both sides build and it survived the automatic tactics. If its text speaks of a solution, or it stands in the same file as a problem we already have or as another new one, a person reads it first;
 - its Lean code was corrected there: the new version replaces ours;
 - anything else upstream (comments, a move to another file) changes nothing here. Authors may work on a file for months, so it stays the same byte for byte;
 - a problem with a commit on chain never changes.

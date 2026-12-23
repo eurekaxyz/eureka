@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-488`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/488.lean` at 5f895c05f41b, theorem `erdos_488`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/488.lean` at e1e1fae55a4e, theorem `erdos_488`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -45,7 +45,7 @@ theorem _root_.eureka_erdos_488 :
                                                                                                                      
     0 ∉ A → 1 ∉ A →
     letI B := {n ≥ 1 | ∃ a ∈ A, a ∣ n}
-    ∀ᵉ (n : ℕ) (m > n), A.max ≤ n →
+    ∀ n : ℕ, ∀ m > n, A.max ≤ n →
       ((Finset.Icc 1 m).filter (· ∈ B)).card / (m : ℚ) <
         2 * ((Finset.Icc 1 n).filter (· ∈ B)).card / n := by
   sorry

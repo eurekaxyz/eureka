@@ -1,49 +1,1791 @@
 {
- "commit": "d4399c9755950c03b62b547218037120d8d73865",
- "from": "5f895c05f41b1e370046994efbea9156eccb9252",
- "at": "2026-12-22T06:24:43Z",
- "count": 1816,
- "only_drops": true,
- "added": [],
- "changed": [],
- "dropped": [
+ "commit": "e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88",
+ "from": "d4399c9755950c03b62b547218037120d8d73865",
+ "at": "2026-12-23T05:41:56Z",
+ "count": 1537,
+ "only_drops": false,
+ "added": [
   {
-   "id": "arxiv-2505-12941-framestewart",
-   "title": "The Frame–Stewart conjecture for the Tower of Hanoi",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "arxiv-2311-15334-linekproblem",
+   "title": "Linek's question and Conjecture 1 on independent sets of trees"
   },
   {
-   "id": "arxiv-2511-02892-strongcolouring-strong-colouring-cycles-four",
-   "title": "Strong colouring for maximum degree 2 · cycles four",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "arxiv-2609-13464-stanleytreeconjecture",
+   "title": "Stanley's tree isomorphism question"
   },
   {
-   "id": "arxiv-2610-39116-intersectingtriangulations",
-   "title": "Intersecting families of triangulations",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "arxiv-2611-00868-alphastability",
+   "title": "Alpha-stability of Boolean functions"
   },
   {
-   "id": "erdos-872",
-   "title": "Erdős Problem 872",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "arxiv-2612-03591-olsonconstants-erdos-olson-threshold",
+   "title": "Zero-sum free subset sums and Olson constants · erdos threshold"
   },
   {
-   "id": "kourovka-20-52",
-   "title": "Conjecture 20.52",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "arxiv-2612-03591-olsonconstants-subocz-conjecture",
+   "title": "Zero-sum free subset sums and Olson constants · subocz conjecture"
   },
   {
-   "id": "paper-knuthstablemarriage-maximum-proposals",
-   "title": "Knuth's extremal conjectures for stable marriage · maximum proposals",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "erdos-1157-brown-erdos-sos",
+   "title": "Erdős Problem 1157 · brown sos"
   },
   {
-   "id": "paper-knuthstablemarriage-cyclic-maximizers",
-   "title": "Knuth's extremal conjectures for stable marriage · cyclic maximizers",
-   "why": "Formal Conjectures now marks it solved"
+   "id": "kourovka-7-55",
+   "title": "Conjecture 7.55"
+  },
+  {
+   "id": "kourovka-7-56-parts-i",
+   "title": "Conjecture 7.56 · part i"
+  },
+  {
+   "id": "kourovka-7-56-parts-ii",
+   "title": "Conjecture 7.56 · part ii"
+  },
+  {
+   "id": "oeis-219842-conjecture",
+   "title": "Writing n = x + y with 2xy + 1 prime · conjecture"
+  },
+  {
+   "id": "oeis-219842-conjecture-exists",
+   "title": "Writing n = x + y with 2xy + 1 prime · conjecture exists"
+  },
+  {
+   "id": "oeis-219842-conjecture-twin",
+   "title": "Writing n = x + y with 2xy + 1 prime · conjecture twin"
+  },
+  {
+   "id": "oeis-219842-conjecture-general",
+   "title": "Writing n = x + y with 2xy + 1 prime · conjecture general"
+  },
+  {
+   "id": "oeis-31157",
+   "title": "Lucky primes"
   }
  ],
- "held": [],
+ "changed": [
+  {
+   "id": "arxiv-2309-09788-vandamhaemersconjecture",
+   "title": "The van Dam–Haemers conjecture",
+   "same_theorem": true
+  },
+  {
+   "id": "erdos-1122",
+   "title": "Erdős Problem 1122",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-12",
+   "title": "Erdős Problem 12",
+   "same_theorem": true
+  },
+  {
+   "id": "erdos-238",
+   "title": "Erdős Problem 238",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-261-parts-ii",
+   "title": "Erdős Problem 261 · part ii",
+   "same_theorem": true
+  },
+  {
+   "id": "erdos-261-parts-iii",
+   "title": "Erdős Problem 261 · part iii",
+   "same_theorem": true
+  },
+  {
+   "id": "erdos-269-irrational",
+   "title": "Erdős Problem 269 · irrational",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-30",
+   "title": "Erdős Problem 30",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-354",
+   "title": "Erdős Problem 354",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-39",
+   "title": "Erdős Problem 39",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-400-parts-i",
+   "title": "Erdős Problem 400 · part i",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-400-parts-ii",
+   "title": "Erdős Problem 400 · part ii",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-412",
+   "title": "Erdős Problem 412",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-414",
+   "title": "Erdős Problem 414",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-44",
+   "title": "Erdős Problem 44: Extending Sidon Sets",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-470-parts-ii",
+   "title": "Erdős Problem 470 · part ii",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-479",
+   "title": "Erdős Problem 479",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-488",
+   "title": "Erdős Problem 488",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-50",
+   "title": "Erdős Problem 50",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-536",
+   "title": "Erdős Problem 536",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-597",
+   "title": "Erdős Problem 597",
+   "same_theorem": true
+  },
+  {
+   "id": "erdos-672",
+   "title": "Erdős Problem 672",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-686",
+   "title": "Erdős Problem 686",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-70",
+   "title": "Erdős Problem 70",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-789-sq-isbigo",
+   "title": "Erdős Problem 789 · sq isbigo",
+   "same_theorem": true
+  },
+  {
+   "id": "erdos-865",
+   "title": "Erdős Problem 865",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-873",
+   "title": "Erdős Problem 873",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-897-parts-i",
+   "title": "Erdős Problem 897 · part i",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-897-parts-ii",
+   "title": "Erdős Problem 897 · part ii",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-931",
+   "title": "Erdős Problem 931",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-931-additional-condition",
+   "title": "Erdős Problem 931 · additional condition",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-943",
+   "title": "Erdős Problem 943",
+   "same_theorem": false
+  },
+  {
+   "id": "erdos-99",
+   "title": "Erdős Problem 99",
+   "same_theorem": false
+  },
+  {
+   "id": "green-28",
+   "title": "Green's Open Problem 28",
+   "same_theorem": true
+  },
+  {
+   "id": "green-58",
+   "title": "Ben Green's Open Problem 58",
+   "same_theorem": false
+  },
+  {
+   "id": "green-78",
+   "title": "Ben Green's Open Problem 78",
+   "same_theorem": false
+  },
+  {
+   "id": "kourovka-21-114",
+   "title": "Conjecture 21.114",
+   "same_theorem": false
+  },
+  {
+   "id": "mo-34145-rectangles-pack-unit-square",
+   "title": "Mathoverflow 34145 · rectangles pack unit square",
+   "same_theorem": true
+  },
+  {
+   "id": "millennium-riemannhypothesis",
+   "title": "Riemann Hypothesis and its generalizations",
+   "same_theorem": true
+  },
+  {
+   "id": "oeis-159829",
+   "title": "Smallest m such that n³ + m³ + 1 is prime",
+   "same_theorem": false
+  },
+  {
+   "id": "oeis-182126-conjecture3",
+   "title": "Product of two consecutive primes modulo the next prime · conjecture3",
+   "same_theorem": false
+  },
+  {
+   "id": "optconst-6a-c6a-eq-half",
+   "title": "Tao's Optimization Constant 6a / The Union-Closed Sets Conjecture · c6a eq half",
+   "same_theorem": true
+  },
+  {
+   "id": "other-beavermatholympiad-beaver-math-olympiad-problem-1",
+   "title": "Beaver Math Olympiad (BMO) · problem 1",
+   "same_theorem": false
+  },
+  {
+   "id": "other-beavermatholympiad-beaver-math-olympiad-problem-5",
+   "title": "Beaver Math Olympiad (BMO) · problem 5",
+   "same_theorem": false
+  },
+  {
+   "id": "other-beavermatholympiad-beaver-math-olympiad-problem-8",
+   "title": "Beaver Math Olympiad (BMO) · problem 8",
+   "same_theorem": false
+  },
+  {
+   "id": "other-graphembedding",
+   "title": "Linear-size sphere triangulations containing a graph",
+   "same_theorem": true
+  },
+  {
+   "id": "paper-zagiermzv",
+   "title": "Zagier's Conjecture on Multiple Zeta Values",
+   "same_theorem": true
+  }
+ ],
+ "dropped": [
+  {
+   "id": "arxiv-1103-3808-multipleergodicaverages-problem-11-linear",
+   "title": "Pointwise convergence of multiple ergodic averages · problem 11 linear",
+   "why": "left out: a generalisation of arxiv-1103-3808-multipleergodicaverages-problem-11-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "arxiv-2412-12041-supernaturalprimes-supernatural-primes-infinite",
+   "title": "The supernatural primes conjecture · infinite",
+   "why": "left out: the same problem as arxiv-2412-12041-supernaturalprimes-supernatural-primes: equivalent, says its own text"
+  },
+  {
+   "id": "arxiv-2412-12041-supernaturalprimes-supernatural-primes-knuth-factorial",
+   "title": "The supernatural primes conjecture · knuth factorial",
+   "why": "left out: a stronger version of arxiv-2412-12041-supernaturalprimes-supernatural-primes: its proof would settle that too"
+  },
+  {
+   "id": "arxiv-2501-03234-arithmeticsums-conjecture-4-2",
+   "title": "An Arithmetic Sum Associated with the Classical Theta Function · conjecture 4 2",
+   "why": "left out: a stronger version of arxiv-2501-03234-arithmeticsums-conjecture-4-1: its proof would settle that too"
+  },
+  {
+   "id": "arxiv-2501-03234-arithmeticsums-conjecture-4-3",
+   "title": "An Arithmetic Sum Associated with the Classical Theta Function · conjecture 4 3",
+   "why": "left out: a stronger version of arxiv-2501-03234-arithmeticsums-conjecture-4-1: its proof would settle that too"
+  },
+  {
+   "id": "arxiv-2603-16004-permutationavoidancegame-second-player-wins",
+   "title": "A permutation avoidance game · second player wins",
+   "why": "left out: a weaker version of arxiv-2603-16004-permutationavoidancegame-reverse-strategy-wins, which settles it"
+  },
+  {
+   "id": "arxiv-2605-02731-deancycles-dean-conjecture",
+   "title": "Dean's conjecture on cycles of length divisible by k",
+   "why": "left out: the same problem as arxiv-2605-02731-deancycles-dean-conjecture-five: k = 5 is its only open case"
+  },
+  {
+   "id": "arxiv-2607-23662-selfprefixpowersoftwo-selfprefixset-count-asymptotic",
+   "title": "Powers of two that begin with their exponent · selfprefixset count asymptotic",
+   "why": "left out: a stronger version of arxiv-2607-23662-selfprefixpowersoftwo-selfprefixset-infinite: its proof would settle that too"
+  },
+  {
+   "id": "arxiv-2609-04980-erdossierpinskigeneralized-generalized-erdos-sierpinski",
+   "title": "A generalized Erdős–Sierpiński conjecture",
+   "why": "left out: a generalisation of arxiv-2609-04980-erdossierpinskigeneralized-erdos-sierpinski: its proof would settle that too"
+  },
+  {
+   "id": "arxiv-math-9812089-higherordercarmichael-infinite-carmichaeloforder-two",
+   "title": "Higher-order Carmichael numbers · infinite carmichaeloforder two",
+   "why": "left out: a special case of arxiv-math-9812089-higherordercarmichael-infinite-carmichaeloforder"
+  },
+  {
+   "id": "book-bugeauddistributionmoduloone-intdistancedistribution-waldschmidt",
+   "title": "Bugeaud Collection of Conjectures and Open Questions: Fractional Parts of Powers · waldschmidt",
+   "why": "left out: a stronger version of book-bugeauddistributionmoduloone-intdistancedistribution-problem-10-3: its proof would settle that too"
+  },
+  {
+   "id": "book-bugeauddistributionmoduloone-problem10-8",
+   "title": "Bugeaud Collection of Conjectures and Open Questions: p-adic Littlewood Conjecture",
+   "why": "left out: the same problem as wiki-littlewoodconjecture-padic-littlewood-conjecture: the p-adic Littlewood conjecture"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter15-problem-356-perfect",
+   "title": "Stratifiable spaces and the M₁ problem · 356 perfect",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter15-problem-356"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter15-problem-357-closed",
+   "title": "Stratifiable spaces and the M₁ problem · 357 closed",
+   "why": "left out: a weaker version of book-openproblemsintopologyii-chapter15-problem-357, which settles it"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter15-problem-359-separable",
+   "title": "Stratifiable spaces and the M₁ problem · 359 separable",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter15-problem-359"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter17-problem-389",
+   "title": "Selection problems for hyperspaces · 389",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter17-problem-388"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter17-problem-391-clopen",
+   "title": "Selection problems for hyperspaces · 391 clopen",
+   "why": "left out: the same problem as book-openproblemsintopologyii-chapter17-problem-391: equivalent, says its own text"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter19-problem-410-bounding",
+   "title": "Completely separable MAD families · problem 410 bounding",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter19-problem-410"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter20-problem-421",
+   "title": "Good, splendid and Jakovlev spaces · problem 421",
+   "why": "left out: a stronger version of book-openproblemsintopologyii-chapter20-problem-420: its proof would settle that too"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter20-problem-421-succ",
+   "title": "Good, splendid and Jakovlev spaces · problem 421 succ",
+   "why": "left out: a stronger version of book-openproblemsintopologyii-chapter20-problem-420: its proof would settle that too"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter20-problem-423",
+   "title": "Good, splendid and Jakovlev spaces · problem 423",
+   "why": "left out: a stronger version of book-openproblemsintopologyii-chapter20-problem-420: its proof would settle that too"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter26-problem-467",
+   "title": "Linearly Lindelöf problems · 467",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-466"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter26-problem-468",
+   "title": "Linearly Lindelöf problems · 468",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-466"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter26-problem-469",
+   "title": "Linearly Lindelöf problems · 469",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-466"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter26-problem-476",
+   "title": "Linearly Lindelöf problems · 476",
+   "why": "left out: a stronger version of book-openproblemsintopologyii-chapter26-problem-478: its proof would settle that too"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter26-problem-482",
+   "title": "Linearly Lindelöf problems · 482",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-475"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter26-problem-485",
+   "title": "Linearly Lindelöf problems · 485",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-464"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter27-problem-493",
+   "title": "Small Dowker spaces · problem 493",
+   "why": "left out: a weaker version of book-openproblemsintopologyii-chapter27-problem-487, which settles it"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter27-problem-498",
+   "title": "Small Dowker spaces · problem 498",
+   "why": "left out: a weaker version of book-openproblemsintopologyii-chapter27-problem-487, which settles it"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter27-problem-499",
+   "title": "Small Dowker spaces · problem 499",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter27-problem-490"
+  },
+  {
+   "id": "book-openproblemsintopologyii-chapter29-problem-519",
+   "title": "The Scarborough–Stone problem · 519",
+   "why": "left out: a special case of book-openproblemsintopologyii-chapter29-problem-518"
+  },
+  {
+   "id": "erdos-10-granville-soundararajan-odd",
+   "title": "Erdős Problem 10 · granville soundararajan odd",
+   "why": "left out: a stronger version of erdos-10: its proof would settle that too"
+  },
+  {
+   "id": "erdos-100-strong",
+   "title": "Erdős Problem 100 · strong",
+   "why": "left out: a stronger version of erdos-100: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1003-icc",
+   "title": "Erdős Problem 1003 · icc",
+   "why": "left out: a generalisation of erdos-1003: its proof would settle that too"
+  },
+  {
+   "id": "erdos-101",
+   "title": "Erdős Problem 101",
+   "why": "left out: a special case of erdos-588"
+  },
+  {
+   "id": "erdos-102-five",
+   "title": "Erdős Problem 102 · five",
+   "why": "left out: a weaker version of erdos-102, which settles it"
+  },
+  {
+   "id": "erdos-103-two-le",
+   "title": "Erdős Problem 103 · two le",
+   "why": "left out: a weaker version of erdos-103, which settles it"
+  },
+  {
+   "id": "erdos-1032-five",
+   "title": "Erdős Problem 1032 · five",
+   "why": "left out: a weaker version of erdos-1032, which settles it"
+  },
+  {
+   "id": "erdos-1045-odd-limit",
+   "title": "Erdős Problem 1045 · odd limit",
+   "why": "left out: a weaker version of erdos-1045-odd, which settles it"
+  },
+  {
+   "id": "erdos-1055-selfridge-limit",
+   "title": "Erdős Problem 1055 · selfridge limit",
+   "why": "left out: cannot hold together with erdos-1055-erdos-limit: one proof would settle both"
+  },
+  {
+   "id": "erdos-1056-noll-simmons",
+   "title": "Erdős Problem 1056 · noll simmons",
+   "why": "left out: a stronger version of erdos-1056: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1057-pomerance",
+   "title": "Erdős Problem 1057 · pomerance",
+   "why": "left out: a stronger version of erdos-1057: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1060-parts-ii",
+   "title": "Erdős Problem 1060 · part ii",
+   "why": "left out: a stronger version of erdos-1060-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1065-parts-ii",
+   "title": "Erdős Problem 1065 · part ii",
+   "why": "left out: a weaker version of erdos-1065-parts-i, which settles it"
+  },
+  {
+   "id": "erdos-1072-littleo",
+   "title": "Erdős Problem 1072 · littleo",
+   "why": "left out: a weaker version of erdos-1072-parts-ii, which settles it"
+  },
+  {
+   "id": "erdos-1095-log-equivalent",
+   "title": "Erdős Problem 1095 · log equivalent",
+   "why": "left out: a stronger version of erdos-1095-lower-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "erdos-11-all-odd",
+   "title": "Erdős Problem 11 · all odd",
+   "why": "left out: another version of erdos-11, settled by the same proof"
+  },
+  {
+   "id": "erdos-11-not-four-dvd",
+   "title": "Erdős Problem 11 · not four dvd",
+   "why": "left out: another version of erdos-11, settled by the same proof"
+  },
+  {
+   "id": "erdos-11-two-pow-two",
+   "title": "Erdős Problem 11 · two pow two",
+   "why": "left out: another version of erdos-11, settled by the same proof"
+  },
+  {
+   "id": "erdos-1108-parts-ii",
+   "title": "Erdős Problem 1108 · part ii",
+   "why": "left out: a stronger version of erdos-1108-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1109-polylog",
+   "title": "Erdős Problem 1109 · polylog",
+   "why": "left out: a stronger version of erdos-1109: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1154-parts-ii",
+   "title": "Erdős Problem 1154 · part ii",
+   "why": "left out: a stronger version of erdos-1154-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1160-sum",
+   "title": "Erdős Problem 1160 · sum",
+   "why": "left out: a stronger version of erdos-1160: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1167-binary-colors",
+   "title": "Erdős Problem 1167 · binary colors",
+   "why": "left out: a special case of erdos-1167"
+  },
+  {
+   "id": "erdos-1167-infinite-targets",
+   "title": "Erdős Problem 1167 · infinite targets",
+   "why": "left out: a special case of erdos-1167"
+  },
+  {
+   "id": "erdos-1167-r-eq-two",
+   "title": "Erdős Problem 1167 · r eq two",
+   "why": "left out: a special case of erdos-1167"
+  },
+  {
+   "id": "erdos-1169-finite-blue-target",
+   "title": "Erdős Problem 1169 · finite blue target",
+   "why": "left out: the same problem as erdos-1169: the case k = 3 implies all the others"
+  },
+  {
+   "id": "erdos-1172-part2",
+   "title": "Erdős Problem 1172 · part2",
+   "why": "left out: a stronger version of erdos-1172-part1: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1175-threshold-formulation",
+   "title": "Erdős Problem 1175 · threshold formulation",
+   "why": "left out: a stronger version of erdos-1175: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1206-parts-ii",
+   "title": "Erdős Problem 1206 · part ii",
+   "why": "left out: a stronger version of erdos-1206-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-1209-parts-iii-d",
+   "title": "Erdős Problem 1209 · part iii d",
+   "why": "left out: a weaker version of erdos-1209-parts-iii-b, which settles it"
+  },
+  {
+   "id": "erdos-125-zero-density",
+   "title": "Erdős Problem 125 · zero density",
+   "why": "left out: the same problem as erdos-125-positive-upper-density: its negation"
+  },
+  {
+   "id": "erdos-125-zero-lower-positive-upper-density",
+   "title": "Erdős Problem 125 · zero lower positive upper density",
+   "why": "left out: the same problem as erdos-125-positive-upper-density: the lower density is known to be zero"
+  },
+  {
+   "id": "erdos-132-parts-ii",
+   "title": "Erdős Problem 132 · part ii",
+   "why": "left out: a stronger version of erdos-132-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-132-second-distance",
+   "title": "Erdős Problem 132 · second distance",
+   "why": "left out: the same problem as erdos-132-parts-i: equivalent, says its own text"
+  },
+  {
+   "id": "erdos-132-polynomial-count",
+   "title": "Erdős Problem 132 · polynomial count",
+   "why": "left out: a stronger version of erdos-132-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-141-eleven",
+   "title": "Erdős Problem 141 · eleven",
+   "why": "left out: a special case of erdos-141"
+  },
+  {
+   "id": "erdos-141-infinite-three",
+   "title": "Erdős Problem 141 · infinite three",
+   "why": "left out: the same problem as wiki-balancedprimes-balanced-primes: three consecutive primes in arithmetic progression"
+  },
+  {
+   "id": "erdos-141-infinite-general-case",
+   "title": "Erdős Problem 141 · infinite general case",
+   "why": "left out: a stronger version of erdos-141: its proof would settle that too"
+  },
+  {
+   "id": "erdos-15-weighted-prime-gaps",
+   "title": "Erdős Problem 15: Convergence of Series with Primes · weighted gaps",
+   "why": "left out: a weaker version of erdos-15-prime-gaps, which settles it"
+  },
+  {
+   "id": "erdos-151-cliquefree-four",
+   "title": "Erdős Problem 151 · cliquefree four",
+   "why": "left out: a special case of erdos-151"
+  },
+  {
+   "id": "erdos-165-limit-exists",
+   "title": "Erdős Problem 165 · limit exists",
+   "why": "left out: a weaker version of erdos-165-conjecture, which settles it"
+  },
+  {
+   "id": "erdos-174-leader-russell-walters",
+   "title": "Erdős Problem 174 · leader russell walters",
+   "why": "left out: cannot hold together with erdos-174-graham: one proof would settle both"
+  },
+  {
+   "id": "erdos-18-erdos-18c",
+   "title": "Erdős Problem 18 · 18c",
+   "why": "left out: a stronger version of erdos-18-erdos-18b: its proof would settle that too"
+  },
+  {
+   "id": "erdos-208-parts-ii",
+   "title": "Erdős Problem 208 · part ii",
+   "why": "left out: a stronger version of erdos-208-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-208-log-bound",
+   "title": "Erdős Problem 208 · log bound",
+   "why": "left out: a stronger version of erdos-208-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-212",
+   "title": "Erdős Problem 212",
+   "why": "left out: the same problem as wiki-erdosulamproblem: the Erdős–Ulam problem"
+  },
+  {
+   "id": "erdos-218-infinite-equal-prime-gap",
+   "title": "Erdős Problem 218 · infinite equal prime gap",
+   "why": "left out: the same problem as wiki-balancedprimes-balanced-primes: three consecutive primes in arithmetic progression"
+  },
+  {
+   "id": "erdos-241-generalization",
+   "title": "Erdős Problem 241 · generalization",
+   "why": "left out: a generalisation of erdos-241: its proof would settle that too"
+  },
+  {
+   "id": "erdos-269-rational",
+   "title": "Erdős Problem 269 · rational",
+   "why": "left out: cannot hold together with erdos-269-irrational: one proof would settle both"
+  },
+  {
+   "id": "erdos-274-herzog-schonheim",
+   "title": "Erdős Problem 274 · herzog schonheim",
+   "why": "left out: another version of erdos-274, settled by the same proof"
+  },
+  {
+   "id": "erdos-282-graham",
+   "title": "Erdős Problem 282 · graham",
+   "why": "left out: a generalisation of erdos-282: its proof would settle that too"
+  },
+  {
+   "id": "erdos-288-i2-card-eq-1",
+   "title": "Erdős Problem 288 · i2 card eq 1",
+   "why": "left out: a special case of erdos-288"
+  },
+  {
+   "id": "erdos-288-k-intervals",
+   "title": "Erdős Problem 288 · k intervals",
+   "why": "left out: a generalisation of erdos-288: its proof would settle that too"
+  },
+  {
+   "id": "erdos-288-exists-k-gt-2",
+   "title": "Erdős Problem 288 · exists k gt 2",
+   "why": "left out: a generalisation of erdos-288: its proof would settle that too"
+  },
+  {
+   "id": "erdos-291-shiu-heuristic-asymptotic",
+   "title": "Erdős Problem 291 · shiu heuristic asymptotic",
+   "why": "left out: a stronger version of erdos-291-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-30-o-one",
+   "title": "Erdős Problem 30 · o one",
+   "why": "left out: a stronger version of erdos-30: its proof would settle that too"
+  },
+  {
+   "id": "erdos-313-primary-pseudoperfect-are-infinite",
+   "title": "Erdős Problem 313 · primary pseudoperfect are infinite",
+   "why": "left out: the same problem as erdos-313: every solution is a primary pseudoperfect number"
+  },
+  {
+   "id": "erdos-324-quintic",
+   "title": "Erdős Problem 324 · quintic",
+   "why": "left out: a stronger version of erdos-324: its proof would settle that too"
+  },
+  {
+   "id": "erdos-325-weaker",
+   "title": "Erdős Problem 325 · weaker",
+   "why": "left out: a weaker version of erdos-325, which settles it"
+  },
+  {
+   "id": "erdos-327-eventual-density",
+   "title": "Erdős Problem 327 · eventual density",
+   "why": "left out: a stronger version of erdos-327-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-359-isgoodfor-1-asymptotic",
+   "title": "Erdős Problem 359 · isgoodfor 1 asymptotic",
+   "why": "left out: a stronger version of erdos-359-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-364",
+   "title": "Erdős Problem 364",
+   "why": "left out: a proof is announced in a preprint (OpenAI 2026), not yet refereed, says Formal Conjectures"
+  },
+  {
+   "id": "erdos-366-weaker",
+   "title": "Erdős Problem 366 · weaker",
+   "why": "left out: a stronger version of erdos-366: its proof would settle that too"
+  },
+  {
+   "id": "erdos-385-parts-ii",
+   "title": "Erdős Problem 385 · part ii",
+   "why": "left out: a stronger version of erdos-385-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-385-lb",
+   "title": "Erdős Problem 385 · lb",
+   "why": "left out: a stronger version of erdos-385-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-386-forall",
+   "title": "Erdős Problem 386 · forall",
+   "why": "left out: a stronger version of erdos-386: its proof would settle that too"
+  },
+  {
+   "id": "erdos-386-two",
+   "title": "Erdős Problem 386 · two",
+   "why": "left out: a stronger version of erdos-386: its proof would settle that too"
+  },
+  {
+   "id": "erdos-388-general",
+   "title": "Erdős Problem 388 · general",
+   "why": "left out: a generalisation of erdos-388: its proof would settle that too"
+  },
+  {
+   "id": "erdos-413-bigomega",
+   "title": "Erdős Problem 413 · bigomega",
+   "why": "left out: a stronger version of erdos-413-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-417-parts-ii",
+   "title": "Erdős Problem 417 · part ii",
+   "why": "left out: a stronger version of erdos-417-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-420-parts-iii",
+   "title": "Erdős Problem 420 · part iii",
+   "why": "left out: a generalisation of erdos-420-parts-ii: its proof would settle that too"
+  },
+  {
+   "id": "erdos-422-surjective",
+   "title": "Erdős Problem 422 · surjective",
+   "why": "left out: cannot hold together with erdos-422: one proof would settle both"
+  },
+  {
+   "id": "erdos-456-parts-ii",
+   "title": "Erdős Problem 456 · part ii",
+   "why": "left out: a stronger version of erdos-456-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-460-parts-ii",
+   "title": "Erdős Problem 460 · part ii",
+   "why": "left out: a stronger version of erdos-460-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-460-parts-iii",
+   "title": "Erdős Problem 460 · part iii",
+   "why": "left out: a stronger version of erdos-460-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-468-parts-iii",
+   "title": "Erdős Problem 468 · part iii",
+   "why": "left out: a weaker version of erdos-468-parts-ii, which settles it"
+  },
+  {
+   "id": "erdos-472-seed-three-five",
+   "title": "Erdős Problem 472 · seed three five",
+   "why": "left out: a stronger version of erdos-472: its proof would settle that too"
+  },
+  {
+   "id": "erdos-495",
+   "title": "Erdős Problem 495",
+   "why": "left out: the same problem as wiki-littlewoodconjecture-littlewood-conjecture: the Littlewood conjecture"
+  },
+  {
+   "id": "erdos-5-limit-point-set",
+   "title": "Erdős Problem 5 · limit point set",
+   "why": "left out: the same problem as erdos-5: the same question about limit points"
+  },
+  {
+   "id": "erdos-5-dense",
+   "title": "Erdős Problem 5 · dense",
+   "why": "left out: the same problem as erdos-5: equivalent, says its own text"
+  },
+  {
+   "id": "erdos-530-alon-erdos",
+   "title": "Erdős Problem 530 · alon",
+   "why": "left out: a stronger version of erdos-530-parts-ii: its proof would settle that too"
+  },
+  {
+   "id": "erdos-535-first-open-case",
+   "title": "Erdős Problem 535 · first open case",
+   "why": "left out: a special case of erdos-535"
+  },
+  {
+   "id": "erdos-535-sunflower-strong",
+   "title": "Erdős Problem 535 · sunflower strong",
+   "why": "left out: a stronger version of erdos-535: its proof would settle that too"
+  },
+  {
+   "id": "erdos-542-only-two",
+   "title": "Erdős Problem 542 · only two",
+   "why": "left out: a stronger version of erdos-542-one-add-little-o: its proof would settle that too"
+  },
+  {
+   "id": "erdos-580-komlos-sos",
+   "title": "Erdős Problem 580 · komlos sos",
+   "why": "left out: a generalisation of erdos-580: its proof would settle that too"
+  },
+  {
+   "id": "erdos-597-finite",
+   "title": "Erdős Problem 597 · finite",
+   "why": "left out: a special case of erdos-597"
+  },
+  {
+   "id": "erdos-601-omega-1-omega-plus-2",
+   "title": "Erdős Problem 601 · omega 1 omega plus 2",
+   "why": "left out: a special case of erdos-601-universal"
+  },
+  {
+   "id": "erdos-604-average",
+   "title": "Erdős Problem 604 · average",
+   "why": "left out: a stronger version of erdos-604-sqrt-log: its proof would settle that too"
+  },
+  {
+   "id": "erdos-62-aleph0",
+   "title": "Erdős Problem 62 · aleph0",
+   "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+  },
+  {
+   "id": "erdos-62-finite-collection",
+   "title": "Erdős Problem 62 · finite collection",
+   "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+  },
+  {
+   "id": "erdos-62-finite-collection-aleph0",
+   "title": "Erdős Problem 62 · finite collection aleph0",
+   "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+  },
+  {
+   "id": "erdos-62-large-girth",
+   "title": "Erdős Problem 62 · large girth",
+   "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+  },
+  {
+   "id": "erdos-654-general-position",
+   "title": "Erdős Problem 654 · general position",
+   "why": "left out: a special case of erdos-654-parts-ii"
+  },
+  {
+   "id": "erdos-657-higher-dim",
+   "title": "Erdős Problem 657 · higher dim",
+   "why": "left out: a generalisation of erdos-657: its proof would settle that too"
+  },
+  {
+   "id": "erdos-660-er75f",
+   "title": "Erdős Problem 660 · er75f",
+   "why": "left out: a weaker version of erdos-660, which settles it"
+  },
+  {
+   "id": "erdos-663-growing-k",
+   "title": "Erdős Problem 663 · growing k",
+   "why": "Formal Conjectures now marks it solved"
+  },
+  {
+   "id": "erdos-685-parts-ii",
+   "title": "Erdős Problem 685 · part ii",
+   "why": "left out: a stronger version of erdos-685-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-686-square",
+   "title": "Erdős Problem 686 · square",
+   "why": "left out: a special case of erdos-686"
+  },
+  {
+   "id": "erdos-686-four",
+   "title": "Erdős Problem 686 · four",
+   "why": "left out: a special case of erdos-686"
+  },
+  {
+   "id": "erdos-686-twenty-five",
+   "title": "Erdős Problem 686 · twenty five",
+   "why": "left out: a special case of erdos-686"
+  },
+  {
+   "id": "erdos-694",
+   "title": "Erdős Problem 694",
+   "why": "left out: the same problem as wiki-carmichaeltotient: its exact negation"
+  },
+  {
+   "id": "erdos-699-erdos-szekeres-strengthening",
+   "title": "Erdős Problem 699 · szekeres strengthening",
+   "why": "left out: a stronger version of erdos-699: its proof would settle that too"
+  },
+  {
+   "id": "erdos-70-omega-times-two-four",
+   "title": "Erdős Problem 70 · omega times two four",
+   "why": "left out: a special case of erdos-70"
+  },
+  {
+   "id": "erdos-70-omega-one",
+   "title": "Erdős Problem 70 · omega one",
+   "why": "left out: a stronger version of erdos-70: its proof would settle that too"
+  },
+  {
+   "id": "erdos-723-eq-12",
+   "title": "Erdős Problem 723: The prime power conjecture. · eq 12",
+   "why": "left out: a special case of erdos-723"
+  },
+  {
+   "id": "erdos-727-k-2",
+   "title": "Erdős Problem 727 · k 2",
+   "why": "left out: a special case of erdos-727"
+  },
+  {
+   "id": "erdos-78-strongly-explicit",
+   "title": "Erdős Problem 78 · strongly explicit",
+   "why": "left out: a stronger version of erdos-78: its proof would settle that too"
+  },
+  {
+   "id": "erdos-789-sq",
+   "title": "Erdős Problem 789 · sq",
+   "why": "left out: the same problem as erdos-789-sq-isbigo: the other half is known"
+  },
+  {
+   "id": "erdos-790-near-linear",
+   "title": "Erdős Problem 790 · near linear",
+   "why": "left out: cannot hold together with erdos-790-parts-iii: one proof would settle both"
+  },
+  {
+   "id": "erdos-812-parts-ii",
+   "title": "Erdős Problem 812 · part ii",
+   "why": "left out: a weaker version of erdos-812-parts-i, which settles it"
+  },
+  {
+   "id": "erdos-813",
+   "title": "Erdős Problem 813",
+   "why": "left out: the same problem as erdos-813-upper: the other half is known"
+  },
+  {
+   "id": "erdos-828-lehmer-conjecture",
+   "title": "Erdős Problem 828 · lehmer conjecture",
+   "why": "left out: the same problem as wiki-lehmertotient: its negation"
+  },
+  {
+   "id": "erdos-830-parts-ii",
+   "title": "Erdős Problem 830 · part ii",
+   "why": "left out: a stronger version of erdos-830-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-839-parts-ii",
+   "title": "Erdős Problem 839 · part ii",
+   "why": "left out: a stronger version of erdos-839-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-853-parts-ii",
+   "title": "Erdős Problem 853 · part ii",
+   "why": "left out: a stronger version of erdos-853-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-87-parts-ii",
+   "title": "Erdős Problem 87 · part ii",
+   "why": "left out: a stronger version of erdos-87-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "erdos-889-general",
+   "title": "Erdős Problem 889 · general",
+   "why": "left out: a generalisation of erdos-889: its proof would settle that too"
+  },
+  {
+   "id": "erdos-912-tao",
+   "title": "Erdős Problem 912 · tao",
+   "why": "left out: a stronger version of erdos-912: its proof would settle that too"
+  },
+  {
+   "id": "erdos-913-infinite-many-8p-sq-add-one-primes",
+   "title": "Erdős Problem 913 · infinite many 8p sq add one primes",
+   "why": "left out: a stronger version of erdos-913: its proof would settle that too"
+  },
+  {
+   "id": "erdos-917-parts-ii",
+   "title": "Erdős Problem 917 · part ii",
+   "why": "left out: a special case of erdos-917-three-dvd"
+  },
+  {
+   "id": "erdos-940-three-cubes",
+   "title": "Erdős Problem 940 · three cubes",
+   "why": "left out: a weaker version of erdos-940, which settles it"
+  },
+  {
+   "id": "erdos-940-large-integers",
+   "title": "Erdős Problem 940 · large integers",
+   "why": "left out: a weaker version of erdos-940, which settles it"
+  },
+  {
+   "id": "erdos-945-constant",
+   "title": "Erdős Problem 945 · constant",
+   "why": "left out: the same problem as erdos-945: equivalent, says its own file"
+  },
+  {
+   "id": "erdos-954-upper",
+   "title": "Erdős Problem 954 · upper",
+   "why": "left out: a weaker version of erdos-954, which settles it"
+  },
+  {
+   "id": "erdos-963-positive",
+   "title": "Erdős Problem 963 · positive",
+   "why": "left out: a weaker version of erdos-963-parts-ii, which settles it"
+  },
+  {
+   "id": "erdos-967-two-three-five",
+   "title": "Erdős Problem 967 · two three five",
+   "why": "left out: a special case of erdos-967-finite"
+  },
+  {
+   "id": "erdos-976-parts-ii",
+   "title": "Erdős Problem 976 · part ii",
+   "why": "left out: a stronger version of erdos-976-parts-i: its proof would settle that too"
+  },
+  {
+   "id": "green-100-higman-ishyperlinear",
+   "title": "Ben Green's Open Problem 100 · higman ishyperlinear",
+   "why": "left out: a weaker version of green-100-higman-issofic, which settles it"
+  },
+  {
+   "id": "green-13-symmetriccolouringconjecture",
+   "title": "Green's Open Problem 13 · symmetriccolouringconjecture",
+   "why": "left out: cannot hold together with green-13-some-exponent: one proof would settle both"
+  },
+  {
+   "id": "green-40-f-eq-one-for-all",
+   "title": "Ben Green's Open Problem 40 · f eq one for all",
+   "why": "left out: cannot hold together with green-40: one proof would settle both"
+  },
+  {
+   "id": "green-40-arbitrary-subsets",
+   "title": "Ben Green's Open Problem 40 · arbitrary subsets",
+   "why": "left out: a stronger version of green-40: its proof would settle that too"
+  },
+  {
+   "id": "green-40-all-n",
+   "title": "Ben Green's Open Problem 40 · all n",
+   "why": "left out: a weaker version of green-40, which settles it"
+  },
+  {
+   "id": "green-41-double-exponential-bound",
+   "title": "Ben Green's Open Problem 41 · double exponential bound",
+   "why": "left out: a weaker version of green-41-polynomial-bound, which settles it"
+  },
+  {
+   "id": "green-43-range-n051-n052",
+   "title": "Ben Green's Open Problem 43 · range n051 n052",
+   "why": "left out: a weaker version of green-43, which settles it"
+  },
+  {
+   "id": "green-43-general-exponent",
+   "title": "Ben Green's Open Problem 43 · general exponent",
+   "why": "left out: a generalisation of green-43: its proof would settle that too"
+  },
+  {
+   "id": "green-56-fixed-prime",
+   "title": "Ben Green's Open Problem 56 · fixed prime",
+   "why": "left out: a weaker version of green-56, which settles it"
+  },
+  {
+   "id": "green-68-f-four-polynomial",
+   "title": "Ben Green's Open Problem 68 · f four polynomial",
+   "why": "left out: a stronger version of green-68-f-four-little-o: its proof would settle that too"
+  },
+  {
+   "id": "green-75-exists-constant",
+   "title": "Ben Green's Open Problem 75 · exists constant",
+   "why": "left out: a weaker version of green-75, which settles it"
+  },
+  {
+   "id": "green-76-exists-constant",
+   "title": "Ben Green's Open Problem 76 · exists constant",
+   "why": "left out: a weaker version of green-76, which settles it"
+  },
+  {
+   "id": "kourovka-17-41-kourovka-17-41b",
+   "title": "Conjecture 17.41 · kourovka 41b",
+   "why": "left out: a stronger version of kourovka-17-41-kourovka-17-41a: its proof would settle that too"
+  },
+  {
+   "id": "mo-34145-rectangles-cover-unit-square",
+   "title": "Mathoverflow 34145 · rectangles cover unit square",
+   "why": "left out: the same problem as mo-34145-rectangles-pack-unit-square: equivalent, says its own text"
+  },
+  {
+   "id": "mo-434111-restricted-prime-number-theorem-even-subsequence",
+   "title": "Are prime numbers among sums of prime numbers distributed as n/(2ln(n))? · restricted theorem even subsequence",
+   "why": "left out: the same problem as mo-434111-restricted-prime-number-theorem: sums of an odd number of primes are even"
+  },
+  {
+   "id": "oeis-160324-conjecture1",
+   "title": "Number of ways to express n as sum of square, pentagonal, and hexagonal numbers · conjecture1",
+   "why": "left out: a special case of oeis-160324-conjecture2"
+  },
+  {
+   "id": "oeis-196697-conjecture-2",
+   "title": "Number of primes of the form 2ⁿ ± 2ᵏ ± 1 with 0 ≤ k < n · conjecture",
+   "why": "left out: cannot hold together with oeis-196697-conjecture-1: one proof would settle both"
+  },
+  {
+   "id": "oeis-196698-conjecture-2",
+   "title": "Primes of the form 3ⁿ ± 3ᵏ ± 1 · conjecture 2",
+   "why": "left out: cannot hold together with oeis-196698-conjecture-1: one proof would settle both"
+  },
+  {
+   "id": "oeis-218585-conjecture-2",
+   "title": "Partitions n = x + y with x² + xy + y² prime · conjecture",
+   "why": "left out: a stronger version of oeis-218585-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-219838-conjecture-2",
+   "title": "Partitions of n into x + y with (xy)² + xy + 1 prime · conjecture",
+   "why": "left out: a stronger version of oeis-219838-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-219864-conjecture-exists",
+   "title": "Writing n = p + q with p and 2pq + 1 prime · conjecture exists",
+   "why": "left out: the same problem as oeis-219864-conjecture: the same conjecture"
+  },
+  {
+   "id": "oeis-219864-conjecture-one-and-seven",
+   "title": "Writing n = p + q with p and 2pq + 1 prime · conjecture one seven",
+   "why": "left out: a stronger version of oeis-219864-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "oeis-220272-conjecture-exists",
+   "title": "Writing n = x² + y with 2xy - 1 prime · conjecture exists",
+   "why": "left out: the same problem as oeis-220272-conjecture: the same conjecture"
+  },
+  {
+   "id": "oeis-220272-conjecture-le",
+   "title": "Writing n = x² + y with 2xy - 1 prime · conjecture le",
+   "why": "left out: a stronger version of oeis-220272-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "oeis-227923-conjecture-2",
+   "title": "Representations using Sophie Germain primes and twin prime pairs · conjecture 2",
+   "why": "left out: a stronger version of oeis-227923-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-228425-conjecture-2",
+   "title": "Partitions of n into x + y with x(x+1)/2 + y² prime · conjecture",
+   "why": "left out: a stronger version of oeis-228425-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-228425-conjecture-5",
+   "title": "Partitions of n into x + y with x(x+1)/2 + y² prime · conjecture 5",
+   "why": "left out: a stronger version of oeis-228425-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-229969-conjecture-2",
+   "title": "Ways to write n = x + y + z with six linear and quadratic forms prime · conjecture 2",
+   "why": "left out: a stronger version of oeis-229969-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-2326-conjecture2",
+   "title": "Multiplicative order of 2 mod 2n+1 · conjecture2",
+   "why": "left out: another version of oeis-2326-conjecture1, settled by the same proof"
+  },
+  {
+   "id": "oeis-237578-conjecture-3",
+   "title": "Number of 0 < k < n such that π(kn) is prime · conjecture 3",
+   "why": "left out: a stronger version of oeis-237578-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-250131-conjecture-2",
+   "title": "Odd part of the digital sum of 3ⁿ divided by the maximal power of 3 · conjecture 2",
+   "why": "left out: a stronger version of oeis-250131-conjecture-1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-34693-exists-k-stronger",
+   "title": "Smallest number k such that kn + 1 is prime · exists stronger",
+   "why": "left out: a stronger version of oeis-34693-exists-k: its proof would settle that too"
+  },
+  {
+   "id": "oeis-34693-a-unbounded",
+   "title": "Smallest number k such that kn + 1 is prime · a unbounded",
+   "why": "left out: the same problem as oeis-34693-a-isbigo: its negation"
+  },
+  {
+   "id": "oeis-51903",
+   "title": "Maximum exponent in the prime factorization of n",
+   "why": "left out: the same problem as wiki-lehmertotient: equivalent, says its own text"
+  },
+  {
+   "id": "oeis-69004-conjecture2-without-upper-bound",
+   "title": "Number of times n² + s² is prime for positive integers s < n · conjecture2 without upper bound",
+   "why": "left out: a stronger version of oeis-69004-conjecture1: its proof would settle that too"
+  },
+  {
+   "id": "oeis-7013",
+   "title": "Catalan-Mersenne numbers",
+   "why": "left out: the same problem as wiki-mersenne-catalans-mersenne-conjecture: the first five terms are known to be prime"
+  },
+  {
+   "id": "oeis-71532-conjecture3",
+   "title": "Alternating sum of signs of powers of 3/2 · conjecture3",
+   "why": "left out: cannot hold together with oeis-71532-conjecture2: one proof would settle both"
+  },
+  {
+   "id": "oeis-92243-conjecture1",
+   "title": "Tug of war score between prime gap increases and decreases · conjecture1",
+   "why": "left out: a weaker version of oeis-92243-conjecture4, which settles it"
+  },
+  {
+   "id": "quantum-23-hassicpovm-56",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 56",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-58",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 58",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-59",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 59",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-60",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 60",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-64",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 64",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-68",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 68",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-69",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 69",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-70",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 70",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-71",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 71",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-72",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 72",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "quantum-23-hassicpovm-75",
+   "title": "Open Quantum Problem 23: SIC-POVMs · hassicpovm 75",
+   "why": "left out: a special case of quantum-23-sicpovms"
+  },
+  {
+   "id": "optconst-6a-c6a-upper-bound-improved",
+   "title": "Tao's Optimization Constant 6a / The Union-Closed Sets Conjecture · c6a upper bound improved",
+   "why": "left out: the same problem as optconst-6a-c6a-eq-half: its negation: the bound 1/2 is known"
+  },
+  {
+   "id": "optconst-6a-c6a-lower-bound-improved",
+   "title": "Tao's Optimization Constant 6a / The Union-Closed Sets Conjecture · c6a lower bound improved",
+   "why": "left out: a weaker version of optconst-6a-c6a-eq-half, which settles it"
+  },
+  {
+   "id": "other-beavermatholympiad-beaver-math-olympiad-problem-2-antihydra-set",
+   "title": "Beaver Math Olympiad (BMO) · problem 2 antihydra set",
+   "why": "left out: the same problem as other-beavermatholympiad-beaver-math-olympiad-problem-2-antihydra: another wording of the same statement"
+  },
+  {
+   "id": "other-kahnpermanentconjecture-kahn-permanent-conjecture-two-matrices",
+   "title": "Kahn's permanent conjecture · two matrices",
+   "why": "left out: a generalisation of other-kahnpermanentconjecture-kahn-permanent-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "other-symbollengthmilnorktheory-symbol-length-problem-uniform",
+   "title": "The symbol length of K^Mₙ(ℂ(x₁, …, x_m))/p · problem uniform",
+   "why": "left out: a stronger version of other-symbollengthmilnorktheory-symbol-length-problem-bounded: its proof would settle that too"
+  },
+  {
+   "id": "other-thomassenlinegraphconjecture-thomassen-line-graph-conjecture-matthews-sumner",
+   "title": "Thomassen's conjecture on Hamiltonian line graphs · matthews sumner",
+   "why": "left out: the same problem as other-thomassenlinegraphconjecture-thomassen-line-graph-conjecture: equivalent, says its own text"
+  },
+  {
+   "id": "other-vcdimconvex-hasaddvcndimatmost-n-two-of-convex-rn-add-one",
+   "title": "VCₙ dimension of convex sets in ℝⁿ, ℝⁿ⁺¹, ℝⁿ⁺² · hasaddvcndimatmost n two add one",
+   "why": "left out: a stronger version of other-vcdimconvex-exists-exponential-bound-hasaddvcndimatmost-n-of-convex-rn-add-one: its proof would settle that too"
+  },
+  {
+   "id": "paper-kaplanskyuinvariant-u-invariant-values-thirteen",
+   "title": "Kaplansky's problem on the values of the u-invariant · thirteen",
+   "why": "left out: a special case of paper-kaplanskyuinvariant-u-invariant-values-odd"
+  },
+  {
+   "id": "paper-kaplanskyuinvariant-u-invariant-values-fifteen",
+   "title": "Kaplansky's problem on the values of the u-invariant · fifteen",
+   "why": "left out: a special case of paper-kaplanskyuinvariant-u-invariant-values-odd"
+  },
+  {
+   "id": "paper-kurepa-conjecture-prime",
+   "title": "Kurepa's conjecture · prime",
+   "why": "left out: the same problem as paper-kurepa-conjecture: it reduces to primes, says its own text"
+  },
+  {
+   "id": "paper-kurepa-conjecture-gcd",
+   "title": "Kurepa's conjecture · gcd",
+   "why": "left out: the same problem as paper-kurepa-conjecture: equivalent, says its own text"
+  },
+  {
+   "id": "paper-primetuples",
+   "title": "Prime Tuples Conjecture",
+   "why": "left out: the same problem as wiki-dickson-conjecture: the same statement about linear forms"
+  },
+  {
+   "id": "paper-reedomegadeltachi-reed-omega-delta-chi-conjecture",
+   "title": "Reed's omega, delta, and chi conjecture",
+   "why": "left out: the same problem as paper-reedomegadeltachi-reed-omega-delta-chi-conjecture-for-finite-graphs: infinite graphs follow from finite ones"
+  },
+  {
+   "id": "paper-riemannzetamoments-moment-isequiv3",
+   "title": "Moments of the Riemann zeta function on the critical line · isequiv3",
+   "why": "left out: a stronger version of paper-riemannzetamoments-moment-isequiv: its proof would settle that too"
+  },
+  {
+   "id": "paper-riemannzetamoments-moment-isequiv4",
+   "title": "Moments of the Riemann zeta function on the critical line · isequiv4",
+   "why": "left out: a stronger version of paper-riemannzetamoments-moment-isequiv: its proof would settle that too"
+  },
+  {
+   "id": "paper-riemannzetamoments-moment-isequivk",
+   "title": "Moments of the Riemann zeta function on the critical line · isequivk",
+   "why": "left out: a stronger version of paper-riemannzetamoments-moment-isequiv: its proof would settle that too"
+  },
+  {
+   "id": "paper-serreuniformity-serre-uniformity-bound-37",
+   "title": "Serre's uniformity conjecture over the rationals · bound 37",
+   "why": "left out: a stronger version of paper-serreuniformity-serre-uniformity: its proof would settle that too"
+  },
+  {
+   "id": "wiki-abc-lt-constant-mul",
+   "title": "abc conjecture · lt constant mul",
+   "why": "left out: the same problem as wiki-abc: another wording of the abc conjecture"
+  },
+  {
+   "id": "wiki-abc-quality",
+   "title": "abc conjecture · quality",
+   "why": "left out: the same problem as wiki-abc: another wording of the abc conjecture"
+  },
+  {
+   "id": "wiki-agohgiuga-agoh-giuga-giuga",
+   "title": "Agoh-Giuga conjecture",
+   "why": "left out: the same problem as wiki-agohgiuga-agoh-giuga: the other wording of the same conjecture"
+  },
+  {
+   "id": "wiki-agrawal-conjecture-popovych",
+   "title": "Agrawal's conjecture · popovych",
+   "why": "left out: a weaker version of wiki-agrawal-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-albertcyclicityproblem-albert-cyclicity-problem-char-zero",
+   "title": "Albert's cyclicity problem for prime-degree division algebras · char zero",
+   "why": "left out: a special case of wiki-albertcyclicityproblem-albert-cyclicity-problem"
+  },
+  {
+   "id": "wiki-algebraicnormality-irrational-algebraic-normal-in-some-base",
+   "title": "Normality of Irrational Algebraic Numbers · in some base",
+   "why": "left out: a weaker version of wiki-algebraicnormality-irrational-algebraic-absolutely-normal, which settles it"
+  },
+  {
+   "id": "wiki-andrica-conjecture-large-n",
+   "title": "Andrica's conjecture · large n",
+   "why": "left out: a weaker version of wiki-andrica-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-balancedprimes-balanced-primes-order",
+   "title": "Balanced prime conjecture · primes order",
+   "why": "left out: a generalisation of wiki-balancedprimes-balanced-primes: its proof would settle that too"
+  },
+  {
+   "id": "wiki-brocardconjecture-brocard-conjecture-large-n",
+   "title": "Brocard's Conjecture · large n",
+   "why": "left out: a weaker version of wiki-brocardconjecture-brocard-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-buchi-problem-m5",
+   "title": "Büchi's problem · m5",
+   "why": "left out: a stronger version of wiki-buchi-problem: its proof would settle that too"
+  },
+  {
+   "id": "wiki-chebyshevbias-rubinstein-sarnak-unconditional-chebyshev-bias-general-modulus",
+   "title": "Chebyshev's bias · rubinstein sarnak unconditional general modulus",
+   "why": "left out: a generalisation of wiki-chebyshevbias-rubinstein-sarnak-unconditional-chebyshev-bias: its proof would settle that too"
+  },
+  {
+   "id": "wiki-collatzconjecture-not-ismcycle-101",
+   "title": "Collatz conjecture · not ismcycle 101",
+   "why": "left out: a weaker version of wiki-collatzconjecture-collatz-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-collatzconjecture-no-nontrivial-collatz-cycles",
+   "title": "Collatz conjecture · no nontrivial cycles",
+   "why": "left out: a weaker version of wiki-collatzconjecture-collatz-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-cramerconjecture-cramer-conjecture-limsup-eq-one",
+   "title": "Cramér's Conjecture on Prime Gaps · limsup eq one",
+   "why": "left out: a stronger version of wiki-cramerconjecture-cramer-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-cramerconjecture-cramer-conjecture-strict-bound",
+   "title": "Cramér's Conjecture on Prime Gaps · strict bound",
+   "why": "left out: a stronger version of wiki-cramerconjecture-cramer-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-diametersimplefinitegroups-babai-seress-conjecture-alternating",
+   "title": "Babai–Seress Conjectures on the Diameter of Finite Groups · alternating",
+   "why": "left out: a special case of wiki-diametersimplefinitegroups-babai-seress-conjecture"
+  },
+  {
+   "id": "wiki-dickson-generalized-twin-primes",
+   "title": "Dickson's conjecture · generalized twin primes",
+   "why": "left out: a generalisation of wiki-twinprimes: its proof would settle that too"
+  },
+  {
+   "id": "wiki-dickson-infinite-cousin-primes",
+   "title": "Dickson's conjecture · infinite cousin primes",
+   "why": "left out: a special case of wiki-dickson-conjecture"
+  },
+  {
+   "id": "wiki-dickson-infinite-sexy-primes",
+   "title": "Dickson's conjecture · infinite sexy primes",
+   "why": "left out: a special case of wiki-dickson-conjecture"
+  },
+  {
+   "id": "wiki-ellipticcurverank-goldfeld-conjecture-squarefree",
+   "title": "Some conjectures about ranks of elliptic curves over ℚ · goldfeld squarefree",
+   "why": "left out: the same problem as wiki-ellipticcurverank-goldfeld-conjecture: the same conjecture"
+  },
+  {
+   "id": "wiki-ellipticcurverank-finite-twentyone-lt-finrank",
+   "title": "Some conjectures about ranks of elliptic curves over ℚ · finite twentyone lt finrank",
+   "why": "left out: cannot hold together with wiki-ellipticcurverank-unbounded-rank-conjecture: one proof would settle both"
+  },
+  {
+   "id": "wiki-exponentials-two-pow-three-pow-transcendental",
+   "title": "Exponentials conjectures and theorems · two pow three pow transcendental",
+   "why": "left out: a special case of wiki-exponentials-four-exponentials-conjecture"
+  },
+  {
+   "id": "wiki-fermat-number-are-composite",
+   "title": "Open questions about Fermat numbers · are composite",
+   "why": "left out: cannot hold together with wiki-fermat-infinite-fermat-primes: one proof would settle both"
+  },
+  {
+   "id": "wiki-fibonacciprimes-fib-primes-infinite-variant",
+   "title": "Fibonacci Primes · fib infinite variant",
+   "why": "left out: the same problem as wiki-fibonacciprimes-fib-primes-infinite: the same primes counted by index"
+  },
+  {
+   "id": "wiki-finitelatticerepresentationproblem-finite-lattice-representation-problem-uppe-eef3b0",
+   "title": "Finite lattice representation problem · upper interval",
+   "why": "left out: the same problem as wiki-finitelatticerepresentationproblem-finite-lattice-representation-problem: the same intervals"
+  },
+  {
+   "id": "wiki-frobergconjecture-froberg-conjecture-infinite-field",
+   "title": "The Fröberg conjecture on Hilbert series of generic ideals · infinite field",
+   "why": "left out: a generalisation of wiki-frobergconjecture-froberg-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-grimm-conjecture-weak",
+   "title": "Grimm's conjecture · weak",
+   "why": "left out: a weaker version of wiki-grimm-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-hall-conjecture",
+   "title": "Hall's conjecture",
+   "why": "left out: a stronger version of wiki-hall-weak-hall-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-hyperperfectnumber-infinitely-many-hyperperfect-numbers",
+   "title": "Hyperperfect numbers · infinitely many",
+   "why": "left out: a weaker version of wiki-hyperperfectnumber-minoli-bear-hyperperfect-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-inscribedsquare-inscribed-rectangle-problem",
+   "title": "Inscribed square problem · rectangle",
+   "why": "left out: a generalisation of wiki-inscribedsquare-inscribed-square-problem: its proof would settle that too"
+  },
+  {
+   "id": "wiki-irrational-algebraicindependent-e-pi",
+   "title": "Open questions on irrationality of numbers · algebraicindependent e pi",
+   "why": "left out: a stronger version of wiki-irrational-e-plus-pi: its proof would settle that too"
+  },
+  {
+   "id": "wiki-landerparkinandselfridgeconjecture-lander-parkin-selfridge-five-three",
+   "title": "Lander, Parkin, and Selfridge Conjecture · five three",
+   "why": "left out: a special case of wiki-landerparkinandselfridgeconjecture-lander-parkin-selfridge"
+  },
+  {
+   "id": "wiki-legendreconjecture-legendre-conjecture-large-n",
+   "title": "Legendre's conjecture · large n",
+   "why": "left out: a weaker version of wiki-legendreconjecture-legendre-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-lehmermahlermeasureproblem-lehmer-mahler-measure-problem-best",
+   "title": "Lehmer's Mahler measure problem · best",
+   "why": "left out: a stronger version of wiki-lehmermahlermeasureproblem-lehmer-mahler-measure-problem: its proof would settle that too"
+  },
+  {
+   "id": "wiki-lemoine-conjecture-extension",
+   "title": "Lemoine's conjectures and variants · extension",
+   "why": "left out: a stronger version of wiki-lemoine-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-lychrelnumbers-islychrel10-196",
+   "title": "Lychrel numbers in base 10 · islychrel10 196",
+   "why": "left out: a special case of wiki-lychrelnumbers-no-lychrel-numbers-base10"
+  },
+  {
+   "id": "wiki-mandelbrot-mlc-general-exponent",
+   "title": "Conjectures about the Mandelbrot and Multibrot sets · mlc general exponent",
+   "why": "left out: a generalisation of wiki-mandelbrot-mlc: its proof would settle that too"
+  },
+  {
+   "id": "wiki-mandelbrot-density-of-hyperbolicity-general-exponent",
+   "title": "Conjectures about the Mandelbrot and Multibrot sets · density of hyperbolicity general exponent",
+   "why": "left out: a generalisation of wiki-mandelbrot-density-of-hyperbolicity: its proof would settle that too"
+  },
+  {
+   "id": "wiki-mandelbrot-volume-frontier-multibrotset-eq-zero",
+   "title": "Conjectures about the Mandelbrot and Multibrot sets · volume frontier multibrotset eq zero",
+   "why": "left out: a generalisation of wiki-mandelbrot-volume-frontier-mandelbrotset-eq-zero: its proof would settle that too"
+  },
+  {
+   "id": "wiki-maximalprimegap-shanks-maximal-prime-gap-conjecture-record-indices",
+   "title": "Shanks's asymptotic conjecture for maximal prime gaps · gap record indices",
+   "why": "left out: a weaker version of wiki-maximalprimegap-shanks-maximal-prime-gap-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-mersenne-new-mersenne-conjecture-prime",
+   "title": "Conjectures about Mersenne primes · new",
+   "why": "left out: the same problem as wiki-mersenne-new-mersenne-conjecture: it says nothing about composite numbers"
+  },
+  {
+   "id": "wiki-mersenne-lenstra-pomerance-wagstaff-conjecture",
+   "title": "Conjectures about Mersenne primes · lenstra pomerance wagstaff",
+   "why": "left out: a stronger version of wiki-mersenne-infinitely-many-mersenne-primes: its proof would settle that too"
+  },
+  {
+   "id": "wiki-montgomerypaircorrelationconjecture-montgomery-pair-correlation-conjecture-ge-36ef14",
+   "title": "Montgomery's GUE pair correlation conjecture for zeta zeros · general interval",
+   "why": "left out: a generalisation of wiki-montgomerypaircorrelationconjecture-montgomery-pair-correlation-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-oppermann-conjecture-parts-i",
+   "title": "Oppermann's Conjecture · part i",
+   "why": "left out: one half of wiki-oppermann-conjecture"
+  },
+  {
+   "id": "wiki-oppermann-conjecture-parts-ii",
+   "title": "Oppermann's Conjecture · part ii",
+   "why": "left out: one half of wiki-oppermann-conjecture"
+  },
+  {
+   "id": "wiki-oppermann-conjecture-large-x",
+   "title": "Oppermann's Conjecture · large x",
+   "why": "left out: a weaker version of wiki-oppermann-conjecture, which settles it"
+  },
+  {
+   "id": "wiki-perfectnumbers-infinitely-many-even-perfect",
+   "title": "Perfect numbers · infinitely many even",
+   "why": "left out: the same problem as wiki-mersenne-infinitely-many-mersenne-primes: equivalent by the Euclid–Euler theorem"
+  },
+  {
+   "id": "wiki-pollocksconjecture-pollock-tetrahedral-salzer-levine",
+   "title": "Pollock's (tetrahedral numbers) conjecture · salzer levine",
+   "why": "left out: a stronger version of wiki-pollocksconjecture-pollock-tetrahedral: its proof would settle that too"
+  },
+  {
+   "id": "wiki-postcorrespondenceproblem-pcp-four-decidable",
+   "title": "Post correspondence problem for a fixed number of word pairs · pcp four decidable",
+   "why": "left out: a stronger version of wiki-postcorrespondenceproblem-pcp-three-decidable: its proof would settle that too"
+  },
+  {
+   "id": "wiki-prothprime-infinitely-many-proth-primes-multiplier-three",
+   "title": "Proth primes · infinitely many multiplier three",
+   "why": "left out: a stronger version of wiki-prothprime-infinitely-many-proth-primes: its proof would settle that too"
+  },
+  {
+   "id": "wiki-riemannzetavalues-irrational-seven",
+   "title": "Particular values of the Riemann zeta function · irrational seven",
+   "why": "left out: a special case of wiki-riemannzetavalues-irrational-odd"
+  },
+  {
+   "id": "wiki-riemannzetavalues-irrational-nine",
+   "title": "Particular values of the Riemann zeta function · irrational nine",
+   "why": "left out: a special case of wiki-riemannzetavalues-irrational-odd"
+  },
+  {
+   "id": "wiki-riemannzetavalues-irrational-eleven",
+   "title": "Particular values of the Riemann zeta function · irrational eleven",
+   "why": "left out: a special case of wiki-riemannzetavalues-irrational-odd"
+  },
+  {
+   "id": "wiki-rotabasisconjecture-rota-basis-conjecture-vector-space",
+   "title": "Rota's basis conjecture · vector space",
+   "why": "left out: a special case of wiki-rotabasisconjecture-rota-basis-conjecture"
+  },
+  {
+   "id": "wiki-rudinsconjecture-rudins-conjecture-strong",
+   "title": "Rudin's conjecture on squares in arithmetic progressions · rudins strong",
+   "why": "left out: a stronger version of wiki-rudinsconjecture-rudins-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-rudinsconjecture-rudins-conjecture-unique",
+   "title": "Rudin's conjecture on squares in arithmetic progressions · rudins unique",
+   "why": "left out: a stronger version of wiki-rudinsconjecture-rudins-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-sierpinskinumber-extended-sierpinski-problem",
+   "title": "Sierpiński number · extended problem",
+   "why": "left out: a stronger version of wiki-sierpinskinumber-selfridge-conjecture: its proof would settle that too"
+  },
+  {
+   "id": "wiki-sternprime-stern-primes-finite",
+   "title": "Stern Primes · finite",
+   "why": "left out: a weaker version of wiki-sternprime-issternprime-iff, which settles it"
+  },
+  {
+   "id": "wiki-sternprime-hardy-littlewood-conjecture-i-zero-allowed",
+   "title": "Stern Primes · hardy littlewood conjecture i zero allowed",
+   "why": "left out: a weaker version of wiki-sternprime-hardy-littlewood-conjecture-i, which settles it"
+  },
+  {
+   "id": "wiki-taxicab-for-5-2-2",
+   "title": "Taxicab numbers · for 5 2 2",
+   "why": "left out: a stronger version of wiki-taxicab-for-5-2-n: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-exp-add-pi-transcendental",
+   "title": "Open questions on transcendence of numbers · exp add pi transcendental",
+   "why": "left out: a stronger version of wiki-irrational-e-plus-pi: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-exp-mul-pi-transcendental",
+   "title": "Open questions on transcendence of numbers · exp mul pi transcendental",
+   "why": "left out: a stronger version of wiki-irrational-e-times-pi: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-exp-exp-transcendental",
+   "title": "Open questions on transcendence of numbers · exp exp transcendental",
+   "why": "left out: a stronger version of wiki-irrational-e-to-e: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-pi-pow-exp-transcendental",
+   "title": "Open questions on transcendence of numbers · pi pow exp transcendental",
+   "why": "left out: a stronger version of wiki-irrational-pi-to-e: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-pi-pow-pi-transcendental",
+   "title": "Open questions on transcendence of numbers · pi pow pi transcendental",
+   "why": "left out: a stronger version of wiki-irrational-pi-to-pi: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-pi-pow-pi-pow-pi-pow-pi-transcendental",
+   "title": "Open questions on transcendence of numbers · pi pow pi pow pi pow pi transcendental",
+   "why": "left out: a stronger version of wiki-transcendental-pi-pow-pi-pow-pi-pow-pi-not-integer: its proof would settle that too"
+  },
+  {
+   "id": "wiki-transcendental-rlog-pi-transcendental",
+   "title": "Open questions on transcendence of numbers · rlog pi transcendental",
+   "why": "left out: a stronger version of wiki-irrational-ln-pi: its proof would settle that too"
+  },
+  {
+   "id": "wiki-wieferichprime-iswieferichprime-iff",
+   "title": "Wieferich primes · iswieferichprime iff",
+   "why": "left out: cannot hold together with wiki-wieferichprime-infinite-iswieferichprime: one proof would settle both"
+  },
+  {
+   "id": "wiki-wieferichprime-infinite-iswieferichprimebase",
+   "title": "Wieferich primes · infinite iswieferichprimebase",
+   "why": "left out: a generalisation of wiki-wieferichprime-infinite-iswieferichprime: its proof would settle that too"
+  }
+ ],
+ "held": [
+  {
+   "id": "erdos-155-sqrt-increment",
+   "title": "Erdős Problem 155 · sqrt increment",
+   "why": "the same file as erdos-155: may be a part or a version of it",
+   "source": "https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/155.lean"
+  },
+  {
+   "id": "erdos-460-erdos-graham-proper",
+   "title": "Erdős Problem 460 · graham proper",
+   "why": "the same file as erdos-460-parts-i: may be a part or a version of it",
+   "source": "https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/460.lean"
+  },
+  {
+   "id": "erdos-676-selfridge-wagstaff",
+   "title": "Erdős Problem 676 · selfridge wagstaff",
+   "why": "the same file as erdos-676: may be a part or a version of it",
+   "source": "https://github.com/google-deepmind/formal-conjectures/blob/e1e1fae55a4ea3ea3f9b70491b2871609ee4dc88/FormalConjectures/ErdosProblems/676.lean"
+  }
+ ],
  "moved": [
   {
    "id": "arxiv-2511-02892-strongcolouring-strong-colouring-cycles-four-two-mul",

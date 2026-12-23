@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `oeis-182126-conjecture3`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/OEIS/182126.lean` at 5f895c05f41b, theorem `conjecture3`: the other theorems of the file and the project's own
+`FormalConjectures/OEIS/182126.lean` at e1e1fae55a4e, theorem `conjecture3`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -57,6 +57,6 @@ def IsMostFrequent (x v₀ : ℕ) : Prop :=
 Are 2, 7, 11, 13, 29 the only primes in this sequence?
 - _Hugo Pfoertner_, Sep 22 2025
 -/
-theorem _root_.eureka_oeis_182126_conjecture3 (n : ℕ) (hn : 0 < n) :
-    (a n).Prime ↔ a n ∈ ([2, 7, 11, 13, 29] : List ℕ) := by
+theorem _root_.eureka_oeis_182126_conjecture3 :
+    ∀ n : ℕ, 0 < n → ((a n).Prime ↔ a n ∈ ([2, 7, 11, 13, 29] : List ℕ)) := by
   sorry

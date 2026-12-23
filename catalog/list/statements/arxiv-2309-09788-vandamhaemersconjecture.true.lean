@@ -24,7 +24,7 @@ noncomputable section
 
 /-! Eureka open problem `arxiv-2309-09788-vandamhaemersconjecture`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Arxiv/2309.09788/VanDamHaemersConjecture.lean` at 5f895c05f41b, theorem `van_dam_haemers_conjecture`: the other theorems of the file and the project's own
+`FormalConjectures/Arxiv/2309.09788/VanDamHaemersConjecture.lean` at e1e1fae55a4e, theorem `van_dam_haemers_conjecture`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -61,7 +61,7 @@ def IsDeterminedBySpectrum {n : Nat} (G : SimpleGraph (Fin n)) : Prop :=
     adjacencyPolynomial G = adjacencyPolynomial H → Nonempty (SimpleGraph.Iso G H)
 
 /-- The adjacency spectra of graphs on `n` vertices that are determined by their spectra. -/
-def determinedSpectra (n : Nat) : Set (Polynomial Int) :=
+noncomputable def determinedSpectra (n : Nat) : Set (Polynomial Int) :=
   Set.image adjacencyPolynomial {G : SimpleGraph (Fin n) | IsDeterminedBySpectrum G}
 
 /-- The proportion of unlabelled graphs determined by their adjacency spectrum tends to one

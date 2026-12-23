@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `other-beavermatholympiad-beaver-math-olympiad-problem-1`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Other/BeaverMathOlympiad.lean` at 5f895c05f41b, theorem `beaver_math_olympiad_problem_1`: the other theorems of the file and the project's own
+`FormalConjectures/Other/BeaverMathOlympiad.lean` at e1e1fae55a4e, theorem `beaver_math_olympiad_problem_1`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -51,10 +51,10 @@ namespace BeaverMathOlympiad
 
 /-- The negation of `eureka_other_beavermatholympiad_beaver_math_olympiad_problem_1`: settling the problem the other way. -/
 theorem _root_.eureka_other_beavermatholympiad_beaver_math_olympiad_problem_1_false :
-    ¬ (∀ᵉ (a : ℕ → ℕ) (b : ℕ → ℕ)
-    (a_ini : a 0 = 1)
-    (a_rec : ∀ n, a (n + 1) = if b n ≤ a n then a n - b n else 2 * a n + 1)
-    (b_ini : b 0 = 2)
-    (b_rec : ∀ n, b (n + 1) = if b n ≤ a n then 4 * b n + 2 else b n - a n),
+    ¬ (∀ a : ℕ → ℕ, ∀ b : ℕ → ℕ,
+    ∀ a_ini : a 0 = 1,
+    ∀ a_rec : ∀ n, a (n + 1) = if b n ≤ a n then a n - b n else 2 * a n + 1,
+    ∀ b_ini : b 0 = 2,
+    ∀ b_rec : ∀ n, b (n + 1) = if b n ≤ a n then 4 * b n + 2 else b n - a n,
     ∃ i, a i = b i) := by
   sorry

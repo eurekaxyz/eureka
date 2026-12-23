@@ -23,7 +23,7 @@ noncomputable section
 
 /-! Eureka open problem `mo-34145-rectangles-pack-unit-square`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Mathoverflow/34145.lean` at 5f895c05f41b, theorem `rectangles_pack_unit_square`: the other theorems of the file and the project's own
+`FormalConjectures/Mathoverflow/34145.lean` at e1e1fae55a4e, theorem `rectangles_pack_unit_square`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -71,7 +71,7 @@ def unitSquare : Set (ℝ × ℝ) :=
   { p | 0 ≤ p.1 ∧ p.1 ≤ 1 ∧ 0 ≤ p.2 ∧ p.2 ≤ 1 }
 
 /-- Converts a rectangle to a set in `ℝ × ℝ`. -/
-def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
+noncomputable def Rectangle.toSet (r : Rectangle) : Set (ℝ × ℝ) :=
   rigidMotion r.start r.rotation '' (scale r.width r.height '' unitSquare)
 
 /-- The standard Lebesgue measure on `ℝ²`. -/

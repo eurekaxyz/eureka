@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-44`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/44.lean` at 5f895c05f41b, theorem `erdos_44`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/44.lean` at e1e1fae55a4e, theorem `erdos_44`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -52,7 +52,7 @@ This problem asks whether any Sidon set can be extended to achieve a density
 arbitrarily close to the optimal density for Sidon sets.
 -/
 theorem _root_.eureka_erdos_44 :
-    ∀ᵉ (N ≥ (1 : ℕ)) (A ⊆ Finset.Icc 1 N), IsSidon (A : Set ℕ) →
-    ∀ᵉ (ε > (0 : ℝ)), ∃ᵉ (M > N) (B ⊆ Finset.Icc (N + 1) M),
+    ∀ N ≥ (1 : ℕ), ∀ A ⊆ Finset.Icc 1 N, IsSidon (A : Set ℕ) →
+    ∀ ε > (0 : ℝ), ∃ M > N, ∃ B ⊆ Finset.Icc (N + 1) M,
       IsSidon (A ∪ B : Set ℕ) ∧ (1 - ε) * Real.sqrt M ≤ (A ∪ B).card := by
   sorry

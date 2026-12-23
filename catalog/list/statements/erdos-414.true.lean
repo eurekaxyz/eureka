@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-414`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/414.lean` at 5f895c05f41b, theorem `erdos_414`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/414.lean` at e1e1fae55a4e, theorem `erdos_414`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -42,5 +42,5 @@ Let $h_1(n) = h(n)$ and $h_k(n) = h(h_{k-1}(n))$. Is it true, for any $m,n$, the
 $i$ and $j$ such that $h_i(m) = h_j(n)$?
 -/
 theorem _root_.eureka_erdos_414 :
-    ∀ᵉ  (m > 0) (n > 0), ∃ i j, h^[i] m = h^[j] n := by
+    ∀ m > 0, ∀ n > 0, ∃ i j, h^[i] m = h^[j] n := by
   sorry

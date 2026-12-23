@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-1122`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/1122.lean` at 5f895c05f41b, theorem `erdos_1122`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/1122.lean` at e1e1fae55a4e, theorem `erdos_1122`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -48,7 +48,7 @@ namespace Erdos1122
 /-- The negation of `eureka_erdos_1122`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_1122_false :
     ¬ (∀ f : ℕ → ℝ,
-    (∀ᵉ (a > 0) (b > 0), a.Coprime b → f (a * b) = f a + f b) →
+    (∀ a > 0, ∀ b > 0, a.Coprime b → f (a * b) = f a + f b) →
     {n | 1 ≤ n ∧ f (n + 1) < f n}.HasDensity 0 →
     ∃ c : ℝ, ∀ n > 0, f n = c * Real.log n) := by
   sorry

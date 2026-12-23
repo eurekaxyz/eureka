@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-931-additional-condition`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/931.lean` at 5f895c05f41b, theorem `erdos_931.variants.additional_condition`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/931.lean` at e1e1fae55a4e, theorem `erdos_931.variants.additional_condition`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -35,7 +35,7 @@ namespace Erdos931
 
 /-- The negation of `eureka_erdos_931_additional_condition`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_931_additional_condition_false :
-    ¬ (∀ᵉ (k₁ : ℕ) (k₂ ≥ 3), k₂ ≤ k₁ →
+    ¬ (∀ k₁ : ℕ, ∀ k₂ ≥ 3, k₂ ≤ k₁ →
     {(n₁, n₂) | n₁ + k₁ ≤ n₂ ∧ n₂ ≤ 2 * (n₁ + k₁) ∧
       (∏ i ∈ Finset.Icc 1 k₁, (n₁ + i)).primeFactors =
       (∏ j ∈ Finset.Icc 1 k₂, (n₂ + j)).primeFactors}.Finite) := by

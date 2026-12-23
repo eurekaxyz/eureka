@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `other-beavermatholympiad-beaver-math-olympiad-problem-8`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Other/BeaverMathOlympiad.lean` at 5f895c05f41b, theorem `beaver_math_olympiad_problem_8`: the other theorems of the file and the project's own
+`FormalConjectures/Other/BeaverMathOlympiad.lean` at e1e1fae55a4e, theorem `beaver_math_olympiad_problem_8`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -51,12 +51,12 @@ namespace BeaverMathOlympiad
 
 /-- The negation of `eureka_other_beavermatholympiad_beaver_math_olympiad_problem_8`: settling the problem the other way. -/
 theorem _root_.eureka_other_beavermatholympiad_beaver_math_olympiad_problem_8_false :
-    ¬ (∀ᵉ (a : ℕ → ℤ) (b : ℕ → ℤ)
-    (a_ini : a 0 = 10)
-    (a_rec : ∀ n, a (n + 1) =
-      if b n / 2 < a n then a n - b n / 2 - 3 else 3 * a n + 5)
-    (b_ini : b 0 = 12)
-    (b_rec : ∀ n, b (n + 1) =
-      if b n / 2 < a n then 3 * ((b n + 1) / 2) + 6 else b n - 2 * a n),
+    ¬ (∀ a : ℕ → ℤ, ∀ b : ℕ → ℤ,
+    ∀ a_ini : a 0 = 10,
+    ∀ a_rec : ∀ n, a (n + 1) =
+      if b n / 2 < a n then a n - b n / 2 - 3 else 3 * a n + 5,
+    ∀ b_ini : b 0 = 12,
+    ∀ b_rec : ∀ n, b (n + 1) =
+      if b n / 2 < a n then 3 * ((b n + 1) / 2) + 6 else b n - 2 * a n,
     ∃ i, a i = b i / 2 + 1) := by
   sorry

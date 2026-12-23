@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-12`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/12.lean` at 5f895c05f41b, theorem `erdos_12.parts.iii`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/12.lean` at e1e1fae55a4e, theorem `erdos_12.parts.iii`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -43,7 +43,7 @@ A set `A` is "good" if it is infinite and there are no distinct `a,b,c` in `A`
 such that `a ∣ (b+c)` and `b > a`, `c > a`.
 -/
 abbrev IsGood (A : Set ℕ) : Prop := A.Infinite ∧
-  ∀ᵉ (a ∈ A) (b ∈ A) (c ∈ A), a ∣ b + c → a < b →
+  ∀ a ∈ A, ∀ b ∈ A, ∀ c ∈ A, a ∣ b + c → a < b →
   a < c → b = c
 
 open Erdos12

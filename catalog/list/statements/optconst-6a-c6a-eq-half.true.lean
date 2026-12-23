@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `optconst-6a-c6a-eq-half`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/OptimizationConstants/6a.lean` at 5f895c05f41b, theorem `c6a_eq_half`: the other theorems of the file and the project's own
+`FormalConjectures/OptimizationConstants/6a.lean` at e1e1fae55a4e, theorem `c6a_eq_half`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -54,7 +54,7 @@ that every union-closed family $A \ne \{\emptyset\}$ of finite subsets of $\math
 element that belongs to at least a $c$ fraction of its sets. -/
 noncomputable def C6a : ℝ :=
   sSup {c : ℝ | ∀ (A : Finset (Finset ℕ)), A ≠ {∅} →
-    (∀ᵉ (X ∈ A) (Y ∈ A), X ∪ Y ∈ A) → ∃ i, c * #A ≤ #{x ∈ A | i ∈ x}}
+    (∀ X ∈ A, ∀ Y ∈ A, X ∪ Y ∈ A) → ∃ i, c * #A ≤ #{x ∈ A | i ∈ x}}
 
 /-- The union-closed sets conjecture of Frankl: $C_{6a} = 1/2$. -/
 theorem _root_.eureka_optconst_6a_c6a_eq_half :

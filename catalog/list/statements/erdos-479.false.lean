@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-479`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/479.lean` at 5f895c05f41b, theorem `erdos_479`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/479.lean` at e1e1fae55a4e, theorem `erdos_479`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -38,6 +38,6 @@ namespace Erdos479
 
 /-- The negation of `eureka_erdos_479`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_479_false :
-    ¬ (∀ᵉ (k : ℤ) (k ≠ 1),
+    ¬ (∀ k : ℤ, ∀ k ≠ 1,
     { n : ℕ | (2 : ℤ) ^ n ≡ k [ZMOD (n : ℤ)] }.Infinite) := by
   sorry

@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-897-parts-i`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/897.lean` at 5f895c05f41b, theorem `erdos_897.variants.parts.i`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/897.lean` at e1e1fae55a4e, theorem `erdos_897.variants.parts.i`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -44,7 +44,7 @@ namespace Erdos897
 /-- The negation of `eureka_erdos_897_parts_i`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_897_parts_i_false :
     ¬ (∀ (f : ℕ → ℝ),
-    (∀ᵉ (a > 0) (b > 0), a.Coprime b → f (a * b) = f a + f b) →
+    (∀ a > 0, ∀ b > 0, a.Coprime b → f (a * b) = f a + f b) →
     ((Filter.atTop ⊓ Filter.principal {(p, k) : ℕ × ℕ | p.Prime}).limsup
       (fun (p, k) => (f (p^k) / (p^k : ℝ).log : EReal)) = ⊤) →
     (∀ k p, 0 < k → p.Prime → f (p^k) = f p) ∨ (∀ (k p : ℕ), p.Prime → f (p^k) = k*f p) →

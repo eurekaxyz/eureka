@@ -302,6 +302,9 @@
   "wiki-transcendental-rlog-pi-transcendental": "a stronger version of wiki-irrational-ln-pi: its proof would settle that too",
   "wiki-transcendental-pi-pow-pi-pow-pi-pow-pi-transcendental": "a stronger version of wiki-transcendental-pi-pow-pi-pow-pi-pow-pi-not-integer: its proof would settle that too",
   "wiki-wieferichprime-infinite-iswieferichprimebase": "a generalisation of wiki-wieferichprime-infinite-iswieferichprime: its proof would settle that too",
-  "wiki-wieferichprime-iswieferichprime-iff": "cannot hold together with wiki-wieferichprime-infinite-iswieferichprime: one proof would settle both"
+  "wiki-wieferichprime-iswieferichprime-iff": "cannot hold together with wiki-wieferichprime-infinite-iswieferichprime: one proof would settle both",
+  "oeis-219842-conjecture-exists": "the same problem as oeis-219842-conjecture: the same conjecture",
+  "oeis-219842-conjecture-twin": "a stronger version of oeis-219842-conjecture: its proof would settle that too",
+  "erdos-1157-brown-erdos-sos": "a generalisation of erdos-1178: its proof would settle that too"
  }
 }

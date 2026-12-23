@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `green-28`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/GreensOpenProblems/28.lean` at 5f895c05f41b, theorem `green_28`: the other theorems of the file and the project's own
+`FormalConjectures/GreensOpenProblems/28.lean` at e1e1fae55a4e, theorem `green_28`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -41,7 +41,8 @@ namespace Green28
 
 /-- True if a PMF on $\mathbb{Z}$ is uniformly distributed on its support. -/
 def IsUniformOnSupport (X : PMF ℤ) : Prop :=
-  ∃ (s : Finset ℤ) (hs : s.Nonempty), X = PMF.uniformOfFinset s hs
+  ∃ (s : Finset ℤ), s.Nonempty ∧
+    ∀ x, X x = if x ∈ s then (s.card : ENNReal)⁻¹ else 0
 
 /--
 The discrete convolution of two PMFs on $\mathbb{Z}$, representing the distribution of the sum of

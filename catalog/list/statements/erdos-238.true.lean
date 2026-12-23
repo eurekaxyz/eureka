@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-238`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/238.lean` at 5f895c05f41b, theorem `erdos_238`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/238.lean` at e1e1fae55a4e, theorem `erdos_238`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -44,7 +44,7 @@ Let `c₁, c₂ > 0`. Is it true that for any sufficiently large `x`, there exis
 `c₁ * log x` many consecutive primes `≤ x` such that the difference between any two is `> c₂`?
 -/
 theorem _root_.eureka_erdos_238 :
-    ∀ᵉ (c₁ > 0) (c₂ > 0), ∀ᶠ (x : ℝ) in atTop, ∃ (k : ℕ),
+    ∀ c₁ > 0, ∀ c₂ > 0, ∀ᶠ (x : ℝ) in atTop, ∃ (k : ℕ),
     c₁ * log x < k ∧ ∃ f : Fin k → ℕ, ∃ m, (∀ i, f i ≤ x ∧ f i = (m + i.1).nth Nat.Prime)
     ∧ ∀ i : Fin (k - 1), c₂ < primeGap (m + i.1) := by
   sorry

@@ -19,7 +19,8 @@
 
 main() {
 set -uo pipefail
-export DEBIAN_FRONTEND=noninteractive LC_ALL=C.UTF-8
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 LC_ALL=C.UTF-8
+cd /   # the checker's user may not be allowed into the folder this was started from
 E=/opt/eureka-checker; S=$E/src; R=$E/lean; P=$R/check; PK=$R/packages; L=$R/eureka_lib; U=eureka-checker
 REPO=${EUREKA_REPO:-https://github.com/eurekaxyz/eureka}; API=""; RPC=""; PROGRAM=""; REF=main; FORCE=""; NODE_MAJOR=22
 ARGS=("$@")
@@ -82,7 +83,7 @@ if [ ! -x $E/home/.elan/bin/elan ]; then
   T=$(mktemp -d); curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o $T/elan.sh && chmod 755 $T $T/elan.sh || fail "elan"
   as_checker sh $T/elan.sh -y --default-toolchain none --no-modify-path >/dev/null || fail "elan"; rm -rf $T
 fi
-as_checker git config --global --replace-all safe.directory '*'
+as_checker git config --global --replace-all safe.directory '*' || fail "git config"
 if [ "$(cat $P/.mathlib-tag 2>/dev/null)" != "$TAG" ]; then
   rm -rf $P $PK $L && as_checker mkdir -p $P
   as_checker bash -c "cd $P && curl -fsSL https://raw.githubusercontent.com/leanprover-community/mathlib4/$TAG/lean-toolchain -o lean-toolchain" || fail "Mathlib $TAG"
@@ -112,7 +113,7 @@ grep -q '^packagesDir' $P/lakefile.toml || sed -i '0,/^defaultTargets.*/s##&\npa
 [ -f $P/lake-manifest.json ] && sed -i 's#"packagesDir": *"[^"]*"#"packagesDir": "../packages"#' $P/lake-manifest.json
 as_checker bash -c "cd $P && lean --version" || fail "Lean does not start"
 
-step "The library of definitions (built here, up to an hour on a small machine)"
+step "The library of definitions (built here: minutes on a fast machine, up to an hour on a small one)"
 want=$(cd $S/catalog/lib && find FormalConjecturesForMathlib -name '*.lean' -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-64)-$(cat $P/lean-toolchain)-$TAG
 if [ "$(cat $L/.built 2>/dev/null)" != "$want" ]; then
   if [ "$(cat $L/.compiled 2>/dev/null)" != "$want" ]; then

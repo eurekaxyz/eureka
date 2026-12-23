@@ -22,20 +22,20 @@ One problem gets one coin, once. The mint address is derived from the program an
 
 ## The open list
 
-**1,498 problems** from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), Google DeepMind's collection of conjectures stated in Lean. Every statement here compiles on our checker.
+**1,513 problems** from [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), Google DeepMind's collection of conjectures stated in Lean. Every statement here compiles on our checker.
 
 | Source | Problems |
 |---|---:|
-| Erdős problems | 519 |
-| OEIS conjectures | 369 |
+| Erdős problems | 521 |
+| OEIS conjectures | 372 |
 | Open problems on Wikipedia | 231 |
-| arXiv papers | 99 |
+| arXiv papers | 104 |
 | Books | 77 |
-| Ben Green's 100 open problems | 62 |
-| Kourovka notebook | 61 |
+| Kourovka notebook | 64 |
+| Ben Green's 100 open problems | 63 |
 | Other papers | 38 |
 | Open quantum problems | 10 |
-| Everything else | 32 |
+| Everything else | 33 |
 
 | A few of them | Statements |
 |---|---|
@@ -45,7 +45,7 @@ One problem gets one coin, once. The mint address is derived from the program an
 | P versus NP | [true](catalog/list/statements/millennium-pvsnp.true.lean) / [false](catalog/list/statements/millennium-pvsnp.false.lean) |
 | Erdős–Straus conjecture | [true](catalog/list/statements/erdos-242.true.lean) / [false](catalog/list/statements/erdos-242.false.lean) |
 
-The list is compared with Formal Conjectures every day: solved problems leave, new ones join, and the Merkle root goes on chain with every change. A problem's statements are fixed forever by the first commit on it. This copy was built on 22 December 2026.
+The list is compared with Formal Conjectures every day: solved problems leave, new ones join, and the Merkle root goes on chain with every change. A problem's statements are fixed forever by the first commit on it. This copy was built on 23 December 2026.
 
 Know that a problem is already solved, or see a statement that does not match it? [Tell us](https://github.com/eurekaxyz/eureka/issues/new/choose).
 

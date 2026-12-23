@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `kourovka-21-114`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Kourovka/21_114.lean` at 5f895c05f41b, theorem `kourovka_21_114`: the other theorems of the file and the project's own
+`FormalConjectures/Kourovka/21_114.lean` at e1e1fae55a4e, theorem `kourovka_21_114`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -45,5 +45,5 @@ def IsWeaklyAbMaximal (G : Type*) [Group G] : Prop :=
 /-- The negation of `eureka_kourovka_21_114`: settling the problem the other way. -/
 theorem _root_.eureka_kourovka_21_114_false :
     ¬ (∃ N : ℕ, ∀ (G : Type) (_ : Group G), Finite G → IsWeaklyAbMaximal G →
-      derivedSeries G N = ⊥) := by
+      Subgroup.derivedSeries G N = ⊥) := by
   sorry

@@ -23,7 +23,7 @@ noncomputable section
 
 /-! Eureka open problem `paper-zagiermzv`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Paper/ZagierMZV.lean` at 5f895c05f41b, theorem `zagier_conjecture`: the other theorems of the file and the project's own
+`FormalConjectures/Paper/ZagierMZV.lean` at e1e1fae55a4e, theorem `zagier_conjecture`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -80,7 +80,7 @@ def AdmissibleIndex : List ℕ → Prop
   | s₁ :: rest => 1 < s₁ ∧ ∀ sᵢ ∈ rest, 0 < sᵢ
 
 /-- The set of all MZV values of weight $n$. -/
-def mzvSetOfWeight (n : ℕ) : Set ℝ :=
+noncomputable def mzvSetOfWeight (n : ℕ) : Set ℝ :=
   multiZeta '' {s | AdmissibleIndex s ∧ weight s = n}
 
 /-- The $\mathbb{Q}$-submodule of $\mathbb{R}$ spanned by all MZVs of weight $n$. -/

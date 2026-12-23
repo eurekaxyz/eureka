@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `green-78`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/GreensOpenProblems/78.lean` at 5f895c05f41b, theorem `green_78.variants.strong_breuillard_green`: the other theorems of the file and the project's own
+`FormalConjectures/GreensOpenProblems/78.lean` at e1e1fae55a4e, theorem `green_78.variants.strong_breuillard_green`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -49,7 +49,7 @@ abbrev SO3 := ↥(Matrix.specialOrthogonalGroup (Fin 3) ℝ)
 then $\mu(A^2) \ge \min\{1, 4\mu(A)(1 - \mu(A))\}$. The conjecture in [JTZ23] also describes the
 sets for which equality holds; only the inequality is stated here.
 -/
-theorem _root_.eureka_green_78 [MeasurableSpace SO3] [BorelSpace SO3] (μ : Measure SO3) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
+theorem _root_.eureka_green_78 (μ : Measure SO3) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant] :
     ∀ A : Set SO3, IsOpen A →
       min 1 (4 * μ.real A * (1 - μ.real A)) ≤ μ.real (A * A) := by
   sorry

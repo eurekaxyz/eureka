@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `green-78`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/GreensOpenProblems/78.lean` at 5f895c05f41b, theorem `green_78.variants.strong_breuillard_green`: the other theorems of the file and the project's own
+`FormalConjectures/GreensOpenProblems/78.lean` at e1e1fae55a4e, theorem `green_78.variants.strong_breuillard_green`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -46,6 +46,6 @@ abbrev SO3 := ↥(Matrix.specialOrthogonalGroup (Fin 3) ℝ)
 
 /-- The negation of `eureka_green_78`: settling the problem the other way. -/
 theorem _root_.eureka_green_78_false :
-    ¬ (∀ [MeasurableSpace SO3] [BorelSpace SO3] (μ : Measure SO3) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant], ∀ A : Set SO3, IsOpen A →
+    ¬ (∀ (μ : Measure SO3) [IsProbabilityMeasure μ] [μ.IsMulLeftInvariant], ∀ A : Set SO3, IsOpen A →
       min 1 (4 * μ.real A * (1 - μ.real A)) ≤ μ.real (A * A)) := by
   sorry

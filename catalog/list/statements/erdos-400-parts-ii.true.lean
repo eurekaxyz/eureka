@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-400-parts-ii`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/400.lean` at 5f895c05f41b, theorem `erdos_400.parts.ii`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/400.lean` at e1e1fae55a4e, theorem `erdos_400.parts.ii`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -48,7 +48,7 @@ Is it true that there is a constant $c_k$ such that for almost all $n < x$ we ha
 $g_k(n)=c_k\log x+o(\log x)$?
 -/
 theorem _root_.eureka_erdos_400_parts_ii :
-    ∀ᵉ (k ≥ 2), ∃ c : ℝ, ∀ ε > 0,
+    ∀ k ≥ 2, ∃ c : ℝ, ∀ ε > 0,
       Tendsto (fun x : ℕ ↦
         (((Icc 1 x).filter (fun n ↦
           |(g k n : ℝ) - c * Real.log x| ≤ ε * Real.log x)).card : ℝ) / x)

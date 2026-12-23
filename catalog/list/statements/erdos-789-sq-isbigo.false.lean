@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-789-sq-isbigo`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/789.lean` at 5f895c05f41b, theorem `erdos_789.variants.sq_isBigO`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/789.lean` at e1e1fae55a4e, theorem `erdos_789.variants.sq_isBigO`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -61,7 +61,7 @@ size $\geq m$ such that subset sums of $B$ can only ever coincide when the
 subsets have the same cardinality. -/
 def IsSubsetSumSeparatingCard (n m : ℕ) : Prop :=
   ∀ A : Finset ℤ, #A = n → ∃ B : Finset ℤ, B ⊆ A ∧ m ≤ #B ∧
-    (∀ᵉ (T ⊆ B) (S ⊆ B), S.Nonempty → T.Nonempty → ∑ a ∈ T, a = ∑ b ∈ S, b → #T = #S)
+    (∀ T ⊆ B, ∀ S ⊆ B, S.Nonempty → T.Nonempty → ∑ a ∈ T, a = ∑ b ∈ S, b → #T = #S)
 
 /-- The subset sum threshold $h(n)$, for each positive $n$, is the maximal separating
 cardinality of subset sums for $n$. -/

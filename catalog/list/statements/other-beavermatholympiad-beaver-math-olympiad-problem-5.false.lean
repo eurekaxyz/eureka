@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `other-beavermatholympiad-beaver-math-olympiad-problem-5`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Other/BeaverMathOlympiad.lean` at 5f895c05f41b, theorem `beaver_math_olympiad_problem_5`: the other theorems of the file and the project's own
+`FormalConjectures/Other/BeaverMathOlympiad.lean` at e1e1fae55a4e, theorem `beaver_math_olympiad_problem_5`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -51,9 +51,9 @@ namespace BeaverMathOlympiad
 
 /-- The negation of `eureka_other_beavermatholympiad_beaver_math_olympiad_problem_5`: settling the problem the other way. -/
 theorem _root_.eureka_other_beavermatholympiad_beaver_math_olympiad_problem_5_false :
-    ¬ (∀ (a b f : ℕ → ℕ), ∀ᵉ (hf : f = fun x ↦ 10 * 2 ^ x - 1)
-    (a_ini : a 0 = 0) (b_ini : b 0 = 5)
-    (a_rec : ∀ n, a (n + 1) = if f (a n) ≤ b n then a n + 1 else a n)
-    (b_rec : ∀ n, b (n+1) = if f (a n) ≤ b n then b n - f (a n) else 3 * b n + a n + 5),
+    ¬ (∀ (a b f : ℕ → ℕ), ∀ hf : f = fun x ↦ 10 * 2 ^ x - 1,
+    ∀ a_ini : a 0 = 0, ∀ b_ini : b 0 = 5,
+    ∀ a_rec : ∀ n, a (n + 1) = if f (a n) ≤ b n then a n + 1 else a n,
+    ∀ b_rec : ∀ n, b (n+1) = if f (a n) ≤ b n then b n - f (a n) else 3 * b n + a n + 5,
     ∃ i, b i = f (a i) - 1) := by
   sorry

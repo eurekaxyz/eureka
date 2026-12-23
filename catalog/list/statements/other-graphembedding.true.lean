@@ -23,7 +23,7 @@ noncomputable section
 
 /-! Eureka open problem `other-graphembedding`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Other/GraphEmbedding.lean` at 5f895c05f41b, theorem `graph_embedding_conjecture`: the other theorems of the file and the project's own
+`FormalConjectures/Other/GraphEmbedding.lean` at e1e1fae55a4e, theorem `graph_embedding_conjecture`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -57,7 +57,7 @@ end SimpleGraph
 namespace GraphEmbedding
 
 /-- The unit 6-sphere. -/
-abbrev SphereSix := Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1
+noncomputable abbrev SphereSix := Metric.sphere (0 : EuclideanSpace ℝ (Fin 7)) 1
 
 /-- A geometric simplicial complex triangulates the 6-sphere if its underlying polyhedron is
 homeomorphic to the unit 6-sphere. -/

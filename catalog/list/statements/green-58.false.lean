@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `green-58`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/GreensOpenProblems/58.lean` at 5f895c05f41b, theorem `green_58`: the other theorems of the file and the project's own
+`FormalConjectures/GreensOpenProblems/58.lean` at e1e1fae55a4e, theorem `green_58`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -39,7 +39,7 @@ namespace Green58
 
 /-- The negation of `eureka_green_58`: settling the problem the other way. -/
 theorem _root_.eureka_green_58_false :
-    ¬ (∀ᶠ (N : ℕ) in Filter.atTop, ∀ᵉ (A ⊆ Finset.Icc 1 N) (B ⊆ Finset.Icc 1 N),
+    ¬ (∀ᶠ (N : ℕ) in Filter.atTop, ∀ A ⊆ Finset.Icc 1 N, ∀ B ⊆ Finset.Icc 1 N,
       (N : ℝ) ^ (0.49 : ℝ) ≤ (A.card : ℝ) →
       (N : ℝ) ^ (0.49 : ℝ) ≤ (B.card : ℝ) →
       ∃ m ∈ (A + B), m.Composite) := by

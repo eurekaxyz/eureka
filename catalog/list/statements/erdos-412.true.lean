@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-412`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/412.lean` at 5f895c05f41b, theorem `erdos_412`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/412.lean` at e1e1fae55a4e, theorem `erdos_412`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -42,5 +42,5 @@ Let $σ_1(n)=σ(n)$, the sum of divisors function, and $σ_k(n) = σ(σ_{k-1}(n)
 Is it true that, for every $m, n ≥ 2$, there exist some $i, j$ such that $σ_i(m) = σ_j(n)$?
 -/
 theorem _root_.eureka_erdos_412 :
-    ∀ᵉ (m ≥ 2) (n ≥ 2), ∃ i j, (σ 1)^[i] m = (σ 1)^[j] n := by
+    ∀ m ≥ 2, ∀ n ≥ 2, ∃ i j, (σ 1)^[i] m = (σ 1)^[j] n := by
   sorry

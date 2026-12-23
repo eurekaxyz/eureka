@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-412`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/412.lean` at 5f895c05f41b, theorem `erdos_412`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/412.lean` at e1e1fae55a4e, theorem `erdos_412`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -39,5 +39,5 @@ namespace Erdos412
 
 /-- The negation of `eureka_erdos_412`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_412_false :
-    ¬ (∀ᵉ (m ≥ 2) (n ≥ 2), ∃ i j, (σ 1)^[i] m = (σ 1)^[j] n) := by
+    ¬ (∀ m ≥ 2, ∀ n ≥ 2, ∃ i j, (σ 1)^[i] m = (σ 1)^[j] n) := by
   sorry

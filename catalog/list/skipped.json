@@ -10,6 +10,11 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/Arxiv/1103.3808/MultipleErgodicAverages.lean",
+  "theorem": "problem_11.variants.linear",
+  "why": "left out: a generalisation of arxiv-1103-3808-multipleergodicaverages-problem-11-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Arxiv/1701.04475/CrossingPartitionRank.lean",
   "theorem": "*",
   "why": "uses `variable`"
@@ -23,6 +28,11 @@
   "file": "FormalConjectures/Arxiv/1903.07334/CirculantButson.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2201.04225/AlgebraicConnectivityEccentricity.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
  },
  {
   "file": "FormalConjectures/Arxiv/2210.16661/PeriodicCostas.lean",
@@ -50,9 +60,29 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Arxiv/2412.12041/SupernaturalPrimes.lean",
+  "theorem": "supernatural_primes_infinite",
+  "why": "left out: the same problem as arxiv-2412-12041-supernaturalprimes-supernatural-primes: equivalent, says its own text"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2412.12041/SupernaturalPrimes.lean",
+  "theorem": "supernatural_primes_knuth_factorial",
+  "why": "left out: a stronger version of arxiv-2412-12041-supernaturalprimes-supernatural-primes: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean",
   "theorem": "conjecture_1_1",
   "why": "left out: S(k) > 0: settled asymptotically by Renneson (2026); left out to be safe"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean",
+  "theorem": "conjecture_4_2",
+  "why": "left out: a stronger version of arxiv-2501-03234-arithmeticsums-conjecture-4-1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2501.03234/ArithmeticSumS.lean",
+  "theorem": "conjecture_4_3",
+  "why": "left out: a stronger version of arxiv-2501-03234-arithmeticsums-conjecture-4-1: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Arxiv/2504.17644/Margulis.lean",
@@ -66,6 +96,11 @@
  },
  {
   "file": "FormalConjectures/Arxiv/2511.02892/NonNestedMatching.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2602.19669/GrunbaumConjecture.lean",
   "theorem": "*",
   "why": "uses `variable`"
  },
@@ -85,9 +120,19 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Arxiv/2603.16004/PermutationAvoidanceGame.lean",
+  "theorem": "second_player_wins",
+  "why": "left out: a weaker version of arxiv-2603-16004-permutationavoidancegame-reverse-strategy-wins, which settles it"
+ },
+ {
   "file": "FormalConjectures/Arxiv/2604.22375/VisiblyPushdownGroups.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2605.02731/DeanCycles.lean",
+  "theorem": "dean_conjecture",
+  "why": "left out: the same problem as arxiv-2605-02731-deancycles-dean-conjecture-five: k = 5 is its only open case"
  },
  {
   "file": "FormalConjectures/Arxiv/2606.03696/BondyLongestCycles.lean",
@@ -110,8 +155,23 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Arxiv/2607.23662/SelfPrefixPowersOfTwo.lean",
+  "theorem": "selfPrefixSet_count_asymptotic",
+  "why": "left out: a stronger version of arxiv-2607-23662-selfprefixpowersoftwo-selfprefixset-infinite: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2609.04980/ErdosSierpinskiGeneralized.lean",
+  "theorem": "generalized_erdos_sierpinski",
+  "why": "left out: a generalisation of arxiv-2609-04980-erdossierpinskigeneralized-erdos-sierpinski: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Arxiv/2610.32192/HexagonalIdentifyingCodes.lean",
   "theorem": "hex_grid_identifying_code_density",
+  "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Arxiv/2611.14913/PolynomialVanDerWaerden.lean",
+  "theorem": "optimal_coefficient",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
@@ -145,9 +205,24 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/Arxiv/math.9812089/HigherOrderCarmichael.lean",
+  "theorem": "infinite_carmichaelOfOrder_two",
+  "why": "left out: a special case of arxiv-math-9812089-higherordercarmichael-infinite-carmichaeloforder"
+ },
+ {
   "file": "FormalConjectures/Books/AnalysisOfBooleanFunctions/Degree1Weight.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+  "theorem": "waldschmidt",
+  "why": "left out: a stronger version of book-bugeauddistributionmoduloone-intdistancedistribution-problem-10-3: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_8.lean",
+  "theorem": "problem_10_8",
+  "why": "left out: the same problem as wiki-littlewoodconjecture-padic-littlewood-conjecture: the p-adic Littlewood conjecture"
  },
  {
   "file": "FormalConjectures/Books/BugeaudDistributionModuloOne/Problem10_9.lean",
@@ -160,14 +235,129 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter15.lean",
+  "theorem": "problem_356_perfect",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter15-problem-356"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter15.lean",
+  "theorem": "problem_357_closed",
+  "why": "left out: a weaker version of book-openproblemsintopologyii-chapter15-problem-357, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter15.lean",
+  "theorem": "problem_359_separable",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter15-problem-359"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter17.lean",
+  "theorem": "problem_389",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter17-problem-388"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter17.lean",
+  "theorem": "problem_391_clopen",
+  "why": "left out: the same problem as book-openproblemsintopologyii-chapter17-problem-391: equivalent, says its own text"
+ },
+ {
   "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter19.lean",
   "theorem": "problem_406",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter19.lean",
+  "theorem": "problem_410_bounding",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter19-problem-410"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter20.lean",
+  "theorem": "problem_421",
+  "why": "left out: a stronger version of book-openproblemsintopologyii-chapter20-problem-420: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter20.lean",
+  "theorem": "problem_421_succ",
+  "why": "left out: a stronger version of book-openproblemsintopologyii-chapter20-problem-420: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter20.lean",
+  "theorem": "problem_423",
+  "why": "left out: a stronger version of book-openproblemsintopologyii-chapter20-problem-420: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter26.lean",
+  "theorem": "problem_467",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-466"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter26.lean",
+  "theorem": "problem_468",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-466"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter26.lean",
+  "theorem": "problem_469",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-466"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter26.lean",
+  "theorem": "problem_476",
+  "why": "left out: a stronger version of book-openproblemsintopologyii-chapter26-problem-478: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter26.lean",
+  "theorem": "problem_482",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-475"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter26.lean",
+  "theorem": "problem_485",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter26-problem-464"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean",
+  "theorem": "problem_493",
+  "why": "left out: a weaker version of book-openproblemsintopologyii-chapter27-problem-487, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean",
+  "theorem": "problem_498",
+  "why": "left out: a weaker version of book-openproblemsintopologyii-chapter27-problem-487, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter27.lean",
+  "theorem": "problem_499",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter27-problem-490"
+ },
+ {
+  "file": "FormalConjectures/Books/OpenProblemsInTopologyII/Chapter29.lean",
+  "theorem": "problem_519",
+  "why": "left out: a special case of book-openproblemsintopologyii-chapter29-problem-518"
+ },
+ {
   "file": "FormalConjectures/Books/UniformDistributionOfSequences/Equidistribution.lean",
   "theorem": "isAccumulationPoint_three_halves_pow",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/10.lean",
+  "theorem": "erdos_10.variants.granville_soundararajan_odd",
+  "why": "left out: a stronger version of erdos-10: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/100.lean",
+  "theorem": "erdos_100.variants.strong",
+  "why": "left out: a stronger version of erdos-100: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1003.lean",
+  "theorem": "erdos_1003.variants.Icc",
+  "why": "left out: a generalisation of erdos-1003: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/101.lean",
+  "theorem": "erdos_101",
+  "why": "left out: a special case of erdos-588"
  },
  {
   "file": "FormalConjectures/ErdosProblems/1011.lean",
@@ -178,6 +368,21 @@
   "file": "FormalConjectures/ErdosProblems/1013.lean",
   "theorem": "erdos_1013.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/102.lean",
+  "theorem": "erdos_102.variants.five",
+  "why": "left out: a weaker version of erdos-102, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/103.lean",
+  "theorem": "erdos_103.variants.two_le",
+  "why": "left out: a weaker version of erdos-103, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1032.lean",
+  "theorem": "erdos_1032.variants.five",
+  "why": "left out: a weaker version of erdos-1032, which settles it"
  },
  {
   "file": "FormalConjectures/ErdosProblems/1038.lean",
@@ -200,6 +405,36 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/1045.lean",
+  "theorem": "erdos_1045.variants.odd_limit",
+  "why": "left out: a weaker version of erdos-1045-odd, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1055.lean",
+  "theorem": "erdos_1055.variants.selfridge_limit",
+  "why": "left out: cannot hold together with erdos-1055-erdos-limit: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1056.lean",
+  "theorem": "erdos_1056.variants.noll_simmons",
+  "why": "left out: a stronger version of erdos-1056: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1057.lean",
+  "theorem": "erdos_1057.variants.pomerance",
+  "why": "left out: a stronger version of erdos-1057: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1060.lean",
+  "theorem": "erdos_1060.parts.ii",
+  "why": "left out: a stronger version of erdos-1060-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1065.lean",
+  "theorem": "erdos_1065.parts.ii",
+  "why": "left out: a weaker version of erdos-1065-parts-i, which settles it"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/1066.lean",
   "theorem": "erdos_1066",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -208,6 +443,11 @@
   "file": "FormalConjectures/ErdosProblems/1070.lean",
   "theorem": "erdos_1070.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1072.lean",
+  "theorem": "erdos_1072.variants.littleo",
+  "why": "left out: a weaker version of erdos-1072-parts-ii, which settles it"
  },
  {
   "file": "FormalConjectures/ErdosProblems/1074.lean",
@@ -245,9 +485,39 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/1095.lean",
+  "theorem": "erdos_1095.variants.log_equivalent",
+  "why": "left out: a stronger version of erdos-1095-lower-conjecture: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/11.lean",
+  "theorem": "erdos_11.variants.all_odd",
+  "why": "left out: another version of erdos-11, settled by the same proof"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/11.lean",
+  "theorem": "erdos_11.variants.not_four_dvd",
+  "why": "left out: another version of erdos-11, settled by the same proof"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/11.lean",
+  "theorem": "erdos_11.variants.two_pow_two",
+  "why": "left out: another version of erdos-11, settled by the same proof"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/1100.lean",
   "theorem": "erdos_1100.parts.iii",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1108.lean",
+  "theorem": "erdos_1108.parts.ii",
+  "why": "left out: a stronger version of erdos-1108-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1109.lean",
+  "theorem": "erdos_1109.variants.polylog",
+  "why": "left out: a stronger version of erdos-1109: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/112.lean",
@@ -275,14 +545,54 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/1154.lean",
+  "theorem": "erdos_1154.parts.ii",
+  "why": "left out: a stronger version of erdos-1154-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/1157.lean",
   "theorem": "erdos_1157",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/1160.lean",
+  "theorem": "erdos_1160.variants.sum",
+  "why": "left out: a stronger version of erdos-1160: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/1162.lean",
   "theorem": "erdos_1162",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1167.lean",
+  "theorem": "binary_colors",
+  "why": "left out: a special case of erdos-1167"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1167.lean",
+  "theorem": "infinite_targets",
+  "why": "left out: a special case of erdos-1167"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1167.lean",
+  "theorem": "r_eq_two",
+  "why": "left out: a special case of erdos-1167"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1169.lean",
+  "theorem": "finite_blue_target",
+  "why": "left out: the same problem as erdos-1169: the case k = 3 implies all the others"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1172.lean",
+  "theorem": "erdos_1172.part2",
+  "why": "left out: a stronger version of erdos-1172-part1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/1175.lean",
+  "theorem": "erdos_1175.variants.threshold_formulation",
+  "why": "left out: a stronger version of erdos-1175: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/1181.lean",
@@ -325,14 +635,64 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/1206.lean",
+  "theorem": "erdos_1206.parts.ii",
+  "why": "left out: a stronger version of erdos-1206-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/1208.lean",
   "theorem": "erdos_1208",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/1209.lean",
+  "theorem": "erdos_1209.parts.iii.d",
+  "why": "left out: a weaker version of erdos-1209-parts-iii-b, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/125.lean",
+  "theorem": "erdos_125.variants.zero_density",
+  "why": "left out: the same problem as erdos-125-positive-upper-density: its negation"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/125.lean",
+  "theorem": "erdos_125.variants.zero_lower_positive_upper_density",
+  "why": "left out: the same problem as erdos-125-positive-upper-density: the lower density is known to be zero"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/128.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/132.lean",
+  "theorem": "erdos_132.parts.ii",
+  "why": "left out: a stronger version of erdos-132-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/132.lean",
+  "theorem": "erdos_132.variants.second_distance",
+  "why": "left out: the same problem as erdos-132-parts-i: equivalent, says its own text"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/132.lean",
+  "theorem": "erdos_132.variants.polynomial_count",
+  "why": "left out: a stronger version of erdos-132-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/141.lean",
+  "theorem": "erdos_141.variants.eleven",
+  "why": "left out: a special case of erdos-141"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/141.lean",
+  "theorem": "erdos_141.variants.infinite_three",
+  "why": "left out: the same problem as wiki-balancedprimes-balanced-primes: three consecutive primes in arithmetic progression"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/141.lean",
+  "theorem": "erdos_141.variants.infinite_general_case",
+  "why": "left out: a stronger version of erdos-141: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/142.lean",
@@ -355,6 +715,16 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/15.lean",
+  "theorem": "erdos_15.variants.weighted_prime_gaps",
+  "why": "left out: a weaker version of erdos-15-prime-gaps, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/151.lean",
+  "theorem": "erdos_151.variants.cliqueFree_four",
+  "why": "left out: a special case of erdos-151"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/160.lean",
   "theorem": "erdos_160.better_upper",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -373,6 +743,11 @@
   "file": "FormalConjectures/ErdosProblems/165.lean",
   "theorem": "erdos_165",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/165.lean",
+  "theorem": "erdos_165.variants.limit_exists",
+  "why": "left out: a weaker version of erdos-165-conjecture, which settles it"
  },
  {
   "file": "FormalConjectures/ErdosProblems/167.lean",
@@ -400,6 +775,16 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/174.lean",
+  "theorem": "erdos_174.variants.leader_russell_walters",
+  "why": "left out: cannot hold together with erdos-174-graham: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/18.lean",
+  "theorem": "erdos_18c",
+  "why": "left out: a stronger version of erdos-18-erdos-18b: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/187.lean",
   "theorem": "erdos_187",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -425,9 +810,34 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/208.lean",
+  "theorem": "erdos_208.parts.ii",
+  "why": "left out: a stronger version of erdos-208-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/208.lean",
+  "theorem": "erdos_208.variants.log_bound",
+  "why": "left out: a stronger version of erdos-208-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/212.lean",
+  "theorem": "erdos_212",
+  "why": "left out: the same problem as wiki-erdosulamproblem: the Erdős–Ulam problem"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/217.lean",
   "theorem": "erdos_217",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/218.lean",
+  "theorem": "erdos_218.variants.infinite_equal_prime_gap",
+  "why": "left out: the same problem as wiki-balancedprimes-balanced-primes: three consecutive primes in arithmetic progression"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/241.lean",
+  "theorem": "erdos_241.variants.generalization",
+  "why": "left out: a generalisation of erdos-241: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/265.lean",
@@ -435,14 +845,59 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/269.lean",
+  "theorem": "erdos_269.variants.rational",
+  "why": "left out: cannot hold together with erdos-269-irrational: one proof would settle both"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/272.lean",
   "theorem": "erdos_272",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/274.lean",
+  "theorem": "herzog_schonheim",
+  "why": "left out: another version of erdos-274, settled by the same proof"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/278.lean",
+  "theorem": "*",
+  "why": "uses `variable`"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/282.lean",
   "theorem": "erdos_282.variants.general",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/282.lean",
+  "theorem": "erdos_282.variants.graham",
+  "why": "left out: a generalisation of erdos-282: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/288.lean",
+  "theorem": "erdos_288.variants.i2_card_eq_1",
+  "why": "left out: a special case of erdos-288"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/288.lean",
+  "theorem": "erdos_288.variants.k_intervals",
+  "why": "left out: a generalisation of erdos-288: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/288.lean",
+  "theorem": "erdos_288.variants.exists_k_gt_2",
+  "why": "left out: a generalisation of erdos-288: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/291.lean",
+  "theorem": "erdos_291.variants.shiu_heuristic_asymptotic",
+  "why": "left out: a stronger version of erdos-291-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/30.lean",
+  "theorem": "erdos_30.variants.O_one",
+  "why": "left out: a stronger version of erdos-30: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/301.lean",
@@ -463,6 +918,11 @@
   "file": "FormalConjectures/ErdosProblems/302.lean",
   "theorem": "erdos_302.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/313.lean",
+  "theorem": "erdos_313.variants.primary_pseudoperfect_are_infinite",
+  "why": "left out: the same problem as erdos-313: every solution is a primary pseudoperfect number"
  },
  {
   "file": "FormalConjectures/ErdosProblems/319.lean",
@@ -488,6 +948,21 @@
   "file": "FormalConjectures/ErdosProblems/321.lean",
   "theorem": "erdos_321.variants.isLittleO",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/324.lean",
+  "theorem": "erdos_324.variants.quintic",
+  "why": "left out: a stronger version of erdos-324: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/325.lean",
+  "theorem": "erdos_325.variants.weaker",
+  "why": "left out: a weaker version of erdos-325, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/327.lean",
+  "theorem": "erdos_327.variants.eventual_density",
+  "why": "left out: a stronger version of erdos-327-parts-i: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/329.lean",
@@ -610,6 +1085,11 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/359.lean",
+  "theorem": "erdos_359.variants.isGoodFor_1_asymptotic",
+  "why": "left out: a stronger version of erdos-359-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/36.lean",
   "theorem": "erdos_36.variants.lower",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -628,6 +1108,16 @@
   "file": "FormalConjectures/ErdosProblems/361.lean",
   "theorem": "erdos_361",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/364.lean",
+  "theorem": "erdos_364",
+  "why": "left out: a proof is announced in a preprint (OpenAI 2026), not yet refereed, says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/366.lean",
+  "theorem": "erdos_366.variants.weaker",
+  "why": "left out: a stronger version of erdos-366: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/367.lean",
@@ -650,9 +1140,34 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/385.lean",
+  "theorem": "erdos_385.parts.ii",
+  "why": "left out: a stronger version of erdos-385-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/385.lean",
+  "theorem": "erdos_385.variants.lb",
+  "why": "left out: a stronger version of erdos-385-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/386.lean",
+  "theorem": "erdos_386.variants.forall",
+  "why": "left out: a stronger version of erdos-386: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/386.lean",
+  "theorem": "erdos_386.variants.two",
+  "why": "left out: a stronger version of erdos-386: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/388.lean",
   "theorem": "erdos_388.variants.classification",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/388.lean",
+  "theorem": "erdos_388.variants.general",
+  "why": "left out: a generalisation of erdos-388: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/393.lean",
@@ -750,6 +1265,26 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/413.lean",
+  "theorem": "erdos_413.variants.bigOmega",
+  "why": "left out: a stronger version of erdos-413-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/417.lean",
+  "theorem": "erdos_417.parts.ii",
+  "why": "left out: a stronger version of erdos-417-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/420.lean",
+  "theorem": "erdos_420.parts.iii",
+  "why": "left out: a generalisation of erdos-420-parts-ii: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/422.lean",
+  "theorem": "erdos_422.variants.surjective",
+  "why": "left out: cannot hold together with erdos-422: one proof would settle both"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/422.lean",
   "theorem": "erdos_422.variants.growth_rate",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -775,14 +1310,54 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/456.lean",
+  "theorem": "erdos_456.parts.ii",
+  "why": "left out: a stronger version of erdos-456-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/460.lean",
+  "theorem": "erdos_460.parts.ii",
+  "why": "left out: a stronger version of erdos-460-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/460.lean",
+  "theorem": "erdos_460.parts.iii",
+  "why": "left out: a stronger version of erdos-460-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/468.lean",
   "theorem": "erdos_468.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/468.lean",
+  "theorem": "erdos_468.parts.iii",
+  "why": "left out: a weaker version of erdos-468-parts-ii, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/472.lean",
+  "theorem": "erdos_472.variants.seed_three_five",
+  "why": "left out: a stronger version of erdos-472: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/475.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/495.lean",
+  "theorem": "erdos_495",
+  "why": "left out: the same problem as wiki-littlewoodconjecture-littlewood-conjecture: the Littlewood conjecture"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/5.lean",
+  "theorem": "erdos_5.variants.limit_point_set",
+  "why": "left out: the same problem as erdos-5: the same question about limit points"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/5.lean",
+  "theorem": "erdos_5.variants.dense",
+  "why": "left out: the same problem as erdos-5: equivalent, says its own text"
  },
  {
   "file": "FormalConjectures/ErdosProblems/500.lean",
@@ -845,6 +1420,21 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/530.lean",
+  "theorem": "erdos_530.variants.alon_erdos",
+  "why": "left out: a stronger version of erdos-530-parts-ii: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/535.lean",
+  "theorem": "erdos_535.variants.first_open_case",
+  "why": "left out: a special case of erdos-535"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/535.lean",
+  "theorem": "erdos_535.variants.sunflower_strong",
+  "why": "left out: a stronger version of erdos-535: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/538.lean",
   "theorem": "erdos_538",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -853,6 +1443,11 @@
   "file": "FormalConjectures/ErdosProblems/539.lean",
   "theorem": "erdos_539",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/542.lean",
+  "theorem": "erdos_542.variants.only_two",
+  "why": "left out: a stronger version of erdos-542-one-add-little-o: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/552.lean",
@@ -883,6 +1478,11 @@
   "file": "FormalConjectures/ErdosProblems/576.lean",
   "theorem": "erdos_576",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/580.lean",
+  "theorem": "erdos_580.variants.komlos_sos",
+  "why": "left out: a generalisation of erdos-580: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/585.lean",
@@ -925,9 +1525,24 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/597.lean",
+  "theorem": "erdos_597.variants.finite",
+  "why": "left out: a special case of erdos-597"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/601.lean",
   "theorem": "erdos_601",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/601.lean",
+  "theorem": "omega_1_omega_plus_2",
+  "why": "left out: a special case of erdos-601-universal"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/604.lean",
+  "theorem": "erdos_604.variants.average",
+  "why": "left out: a stronger version of erdos-604-sqrt-log: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/609.lean",
@@ -950,6 +1565,26 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/62.lean",
+  "theorem": "erdos_62.variants.aleph0",
+  "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/62.lean",
+  "theorem": "erdos_62.variants.finite_collection",
+  "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/62.lean",
+  "theorem": "erdos_62.variants.finite_collection_aleph0",
+  "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/62.lean",
+  "theorem": "erdos_62.variants.large_girth",
+  "why": "left out: a stronger version of erdos-62: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/629.lean",
   "theorem": "erdos_629",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -963,6 +1598,21 @@
   "file": "FormalConjectures/ErdosProblems/635.lean",
   "theorem": "erdos_635.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/654.lean",
+  "theorem": "erdos_654.variants.general_position",
+  "why": "left out: a special case of erdos-654-parts-ii"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/657.lean",
+  "theorem": "erdos_657.variants.higher_dim",
+  "why": "left out: a generalisation of erdos-657: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/660.lean",
+  "theorem": "erdos_660.variants.Er75f",
+  "why": "left out: a weaker version of erdos-660, which settles it"
  },
  {
   "file": "FormalConjectures/ErdosProblems/661.lean",
@@ -990,6 +1640,26 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/685.lean",
+  "theorem": "erdos_685.parts.ii",
+  "why": "left out: a stronger version of erdos-685-parts-i: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/686.lean",
+  "theorem": "erdos_686.variants.square",
+  "why": "left out: a special case of erdos-686"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/686.lean",
+  "theorem": "erdos_686.variants.four",
+  "why": "left out: a special case of erdos-686"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/686.lean",
+  "theorem": "erdos_686.variants.twenty_five",
+  "why": "left out: a special case of erdos-686"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/687.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
@@ -1008,6 +1678,26 @@
   "file": "FormalConjectures/ErdosProblems/692.lean",
   "theorem": "erdos_692.parts.ii",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/694.lean",
+  "theorem": "erdos_694.variants.carmichael",
+  "why": "left out: the same problem as wiki-carmichaeltotient: its exact negation"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/699.lean",
+  "theorem": "erdos_szekeres_strengthening",
+  "why": "left out: a stronger version of erdos-699: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/70.lean",
+  "theorem": "omega_times_two_four",
+  "why": "left out: a special case of erdos-70"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/70.lean",
+  "theorem": "omega_one",
+  "why": "left out: a stronger version of erdos-70: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/700.lean",
@@ -1038,6 +1728,16 @@
   "file": "FormalConjectures/ErdosProblems/712.lean",
   "theorem": "erdos_712",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/723.lean",
+  "theorem": "erdos_723.variants.eq_12",
+  "why": "left out: a special case of erdos-723"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/727.lean",
+  "theorem": "erdos_727.variants.k_2",
+  "why": "left out: a special case of erdos-727"
  },
  {
   "file": "FormalConjectures/ErdosProblems/731.lean",
@@ -1080,6 +1780,11 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/78.lean",
+  "theorem": "erdos_78.variants.strongly_explicit",
+  "why": "left out: a stronger version of erdos-78: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/787.lean",
   "theorem": "erdos_787",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1090,9 +1795,19 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/789.lean",
+  "theorem": "erdos_789.variants.sq",
+  "why": "left out: the same problem as erdos-789-sq-isbigo: the other half is known"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/790.lean",
   "theorem": "erdos_790.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/790.lean",
+  "theorem": "erdos_790.variants.near_linear",
+  "why": "left out: cannot hold together with erdos-790-parts-iii: one proof would settle both"
  },
  {
   "file": "FormalConjectures/ErdosProblems/792.lean",
@@ -1115,6 +1830,16 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/812.lean",
+  "theorem": "erdos_812.parts.ii",
+  "why": "left out: a weaker version of erdos-812-parts-i, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/813.lean",
+  "theorem": "erdos_813",
+  "why": "left out: the same problem as erdos-813-upper: the other half is known"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/819.lean",
   "theorem": "erdos_819",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1128,6 +1853,16 @@
   "file": "FormalConjectures/ErdosProblems/827.lean",
   "theorem": "erdos_827",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/828.lean",
+  "theorem": "erdos_828.variants.lehmer_conjecture",
+  "why": "left out: the same problem as wiki-lehmertotient: its negation"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/830.lean",
+  "theorem": "erdos_830.parts.ii",
+  "why": "left out: a stronger version of erdos-830-parts-i: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/831.lean",
@@ -1150,9 +1885,19 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/839.lean",
+  "theorem": "erdos_839.parts.ii",
+  "why": "left out: a stronger version of erdos-839-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/840.lean",
   "theorem": "erdos_840",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/853.lean",
+  "theorem": "erdos_853.parts.ii",
+  "why": "left out: a stronger version of erdos-853-parts-i: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/854.lean",
@@ -1180,6 +1925,11 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/87.lean",
+  "theorem": "erdos_87.parts.ii",
+  "why": "left out: a stronger version of erdos-87-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/875.lean",
   "theorem": "erdos_875",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1193,6 +1943,11 @@
   "file": "FormalConjectures/ErdosProblems/887.lean",
   "theorem": "erdos_887.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/889.lean",
+  "theorem": "erdos_889.variants.general",
+  "why": "left out: a generalisation of erdos-889: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/ErdosProblems/891.lean",
@@ -1210,6 +1965,21 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/912.lean",
+  "theorem": "erdos_912.variants.tao",
+  "why": "left out: a stronger version of erdos-912: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/913.lean",
+  "theorem": "erdos_913.variants.infinite_many_8p_sq_add_one_primes",
+  "why": "left out: a stronger version of erdos-913: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/917.lean",
+  "theorem": "erdos_917.parts.ii",
+  "why": "left out: a special case of erdos-917-three-dvd"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/929.lean",
   "theorem": "erdos_929.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1225,6 +1995,26 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/940.lean",
+  "theorem": "erdos_940.variants.three_cubes",
+  "why": "left out: a weaker version of erdos-940, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/940.lean",
+  "theorem": "erdos_940.variants.large_integers",
+  "why": "left out: a weaker version of erdos-940, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/945.lean",
+  "theorem": "erdos_945.variants.constant",
+  "why": "left out: the same problem as erdos-945: equivalent, says its own file"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/954.lean",
+  "theorem": "erdos_954.variants.upper",
+  "why": "left out: a weaker version of erdos-954, which settles it"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/959.lean",
   "theorem": "erdos_959",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1233,6 +2023,16 @@
   "file": "FormalConjectures/ErdosProblems/963.lean",
   "theorem": "erdos_963.parts.i",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/963.lean",
+  "theorem": "erdos_963.variants.positive",
+  "why": "left out: a weaker version of erdos-963-parts-ii, which settles it"
+ },
+ {
+  "file": "FormalConjectures/ErdosProblems/967.lean",
+  "theorem": "erdos_967.variants.two_three_five",
+  "why": "left out: a special case of erdos-967-finite"
  },
  {
   "file": "FormalConjectures/ErdosProblems/969.lean",
@@ -1245,6 +2045,11 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/ErdosProblems/976.lean",
+  "theorem": "erdos_976.parts.ii",
+  "why": "left out: a stronger version of erdos-976-parts-i: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/ErdosProblems/977.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
@@ -1255,9 +2060,19 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/GreensOpenProblems/100.lean",
+  "theorem": "green_100.variants.higman_isHyperlinear",
+  "why": "left out: a weaker version of green-100-higman-issofic, which settles it"
+ },
+ {
   "file": "FormalConjectures/GreensOpenProblems/13.lean",
   "theorem": "green_13",
   "why": "left out: a negative answer for every fixed exponent is reported in [Da26], not independently reviewed, says Formal Conjectures"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/13.lean",
+  "theorem": "green_13.variants.symmetricColouringConjecture",
+  "why": "left out: cannot hold together with green-13-some-exponent: one proof would settle both"
  },
  {
   "file": "FormalConjectures/GreensOpenProblems/14.lean",
@@ -1370,9 +2185,39 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/GreensOpenProblems/40.lean",
+  "theorem": "green_40.f_eq_one_for_all",
+  "why": "left out: cannot hold together with green-40: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/40.lean",
+  "theorem": "green_40.variants.arbitrary_subsets",
+  "why": "left out: a stronger version of green-40: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/40.lean",
+  "theorem": "green_40.variants.all_n",
+  "why": "left out: a weaker version of green-40, which settles it"
+ },
+ {
   "file": "FormalConjectures/GreensOpenProblems/41.lean",
   "theorem": "green_41",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/41.lean",
+  "theorem": "green_41.variants.double_exponential_bound",
+  "why": "left out: a weaker version of green-41-polynomial-bound, which settles it"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/43.lean",
+  "theorem": "green_43.variants.range_N051_N052",
+  "why": "left out: a weaker version of green-43, which settles it"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/43.lean",
+  "theorem": "green_43.variants.general_exponent",
+  "why": "left out: a generalisation of green-43: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/GreensOpenProblems/45.lean",
@@ -1405,9 +2250,19 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/GreensOpenProblems/56.lean",
+  "theorem": "green_56.variants.fixed_prime",
+  "why": "left out: a weaker version of green-56, which settles it"
+ },
+ {
   "file": "FormalConjectures/GreensOpenProblems/67.lean",
   "theorem": "green_67",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/68.lean",
+  "theorem": "green_68.variants.f_four_polynomial",
+  "why": "left out: a stronger version of green-68-f-four-little-o: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/GreensOpenProblems/69.lean",
@@ -1443,6 +2298,16 @@
   "file": "FormalConjectures/GreensOpenProblems/74.lean",
   "theorem": "green_74.variants.large",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/75.lean",
+  "theorem": "green_75.variants.exists_constant",
+  "why": "left out: a weaker version of green-75, which settles it"
+ },
+ {
+  "file": "FormalConjectures/GreensOpenProblems/76.lean",
+  "theorem": "green_76.variants.exists_constant",
+  "why": "left out: a weaker version of green-76, which settles it"
  },
  {
   "file": "FormalConjectures/GreensOpenProblems/82.lean",
@@ -1495,6 +2360,11 @@
   "why": "duplicate id"
  },
  {
+  "file": "FormalConjectures/Kourovka/17_41.lean",
+  "theorem": "kourovka_17_41b",
+  "why": "left out: a stronger version of kourovka-17-41-kourovka-17-41a: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Kourovka/1_20.lean",
   "theorem": "kourovka_1_20",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1528,6 +2398,16 @@
   "file": "FormalConjectures/Mathoverflow/339137.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Mathoverflow/34145.lean",
+  "theorem": "rectangles_cover_unit_square",
+  "why": "left out: the same problem as mo-34145-rectangles-pack-unit-square: equivalent, says its own text"
+ },
+ {
+  "file": "FormalConjectures/Mathoverflow/434111.lean",
+  "theorem": "restricted_prime_number_theorem.variants.even_subsequence",
+  "why": "left out: the same problem as mo-434111-restricted-prime-number-theorem: sums of an odd number of primes are even"
  },
  {
   "file": "FormalConjectures/Millennium/BSD.lean",
@@ -1590,6 +2470,11 @@
   "why": "statement not in the form `theorem name … : P := by sorry`"
  },
  {
+  "file": "FormalConjectures/OEIS/160324.lean",
+  "theorem": "conjecture1",
+  "why": "left out: a special case of oeis-160324-conjecture2"
+ },
+ {
   "file": "FormalConjectures/OEIS/174221.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
@@ -1600,9 +2485,79 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/OEIS/196697.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: cannot hold together with oeis-196697-conjecture-1: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/OEIS/196698.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: cannot hold together with oeis-196698-conjecture-1: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/OEIS/218585.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: a stronger version of oeis-218585-conjecture-1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/219838.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: a stronger version of oeis-219838-conjecture-1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/219864.lean",
+  "theorem": "conjecture.variants.exists",
+  "why": "left out: the same problem as oeis-219864-conjecture: the same conjecture"
+ },
+ {
+  "file": "FormalConjectures/OEIS/219864.lean",
+  "theorem": "conjecture.variants.one_and_seven",
+  "why": "left out: a stronger version of oeis-219864-conjecture: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/220272.lean",
+  "theorem": "conjecture.variants.exists",
+  "why": "left out: the same problem as oeis-220272-conjecture: the same conjecture"
+ },
+ {
+  "file": "FormalConjectures/OEIS/220272.lean",
+  "theorem": "conjecture.variants.le",
+  "why": "left out: a stronger version of oeis-220272-conjecture: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/227923.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: a stronger version of oeis-227923-conjecture-1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/228425.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: a stronger version of oeis-228425-conjecture-1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/228425.lean",
+  "theorem": "conjecture_5",
+  "why": "left out: a stronger version of oeis-228425-conjecture-1: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/OEIS/228552.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/OEIS/229969.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: a stronger version of oeis-229969-conjecture-1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/2326.lean",
+  "theorem": "conjecture2",
+  "why": "left out: another version of oeis-2326-conjecture1, settled by the same proof"
+ },
+ {
+  "file": "FormalConjectures/OEIS/237578.lean",
+  "theorem": "conjecture_3",
+  "why": "left out: a stronger version of oeis-237578-conjecture-1: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/OEIS/2385.lean",
@@ -1610,9 +2565,24 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/OEIS/250131.lean",
+  "theorem": "conjecture_2",
+  "why": "left out: a stronger version of oeis-250131-conjecture-1: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/OEIS/3022.lean",
   "theorem": "a_29",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/34693.lean",
+  "theorem": "exists_k_stronger",
+  "why": "left out: a stronger version of oeis-34693-exists-k: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/34693.lean",
+  "theorem": "a_unbounded",
+  "why": "left out: the same problem as oeis-34693-a-isbigo: its negation"
  },
  {
   "file": "FormalConjectures/OEIS/34694.lean",
@@ -1625,6 +2595,11 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/OEIS/51903.lean",
+  "theorem": "conjecture1",
+  "why": "left out: the same problem as wiki-lehmertotient: equivalent, says its own text"
+ },
+ {
   "file": "FormalConjectures/OEIS/5282.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
@@ -1635,9 +2610,24 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/OEIS/69004.lean",
+  "theorem": "conjecture2.variants.without_upper_bound",
+  "why": "left out: a stronger version of oeis-69004-conjecture1: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/OEIS/7013.lean",
+  "theorem": "conjecture",
+  "why": "left out: the same problem as wiki-mersenne-catalans-mersenne-conjecture: the first five terms are known to be prime"
+ },
+ {
   "file": "FormalConjectures/OEIS/70518.lean",
   "theorem": "conjecture",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/71532.lean",
+  "theorem": "conjecture3",
+  "why": "left out: cannot hold together with oeis-71532-conjecture2: one proof would settle both"
  },
  {
   "file": "FormalConjectures/OEIS/71532.lean",
@@ -1663,6 +2653,11 @@
   "file": "FormalConjectures/OEIS/86766.lean",
   "theorem": "conjecture3",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/OEIS/92243.lean",
+  "theorem": "conjecture1",
+  "why": "left out: a weaker version of oeis-92243-conjecture4, which settles it"
  },
  {
   "file": "FormalConjectures/OpenQuantumProblems/13.lean",
@@ -1705,6 +2700,61 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_56",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_58",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_59",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_60",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_64",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_68",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_69",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_70",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_71",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_72",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
+  "file": "FormalConjectures/OpenQuantumProblems/23.lean",
+  "theorem": "hasSICPOVM_75",
+  "why": "left out: a special case of quantum-23-sicpovms"
+ },
+ {
   "file": "FormalConjectures/OpenQuantumProblems/35.lean",
   "theorem": "oqp_35",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -1740,9 +2790,24 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/OptimizationConstants/6a.lean",
+  "theorem": "c6a_upper_bound_improved",
+  "why": "left out: the same problem as optconst-6a-c6a-eq-half: its negation: the bound 1/2 is known"
+ },
+ {
+  "file": "FormalConjectures/OptimizationConstants/6a.lean",
+  "theorem": "c6a_lower_bound_improved",
+  "why": "left out: a weaker version of optconst-6a-c6a-eq-half, which settles it"
+ },
+ {
   "file": "FormalConjectures/OptimizationConstants/7b.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Other/BeaverMathOlympiad.lean",
+  "theorem": "beaver_math_olympiad_problem_2_antihydra.variants.set",
+  "why": "left out: the same problem as other-beavermatholympiad-beaver-math-olympiad-problem-2-antihydra: another wording of the same statement"
  },
  {
   "file": "FormalConjectures/Other/ChudnovskySeymourSullivan.lean",
@@ -1755,6 +2820,11 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Other/KahnPermanentConjecture.lean",
+  "theorem": "kahn_permanent_conjecture.variants.two_matrices",
+  "why": "left out: a generalisation of other-kahnpermanentconjecture-kahn-permanent-conjecture: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Other/SandsSauerWoodrow.lean",
   "theorem": "*",
   "why": "uses `variable`"
@@ -1763,6 +2833,21 @@
   "file": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
   "theorem": "symbol_length_problem",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
+ },
+ {
+  "file": "FormalConjectures/Other/SymbolLengthMilnorKTheory.lean",
+  "theorem": "symbol_length_problem.variants.uniform",
+  "why": "left out: a stronger version of other-symbollengthmilnorktheory-symbol-length-problem-bounded: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Other/ThomassenLineGraphConjecture.lean",
+  "theorem": "thomassen_line_graph_conjecture.variants.matthews_sumner",
+  "why": "left out: the same problem as other-thomassenlinegraphconjecture-thomassen-line-graph-conjecture: equivalent, says its own text"
+ },
+ {
+  "file": "FormalConjectures/Other/VCDimConvex.lean",
+  "theorem": "hasAddVCNDimAtMost_n_two_of_convex_rn_add_one",
+  "why": "left out: a stronger version of other-vcdimconvex-exists-exponential-bound-hasaddvcndimatmost-n-of-convex-rn-add-one: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Other/WoodallConjecture.lean",
@@ -1825,6 +2910,26 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+  "theorem": "u_invariant_values.variants.thirteen",
+  "why": "left out: a special case of paper-kaplanskyuinvariant-u-invariant-values-odd"
+ },
+ {
+  "file": "FormalConjectures/Paper/KaplanskyUInvariant.lean",
+  "theorem": "u_invariant_values.variants.fifteen",
+  "why": "left out: a special case of paper-kaplanskyuinvariant-u-invariant-values-odd"
+ },
+ {
+  "file": "FormalConjectures/Paper/Kurepa.lean",
+  "theorem": "kurepa_conjecture.variants.prime",
+  "why": "left out: the same problem as paper-kurepa-conjecture: it reduces to primes, says its own text"
+ },
+ {
+  "file": "FormalConjectures/Paper/Kurepa.lean",
+  "theorem": "kurepa_conjecture.variants.gcd",
+  "why": "left out: the same problem as paper-kurepa-conjecture: equivalent, says its own text"
+ },
+ {
   "file": "FormalConjectures/Paper/LatinSquare.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
@@ -1840,14 +2945,74 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Paper/PrimeTuples.lean",
+  "theorem": "prime_tuples_conjecture",
+  "why": "left out: the same problem as wiki-dickson-conjecture: the same statement about linear forms"
+ },
+ {
+  "file": "FormalConjectures/Paper/ReedOmegaDeltaChi.lean",
+  "theorem": "reed_omega_delta_chi_conjecture",
+  "why": "left out: the same problem as paper-reedomegadeltachi-reed-omega-delta-chi-conjecture-for-finite-graphs: infinite graphs follow from finite ones"
+ },
+ {
+  "file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+  "theorem": "moment_isEquiv₃",
+  "why": "left out: a stronger version of paper-riemannzetamoments-moment-isequiv: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+  "theorem": "moment_isEquiv₄",
+  "why": "left out: a stronger version of paper-riemannzetamoments-moment-isequiv: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Paper/RiemannZetaMoments.lean",
+  "theorem": "moment_isEquivₖ",
+  "why": "left out: a stronger version of paper-riemannzetamoments-moment-isequiv: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Paper/RiemannZetaZeros.lean",
   "theorem": "*",
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Paper/SerreUniformity.lean",
+  "theorem": "serre_uniformity.variants.bound_37",
+  "why": "left out: a stronger version of paper-serreuniformity-serre-uniformity: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Paper/UnitaryOrbitAmplification.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/ABC.lean",
+  "theorem": "abc.variants.lt_constant_mul",
+  "why": "left out: the same problem as wiki-abc: another wording of the abc conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/ABC.lean",
+  "theorem": "abc.variants.quality",
+  "why": "left out: the same problem as wiki-abc: another wording of the abc conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/AgohGiuga.lean",
+  "theorem": "agoh_giuga.variants.giuga",
+  "why": "left out: the same problem as wiki-agohgiuga-agoh-giuga: the other wording of the same conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Agrawal.lean",
+  "theorem": "agrawal_conjecture.variants.popovych",
+  "why": "left out: a weaker version of wiki-agrawal-conjecture, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/AlbertCyclicityProblem.lean",
+  "theorem": "albert_cyclicity_problem.variants.char_zero",
+  "why": "left out: a special case of wiki-albertcyclicityproblem-albert-cyclicity-problem"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/AlgebraicNormality.lean",
+  "theorem": "irrational_algebraic_normal_in_some_base",
+  "why": "left out: a weaker version of wiki-algebraicnormality-irrational-algebraic-absolutely-normal, which settles it"
  },
  {
   "file": "FormalConjectures/Wikipedia/AlspachConjecture.lean",
@@ -1860,9 +3025,19 @@
   "why": "imports other Formal Conjectures files"
  },
  {
+  "file": "FormalConjectures/Wikipedia/Andrica.lean",
+  "theorem": "andrica_conjecture.large_n",
+  "why": "left out: a weaker version of wiki-andrica-conjecture, which settles it"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/BalancedPrimes.lean",
+  "theorem": "balanced_primes_order",
+  "why": "left out: a generalisation of wiki-balancedprimes-balanced-primes: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/BergeFulkersonConjecture.lean",
@@ -1880,14 +3055,49 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/BrocardConjecture.lean",
+  "theorem": "brocard_conjecture.large_n",
+  "why": "left out: a weaker version of wiki-brocardconjecture-brocard-conjecture, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Buchi.lean",
+  "theorem": "buchi_problem_M5",
+  "why": "left out: a stronger version of wiki-buchi-problem: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/BusyBeaver.lean",
   "theorem": "BB_6",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Wikipedia/ChebyshevBias.lean",
+  "theorem": "rubinstein_sarnak_unconditional_chebyshev_bias.variants.general_modulus",
+  "why": "left out: a generalisation of wiki-chebyshevbias-rubinstein-sarnak-unconditional-chebyshev-bias: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
+  "theorem": "not_isMCycle_101",
+  "why": "left out: a weaker version of wiki-collatzconjecture-collatz-conjecture, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/CollatzConjecture.lean",
+  "theorem": "no_nontrivial_collatz_cycles",
+  "why": "left out: a weaker version of wiki-collatzconjecture-collatz-conjecture, which settles it"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/Conway99Graph.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/CramerConjecture.lean",
+  "theorem": "cramer_conjecture.variants.limsup_eq_one",
+  "why": "left out: a stronger version of wiki-cramerconjecture-cramer-conjecture: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/CramerConjecture.lean",
+  "theorem": "cramer_conjecture.variants.strict_bound",
+  "why": "left out: a stronger version of wiki-cramerconjecture-cramer-conjecture: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/DedekindNumber.lean",
@@ -1900,9 +3110,39 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Wikipedia/DiameterSimpleFiniteGroups.lean",
+  "theorem": "babai_seress_conjecture_alternating",
+  "why": "left out: a special case of wiki-diametersimplefinitegroups-babai-seress-conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Dickson.lean",
+  "theorem": "generalized_twin_primes",
+  "why": "left out: a generalisation of wiki-twinprimes: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Dickson.lean",
+  "theorem": "infinite_cousin_primes",
+  "why": "left out: a special case of wiki-dickson-conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Dickson.lean",
+  "theorem": "infinite_sexy_primes",
+  "why": "left out: a special case of wiki-dickson-conjecture"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/DiophantineTuple.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+  "theorem": "goldfeld_conjecture.variants.squarefree",
+  "why": "left out: the same problem as wiki-ellipticcurverank-goldfeld-conjecture: the same conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/EllipticCurveRank.lean",
+  "theorem": "finite_twentyone_lt_finrank",
+  "why": "left out: cannot hold together with wiki-ellipticcurverank-unbounded-rank-conjecture: one proof would settle both"
  },
  {
   "file": "FormalConjectures/Wikipedia/EternalDomination.lean",
@@ -1925,6 +3165,36 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Wikipedia/Exponentials.lean",
+  "theorem": "two_pow_three_pow_transcendental",
+  "why": "left out: a special case of wiki-exponentials-four-exponentials-conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Fermat.lean",
+  "theorem": "fermat_number_are_composite",
+  "why": "left out: cannot hold together with wiki-fermat-infinite-fermat-primes: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/FibonacciPrimes.lean",
+  "theorem": "fib_primes_infinite.variant",
+  "why": "left out: the same problem as wiki-fibonacciprimes-fib-primes-infinite: the same primes counted by index"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/FiniteLatticeRepresentationProblem.lean",
+  "theorem": "finite_lattice_representation_problem.variants.upper_interval",
+  "why": "left out: the same problem as wiki-finitelatticerepresentationproblem-finite-lattice-representation-problem: the same intervals"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/FrobergConjecture.lean",
+  "theorem": "froberg_conjecture.variants.infinite_field",
+  "why": "left out: a generalisation of wiki-frobergconjecture-froberg-conjecture: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Grimm.lean",
+  "theorem": "grimm_conjecture_weak",
+  "why": "left out: a weaker version of wiki-grimm-conjecture, which settles it"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/GrunbaumNashWilliamsConjecture.lean",
   "theorem": "*",
   "why": "uses `variable`"
@@ -1935,14 +3205,34 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/Hall.lean",
+  "theorem": "hall_conjecture",
+  "why": "left out: a stronger version of wiki-hall-weak-hall-conjecture: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/HasseWeil.lean",
   "theorem": "*",
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/HyperperfectNumber.lean",
+  "theorem": "infinitely_many_hyperperfect_numbers",
+  "why": "left out: a weaker version of wiki-hyperperfectnumber-minoli-bear-hyperperfect-conjecture, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/InscribedSquare.lean",
+  "theorem": "inscribed_rectangle_problem",
+  "why": "left out: a generalisation of wiki-inscribedsquare-inscribed-square-problem: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/InvariantSubspaceProblem.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Irrational.lean",
+  "theorem": "algebraicIndependent_e_pi",
+  "why": "left out: a stronger version of wiki-irrational-e-plus-pi: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/JacobianConjecture.lean",
@@ -1953,6 +3243,26 @@
   "file": "FormalConjectures/Wikipedia/Kaplansky.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/LanderParkinAndSelfridgeConjecture.lean",
+  "theorem": "lander_parkin_selfridge.variants.five_three",
+  "why": "left out: a special case of wiki-landerparkinandselfridgeconjecture-lander-parkin-selfridge"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/LegendreConjecture.lean",
+  "theorem": "legendre_conjecture.large_n",
+  "why": "left out: a weaker version of wiki-legendreconjecture-legendre-conjecture, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/LehmerMahlerMeasureProblem.lean",
+  "theorem": "lehmer_mahler_measure_problem.variants.best",
+  "why": "left out: a stronger version of wiki-lehmermahlermeasureproblem-lehmer-mahler-measure-problem: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Lemoine.lean",
+  "theorem": "lemoine_conjecture_extension",
+  "why": "left out: a stronger version of wiki-lemoine-conjecture: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/LinearArboricityConjecture.lean",
@@ -1970,9 +3280,49 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/LychrelNumbers.lean",
+  "theorem": "isLychrel10_196",
+  "why": "left out: a special case of wiki-lychrelnumbers-no-lychrel-numbers-base10"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+  "theorem": "MLC_general_exponent",
+  "why": "left out: a generalisation of wiki-mandelbrot-mlc: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+  "theorem": "density_of_hyperbolicity_general_exponent",
+  "why": "left out: a generalisation of wiki-mandelbrot-density-of-hyperbolicity: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Mandelbrot.lean",
+  "theorem": "volume_frontier_multibrotSet_eq_zero",
+  "why": "left out: a generalisation of wiki-mandelbrot-volume-frontier-mandelbrotset-eq-zero: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/MaximalPrimeGap.lean",
+  "theorem": "shanks_maximal_prime_gap_conjecture.variants.record_indices",
+  "why": "left out: a weaker version of wiki-maximalprimegap-shanks-maximal-prime-gap-conjecture, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Mersenne.lean",
+  "theorem": "new_mersenne_conjecture.variants.prime",
+  "why": "left out: the same problem as wiki-mersenne-new-mersenne-conjecture: it says nothing about composite numbers"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Mersenne.lean",
+  "theorem": "lenstra_pomerance_wagstaff_conjecture",
+  "why": "left out: a stronger version of wiki-mersenne-infinitely-many-mersenne-primes: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/MeynielConjecture.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/MontgomeryPairCorrelationConjecture.lean",
+  "theorem": "montgomery_pair_correlation_conjecture.variants.general_interval",
+  "why": "left out: a generalisation of wiki-montgomerypaircorrelationconjecture-montgomery-pair-correlation-conjecture: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/MoserWorm.lean",
@@ -1985,6 +3335,21 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Wikipedia/Oppermann.lean",
+  "theorem": "oppermann_conjecture.parts.i",
+  "why": "left out: one half of wiki-oppermann-conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Oppermann.lean",
+  "theorem": "oppermann_conjecture.parts.ii",
+  "why": "left out: one half of wiki-oppermann-conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Oppermann.lean",
+  "theorem": "oppermann_conjecture.large_x",
+  "why": "left out: a weaker version of wiki-oppermann-conjecture, which settles it"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/OverfullConjecture.lean",
   "theorem": "*",
   "why": "uses `variable`"
@@ -1995,9 +3360,29 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/PerfectNumbers.lean",
+  "theorem": "infinitely_many_even_perfect",
+  "why": "left out: the same problem as wiki-mersenne-infinitely-many-mersenne-primes: equivalent by the Euclid–Euler theorem"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/PollocksConjecture.lean",
+  "theorem": "pollock_tetrahedral.salzer_levine",
+  "why": "left out: a stronger version of wiki-pollocksconjecture-pollock-tetrahedral: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/PostCorrespondenceProblem.lean",
+  "theorem": "pcp_four_decidable",
+  "why": "left out: a stronger version of wiki-postcorrespondenceproblem-pcp-three-decidable: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/PrimorialPrime.lean",
   "theorem": "*",
   "why": "imports other Formal Conjectures files"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/ProthPrime.lean",
+  "theorem": "infinitely_many_proth_primes_multiplier_three",
+  "why": "left out: a stronger version of wiki-prothprime-infinitely-many-proth-primes: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/RamseyNumbers.lean",
@@ -2018,6 +3403,36 @@
   "file": "FormalConjectures/Wikipedia/RegularPrimes.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+  "theorem": "irrational_seven",
+  "why": "left out: a special case of wiki-riemannzetavalues-irrational-odd"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+  "theorem": "irrational_nine",
+  "why": "left out: a special case of wiki-riemannzetavalues-irrational-odd"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RiemannZetaValues.lean",
+  "theorem": "irrational_eleven",
+  "why": "left out: a special case of wiki-riemannzetavalues-irrational-odd"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RotaBasisConjecture.lean",
+  "theorem": "rota_basis_conjecture.variants.vector_space",
+  "why": "left out: a special case of wiki-rotabasisconjecture-rota-basis-conjecture"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+  "theorem": "rudins_conjecture_strong",
+  "why": "left out: a stronger version of wiki-rudinsconjecture-rudins-conjecture: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/RudinsConjecture.lean",
+  "theorem": "rudins_conjecture_unique",
+  "why": "left out: a stronger version of wiki-rudinsconjecture-rudins-conjecture: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/SelfAvoidingWalk.lean",
@@ -2065,6 +3480,11 @@
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/SierpinskiNumber.lean",
+  "theorem": "extended_sierpinski_problem",
+  "why": "left out: a stronger version of wiki-sierpinskinumber-selfridge-conjecture: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/SkewesNumber.lean",
   "theorem": "skewes_number",
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
@@ -2105,14 +3525,64 @@
   "why": "the statement needs a value to find (another `sorry`), not yes or no"
  },
  {
+  "file": "FormalConjectures/Wikipedia/SternPrime.lean",
+  "theorem": "stern_primes_finite",
+  "why": "left out: a weaker version of wiki-sternprime-issternprime-iff, which settles it"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/SternPrime.lean",
+  "theorem": "hardy_littlewood_conjecture_I_zero_allowed",
+  "why": "left out: a weaker version of wiki-sternprime-hardy-littlewood-conjecture-i, which settles it"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/SumOfThreeCubes.lean",
   "theorem": "*",
   "why": "uses `variable`"
  },
  {
+  "file": "FormalConjectures/Wikipedia/Taxicab.lean",
+  "theorem": "taxicab_for_5_2_2",
+  "why": "left out: a stronger version of wiki-taxicab-for-5-2-n: its proof would settle that too"
+ },
+ {
   "file": "FormalConjectures/Wikipedia/Toronto.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "exp_add_pi_transcendental",
+  "why": "left out: a stronger version of wiki-irrational-e-plus-pi: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "exp_mul_pi_transcendental",
+  "why": "left out: a stronger version of wiki-irrational-e-times-pi: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "exp_exp_transcendental",
+  "why": "left out: a stronger version of wiki-irrational-e-to-e: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "pi_pow_exp_transcendental",
+  "why": "left out: a stronger version of wiki-irrational-pi-to-e: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "pi_pow_pi_transcendental",
+  "why": "left out: a stronger version of wiki-irrational-pi-to-pi: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "pi_pow_pi_pow_pi_pow_pi_transcendental",
+  "why": "left out: a stronger version of wiki-transcendental-pi-pow-pi-pow-pi-pow-pi-not-integer: its proof would settle that too"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/Transcendental.lean",
+  "theorem": "rlog_pi_transcendental",
+  "why": "left out: a stronger version of wiki-irrational-ln-pi: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/TuzaConjecture.lean",
@@ -2128,6 +3598,16 @@
   "file": "FormalConjectures/Wikipedia/WallSunSun.lean",
   "theorem": "*",
   "why": "uses `variable`"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/WieferichPrime.lean",
+  "theorem": "isWieferichPrime_iff",
+  "why": "left out: cannot hold together with wiki-wieferichprime-infinite-iswieferichprime: one proof would settle both"
+ },
+ {
+  "file": "FormalConjectures/Wikipedia/WieferichPrime.lean",
+  "theorem": "infinite_isWieferichPrimeBase",
+  "why": "left out: a generalisation of wiki-wieferichprime-infinite-iswieferichprime: its proof would settle that too"
  },
  {
   "file": "FormalConjectures/Wikipedia/WordRepresentableGraph.lean",
@@ -2151,11 +3631,6 @@
  },
  {
   "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture137.lean",
-  "theorem": "*",
-  "why": "uses `variable`"
- },
- {
-  "file": "FormalConjectures/WrittenOnTheWallII/GraphConjecture157.lean",
   "theorem": "*",
   "why": "uses `variable`"
  },

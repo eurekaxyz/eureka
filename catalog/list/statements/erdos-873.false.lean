@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-873`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/873.lean` at 5f895c05f41b, theorem `erdos_873`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/873.lean` at e1e1fae55a4e, theorem `erdos_873`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -44,6 +44,6 @@ noncomputable abbrev F (a : ℕ → ℕ) (X : ℝ) (k : ℕ) : ℕ∞ :=
 
 /-- The negation of `eureka_erdos_873`: settling the problem the other way. -/
 theorem _root_.eureka_erdos_873_false :
-    ¬ (∀ᵉ (a : ℕ → ℕ) (ε > (0 : ℝ)), 0 < a 0 → StrictMono a →
+    ¬ (∀ a : ℕ → ℕ, ∀ ε > (0 : ℝ), 0 < a 0 → StrictMono a →
     ∃ k, ∀ X > 0, F a X k < (X^ε).toEReal) := by
   sorry

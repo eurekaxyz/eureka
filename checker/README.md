@@ -17,7 +17,7 @@ It ends with your checker's public address. Send us that. Until the address has 
 | System | Ubuntu 22.04 or newer, or Debian 12 or newer, with systemd. A rented machine is fine, x86-64 or arm64 |
 | Memory | 8 GB at least, 16 is better |
 | Disk | 25 GB free |
-| Time | an hour or so for the first installation, most of it unattended: Mathlib is downloaded, the library of definitions is built on your machine |
+| Time | about 10 minutes on four cores with a fast connection, up to an hour on a small machine: Mathlib is downloaded, the library of definitions is built on your machine |
 | Money | once you have a seat, about 0.0012 SOL for each vote, so 0.1 SOL lasts for more than 80 proofs. Only the checker's own address pays |
 
 It opens no ports: the checker only makes outgoing connections, to the launchpad's API and to a Solana node.

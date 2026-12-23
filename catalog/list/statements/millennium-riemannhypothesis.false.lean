@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `millennium-riemannhypothesis`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/Millennium/RiemannHypothesis.lean` at 5f895c05f41b, theorem `extended_riemann_hypothesis`: the other theorems of the file and the project's own
+`FormalConjectures/Millennium/RiemannHypothesis.lean` at e1e1fae55a4e, theorem `extended_riemann_hypothesis`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -63,7 +63,7 @@ Dirichlet $L$-function of $\chi$ which is always a set of non-positive integers.
   zeroes at all negative even integers (exclude $0$).
 - $\chi$ is odd, then the trivial zeroes are the negative odd integers.
 - $\chi \neq 1$ is even, then the trivial zeroes are the non-positive even integers. -/
-def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ :=
+noncomputable def trivialZeros {q : ℕ} (χ : DirichletCharacter ℂ q) : Set ℤ :=
   if q = 1 then {-2 * (n + 1) | (n : ℕ) } else
     if χ.Odd then { -2 * n - 1 | (n : ℕ) } else
       { - 2 * n | (n : ℕ) }

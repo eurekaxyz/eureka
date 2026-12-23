@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-354`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/354.lean` at 5f895c05f41b, theorem `erdos_354.parts.ii`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/354.lean` at e1e1fae55a4e, theorem `erdos_354.parts.ii`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -54,6 +54,6 @@ noncomputable def FloorMultiples.interleave (a b γ : ℝ) (n : ℕ) : ℤ :=
 $$\{ \lfloor \alpha\rfloor,\lfloor \gamma\alpha\rfloor,\lfloor \gamma^2\alpha\rfloor,\ldots\}\cup
 \{ \lfloor \beta\rfloor,\lfloor \gamma\beta\rfloor,\lfloor \gamma^2\beta\rfloor,\ldots\}$$ complete? -/
 theorem _root_.eureka_erdos_354 :
-    ∃ γ ∈ Set.Ioo (1 : ℝ) 2, ∀ᵉ (α > 0) (β > 0), Irrational (α / β) →
+    ∃ γ ∈ Set.Ioo (1 : ℝ) 2, ∀ α > 0, ∀ β > 0, Irrational (α / β) →
     IsAddCompleteNatSeq' (FloorMultiples.interleave α β γ) := by
   sorry

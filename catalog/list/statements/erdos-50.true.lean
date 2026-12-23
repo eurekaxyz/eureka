@@ -21,7 +21,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-50`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/50.lean` at 5f895c05f41b, theorem `erdos_50`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/50.lean` at e1e1fae55a4e, theorem `erdos_50`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` and `import EurekaLib` replaces the project's imports.
 `EurekaLib` is Formal Conjectures' own library of definitions, unchanged (sources sha256
 803ddff7b21f6faca9a2785525c03cb952834f1d79184106f64f2d3124b1413e). -/
@@ -66,6 +66,6 @@ $f(c)$ is the natural density of $\{n : \varphi(n) < cn\}$. Is it true that ther
 that the derivative $f'(x)$ exists and is positive?
 -/
 theorem _root_.eureka_erdos_50 :
-    ∀ᵉ (f : ℝ → ℝ) (hf : IsDistributionOfPhiRatio f),
+    ∀ f : ℝ → ℝ, ∀ hf : IsDistributionOfPhiRatio f,
     ¬∃ x ∈ Icc (0 : ℝ) 1, ∃ y > 0, HasDerivWithinAt f y (Icc 0 1) x := by
   sorry

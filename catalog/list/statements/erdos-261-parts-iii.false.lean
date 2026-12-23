@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `erdos-261-parts-iii`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/ErdosProblems/261.lean` at 5f895c05f41b, theorem `erdos_261.parts.iii`: the other theorems of the file and the project's own
+`FormalConjectures/ErdosProblems/261.lean` at e1e1fae55a4e, theorem `erdos_261.parts.iii`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -46,7 +46,7 @@ namespace Erdos261
 /-- A natural number $n$ is said to have property `Erdos261Prop` if there exist $t \ge 2$
 pairwise distinct positive integers $a_1, \ldots, a_t$ such that
 $n / 2^n = \sum_{1 \le k \le t} a_k / 2^{a_k}$. -/
-def Erdos261Prop (n : ℕ) : Prop := ∃ᵉ (t ≥ 2) (a : Fin t → ℕ), a.Injective ∧
+def Erdos261Prop (n : ℕ) : Prop := ∃ t ≥ 2, ∃ a : Fin t → ℕ, a.Injective ∧
   (1 ≤ a) ∧ n / (2 ^ n : ℚ) = ∑ k, (a k) / (2 ^ (a k) : ℚ)
 
 /-- A canonical infinite representation of a rational number $x$ by positive integers. The

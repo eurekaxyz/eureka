@@ -20,7 +20,7 @@ set_option autoImplicit false
 
 /-! Eureka open problem `oeis-159829`.
 Adapted from Formal Conjectures (google-deepmind/formal-conjectures, Apache-2.0),
-`FormalConjectures/OEIS/159829.lean` at 5f895c05f41b, theorem `conjecture2`: the other theorems of the file and the project's own
+`FormalConjectures/OEIS/159829.lean` at e1e1fae55a4e, theorem `conjecture2`: the other theorems of the file and the project's own
 attributes are removed, and `import Mathlib` replaces the project's imports. -/
 
 /-!
@@ -29,7 +29,8 @@ attributes are removed, and `import Mathlib` replaces the project's imports. -/
 $a(n)$ is the smallest natural number $m \ge 1$ such that $n^3 + m^3 + 1$ is prime.
 
 *References:*
-- [A159829](https://oeis.org/A159829)-/
+- [A159829](https://oeis.org/A159829)
+-/
 
 section
 
@@ -46,5 +47,7 @@ noncomputable def a (n : ℕ) : Option ℕ :=
 
 /-- The negation of `eureka_oeis_159829`: settling the problem the other way. -/
 theorem _root_.eureka_oeis_159829_false :
-    ¬ (∀ (k : ℕ) (hk : 3 ≤ k), Set.Infinite {p : ℕ | ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ p.Prime ∧ p = n ^ k + m ^ k + 1}) := by
+    ¬ (∀ k : ℕ, 3 ≤ k →
+      Set.Infinite {p : ℕ | ∃ n m : ℕ, 1 ≤ n ∧ 1 ≤ m ∧ p.Prime ∧
+        p = n ^ k + m ^ k + 1}) := by
   sorry
